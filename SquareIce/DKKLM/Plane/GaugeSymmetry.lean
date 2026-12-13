@@ -1,5 +1,4 @@
 import SquareIce.DKKLM.Plane.ExteriorClopen
-import SquareIce.DKKLM.Plane.SpinFlip
 
 set_option autoImplicit false
 set_option warningAsError true

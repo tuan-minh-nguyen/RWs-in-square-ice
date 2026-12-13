@@ -1,9 +1,4 @@
-"""Coordinator-owned, dependency-aware job execution with atomic outputs.
-
-This module is a synthetic-build prototype.  It never invokes Lean.  A runner
-writes the supplied temporary output and any declared companions; the
-coordinator atomically publishes final outputs, records state, and releases dependents.
-"""
+"""Schedule independent Lean jobs, publish their outputs and record build state."""
 from __future__ import annotations
 
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
@@ -403,15 +398,24 @@ class JsonState:
 class BuildLock:
     """Nonblocking advisory exclusion for independent builder processes."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, read_only: bool = False):
         self.path = path
+        self.read_only = read_only
         self._stream = None
 
     def __enter__(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._stream = self.path.open("a+")
+        if self.read_only:
+            # A dry run on a clean checkout should leave no build directory.
+            try:
+                self._stream = self.path.open("r")
+            except FileNotFoundError:
+                return self
+        else:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self._stream = self.path.open("a+")
+        mode = fcntl.LOCK_SH if self.read_only else fcntl.LOCK_EX
         try:
-            fcntl.flock(self._stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(self._stream.fileno(), mode | fcntl.LOCK_NB)
         except BlockingIOError as error:
             self._stream.close()
             self._stream = None
@@ -419,7 +423,8 @@ class BuildLock:
         return self
 
     def __exit__(self, exc_type, exc_value, traceback_object):
-        assert self._stream is not None
+        if self._stream is None:
+            return
         try:
             fcntl.flock(self._stream.fileno(), fcntl.LOCK_UN)
         finally:

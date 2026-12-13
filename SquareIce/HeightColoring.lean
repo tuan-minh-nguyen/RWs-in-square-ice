@@ -1,5 +1,4 @@
 import SquareIce.Height
-import Mathlib
 
 /-!
 # Heights and proper three-colorings of the square lattice

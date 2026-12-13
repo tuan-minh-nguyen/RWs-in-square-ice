@@ -1,6 +1,3 @@
-import SquareIce.TorusLimit.FiniteExpectation
-import SquareIce.TorusLimit.TorusHeightFKG
-import SquareIce.Components.SignLaw
 import SquareIce.TorusLimit.WiredRadiusCalibration
 import SquareIce.TorusLimit.ConditionalCylinderMixing
 

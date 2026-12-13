@@ -6,7 +6,6 @@ import SquareIce.Components.RealPlanarSameScaleCount
 import SquareIce.Components.PhaseLocalReconstruction
 import SquareIce.InfiniteVolume.PhaseFullMassiveResponse
 import SquareIce.InfiniteVolume.PhaseStreamEstimates
-import SquareIce.Analysis.O3MeasurableFixedCutoffUniform
 import SquareIce.Analysis.PlanarTrialEstimates
 import SquareIce.Analysis.PlanarMassiveComparison
 import SquareIce.Analysis.PlanarCellMaximum

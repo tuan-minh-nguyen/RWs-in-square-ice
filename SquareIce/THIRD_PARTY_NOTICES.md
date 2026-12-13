@@ -1,28 +1,20 @@
-# Third-party licences and attribution — single-file record
+# Third-party licences and attribution
 
-This is the **only** file for third-party licences for recycled code under
-`SquareIce/`. It consolidates the former per-package `LICENSE-*` files and
-`NOTICE-Lattice-Probability`. Every complete former file is retained verbatim
-in the **Licence texts consolidated** sections below, including both distinct
-Apache licence footers and the additional Atlas opening ML-use restriction.
-Adding a sixth identical Apache licence outside that file would defeat its
-purpose. Carry the following in all future recycled-code waves:
+We collect the original notices and licence texts for the adaptations under
+`SquareIce/` below. For the Bethe vectors we retain the
+[separate Apache 2.0 licence](BetheAnsatz/LICENSE) with the adapted sources.
+See the [six-vertex guide](SixVertex/README.md) for the original repositories.
+The root project licence remains [`../LICENSE`](../LICENSE).
 
-- exact upstream repository and full commit;
-- exact source file(s), module(s) under `SquareIce/`, and proof/adaptation scope;
-- original copyright, licence notice, and upstream toolchain;
-- the fact that any dependent proof is re-elaborated under this project's
-  Lean 4.33.1/Mathlib pin rather than importing foreign OLeans.
+The consolidated texts include both distinct Apache licence footers and the
+additional Atlas opening ML-use restriction. For each adaptation we record
+the upstream repository and revision, source files, local modules, scope of
+the adaptation, copyright, licence and original toolchain. We check the
+sources with this project's pinned Lean and Mathlib versions.
 
-Do not add a new per-package licence file for recycled code under this folder.
-Update this one file, preserving the original notices and clear attribution.
-The root project licence remains [`../LICENSE`](../LICENSE). Main included
-third-party source families are the Atlas adaptations, TauCeti adaptations,
-Lattice-Probability Poisson/resolvent adaptations, MarkovProcess resolvent and
-dyadic-stopping adaptations, PottsDiscontinuity six-vertex dictionary, and
-FejerProject Fourier kernel. Lower-level notes record other native re-
-elaborations and inspection-only boundaries. Compiled products and temporary
-swarm workspaces are not third-party source distributions.
+The sources include Atlas, TauCeti, Lattice-Probability, MarkovProcess,
+PottsDiscontinuity and FejerProject. We distinguish the adapted proofs
+from the sources consulted for comparison.
 
 ## Additional native-source families represented in this directory
 
@@ -195,7 +187,7 @@ proofs with Lean 4.33.1 and the project’s pinned Mathlib.
 
 # Further Wave 82 source-level adaptations
 
-`SixVertexWindingDictionary.lean` carefully reuses the row-count, base-row
+`SixVertex/Winding/WindingDictionary.lean` carefully reuses the row-count, base-row
 restriction and restricted partition definitions from
 `PottsDiscontinuity/SixVertex/Defs.lean` in
 <https://github.com/zijie123123/PottsDiscontinuity-lean>, immutable commit

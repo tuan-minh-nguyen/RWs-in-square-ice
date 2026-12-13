@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.SupportedSampledCouplingDichotomy
-import SquareIce.TorusLimit.AdaptedProfileMixedLocalCBC
 
 /-!
 # Supported two-point fibres in the raw adapted local coupling assembly

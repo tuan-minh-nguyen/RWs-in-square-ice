@@ -1,10 +1,8 @@
+import SquareIce.RaySpinka.Coupling.ObservationQuantile
 import SquareIce.RaySpinka.Finite.GeneralHeight
 import SquareIce.RaySpinka.Finite.Finite
-import SquareIce.TorusLimit.GraphComponentSubmodular
-import SquareIce.TorusLimit.FiniteMonotoneFKG
 import SquareIce.TorusLimit.TorusHeightHolley
 import SquareIce.TorusLimit.AdaptedRawStationaryOrderedCoupling
-import SquareIce.TorusLimit.FinitePeriodicSchedule
 
 /-!
 # Finite planar signed and absolute-height monotonicity
@@ -626,7 +624,7 @@ theorem card_free_add_card_zero_add_one_eq_card_rooted {D : Set Lattice} [Fintyp
     (ξ : PlanarProfile D) (B : Set (D)) :
     Nat.card (FreeComponent ξ B) + Nat.card (ZeroSupport ξ) + 1 =
       Nat.card (rootedPositiveGraph ξ B).ConnectedComponent := by
-  letI : Finite (PositiveComponent ξ) := TorusLimit.finite_connectedComponent _
+  let : Finite (PositiveComponent ξ) := TorusLimit.finite_connectedComponent _
   calc
     Nat.card (FreeComponent ξ B) + Nat.card (ZeroSupport ξ) + 1 =
         Nat.card (Option (FreeComponent ξ B ⊕ ZeroSupport ξ)) := by
@@ -781,9 +779,10 @@ lemma card_zeroSupport_planar {D : Set Lattice} [Fintype D] (x : PlanarProfile D
 
 /-- The same zero-count identity holds for arbitrary nested wirings. -/
 lemma card_zeroSupport_inf_sup_planar {D : Set Lattice} [Fintype D]
-    (x y : PlanarProfile D) (B C : Set D) :
+    (x y : PlanarProfile D) : (B C : Set D) →
     Nat.card (ZeroSupport x) + Nat.card (ZeroSupport y) =
       Nat.card (ZeroSupport (x ⊓ y)) + Nat.card (ZeroSupport (x ⊔ y)) := by
+  intro _ _
   rw [card_zeroSupport_planar, card_zeroSupport_planar,
     card_zeroSupport_planar, card_zeroSupport_planar]
   simp_rw [planarProfile_inf_apply, planarProfile_sup_apply]
@@ -889,7 +888,7 @@ private def unionSublattice {α : Type*} [DistribLattice α] (p q : α → Prop)
         simpa only [sup_comm] using h)
     · exact Or.inr (hq ha hb).2
 
-private noncomputable def unionDistribLattice {α : Type*} [DistribLattice α]
+@[instance_reducible] private noncomputable def unionDistribLattice {α : Type*} [DistribLattice α]
     (p q : α → Prop)
     (hp : ∀ {a b}, p a → p b → p (a ⊓ b) ∧ p (a ⊔ b))
     (hq : ∀ {a b}, q a → q b → q (a ⊓ b) ∧ q (a ⊔ b))
@@ -958,9 +957,9 @@ private theorem normalized_sum_le_of_cross_holley_aux
     (hZq : 0 < ∑ a : Subtype q, wR a.1) :
     (∑ a : Subtype p, wL a.1 * F a.1) / (∑ a : Subtype p, wL a.1) ≤
       (∑ a : Subtype q, wR a.1 * F a.1) / (∑ a : Subtype q, wR a.1) := by
-  letI : DistribLattice (UnionSubtype p q) := unionDistribLattice p q hp hq hpq
-  letI : Finite (UnionSubtype p q) := unionFinite p q
-  letI : Fintype (UnionSubtype p q) := Fintype.ofFinite _
+  let : DistribLattice (UnionSubtype p q) := unionDistribLattice p q hp hq hpq
+  let : Finite (UnionSubtype p q) := unionFinite p q
+  let : Fintype (UnionSubtype p q) := Fintype.ofFinite _
   let Zp : ℝ := ∑ a : Subtype p, wL a.1
   let Zq : ℝ := ∑ a : Subtype q, wR a.1
   let f : UnionSubtype p q → ℝ := fun a => if p a.1 then wL a.1 / Zp else 0
@@ -1008,7 +1007,8 @@ private theorem normalized_sum_le_of_cross_holley_aux
           if p a.1 then wL a.1 * F a.1 / Zp else 0 := by
         apply Finset.sum_congr rfl
         intro a _
-        by_cases ha : p a.1 <;> simp [f, ha] <;> ring
+        by_cases ha : p a.1 <;> simp [f, ha]
+        ring
       _ = ∑ a : Subtype p, wL a.1 * F a.1 / Zp :=
         sum_left_on_union p q (fun a => wL a * F a / Zp)
       _ = _ := by rw [← Finset.sum_div]
@@ -1019,7 +1019,8 @@ private theorem normalized_sum_le_of_cross_holley_aux
           if q a.1 then wR a.1 * F a.1 / Zq else 0 := by
         apply Finset.sum_congr rfl
         intro a _
-        by_cases ha : q a.1 <;> simp [g, ha] <;> ring
+        by_cases ha : q a.1 <;> simp [g, ha]
+        ring
       _ = ∑ a : Subtype q, wR a.1 * F a.1 / Zq :=
         sum_right_on_union p q (fun a => wR a * F a / Zq)
       _ = _ := by rw [← Finset.sum_div]
@@ -1196,19 +1197,18 @@ theorem absoluteOfSignedHom_surjective {D : Set Lattice} (C : PlanarBoundaryData
 
 noncomputable instance absoluteFiniteOfAdmissible {D : Set Lattice}
     (C : PlanarBoundaryData D) [Admissible C] : Finite (AbsoluteHom C) := by
-  letI : Finite (SignedHom C) := Admissible.finite
+  let : Finite (SignedHom C) := Admissible.finite
   exact Finite.of_surjective (absoluteOfSignedHom C) (absoluteOfSignedHom_surjective C)
 
 noncomputable instance absoluteNonemptyOfAdmissible {D : Set Lattice}
     (C : PlanarBoundaryData D) [Admissible C] : Nonempty (AbsoluteHom C) := by
-  letI : Nonempty (SignedHom C) := Admissible.nonempty
+  let : Nonempty (SignedHom C) := Admissible.nonempty
   exact Nonempty.map (absoluteOfSignedHom C) inferInstance
 
 /-- Positive normalization of the actual profile weight. -/
 theorem profileWeight_sum_pos {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Finite (AbsoluteHom C)] [Nonempty (AbsoluteHom C)] :
     0 < ∑ x : AbsoluteHom C, profileWeight C x := by
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   exact Finset.sum_pos (fun x _ => profileWeight_pos C x) Finset.univ_nonempty
 
 noncomputable instance signedFiniteOfAdmissible {D : Set Lattice}
@@ -1262,8 +1262,6 @@ theorem signedHom_cbc {D : Set Lattice} [Fintype D]
     (hF : Monotone F) :
     (∑ h : SignedHom C, F h.1) / (Fintype.card (SignedHom C) : ℝ) ≤
       (∑ h : SignedHom C', F h.1) / (Fintype.card (SignedHom C') : ℝ) := by
-  letI : Fintype (SignedHom C) := Fintype.ofFinite _
-  letI : Fintype (SignedHom C') := Fintype.ofFinite _
   have hp : ∀ {a b : PlanarHeight D}, SignedCondition C a → SignedCondition C b →
       SignedCondition C (a ⊓ b) ∧ SignedCondition C (a ⊔ b) :=
     fun ha hb => signed_condition_inf_sup (SignedBoundaryOrder.refl C) ha hb
@@ -1290,12 +1288,6 @@ theorem absoluteHom_cbc {D : Set Lattice} [Fintype D]
         (∑ x : AbsoluteHom C, profileWeight C x) ≤
       (∑ x : AbsoluteHom C', profileWeight C' x * F x.1) /
         (∑ x : AbsoluteHom C', profileWeight C' x) := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Nonempty (AbsoluteHom C) := absoluteNonemptyOfAdmissible C
-  letI : Nonempty (AbsoluteHom C') := absoluteNonemptyOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
   have hp : ∀ {a b : PlanarProfile D}, AbsoluteCondition C a → AbsoluteCondition C b →
       AbsoluteCondition C (a ⊓ b) ∧ AbsoluteCondition C (a ⊔ b) :=
     fun ha hb => absolute_condition_inf_sup (BoundaryOrder.refl C) ha hb
@@ -1322,7 +1314,6 @@ theorem signedHom_weighted_fkg {D : Set Lattice}
     (F G : SignedHom C → ℝ) (hF : Monotone F) (hG : Monotone G) :
     (∑ h : SignedHom C, F h) * (∑ h : SignedHom C, G h) ≤
       (Fintype.card (SignedHom C) : ℝ) * ∑ h : SignedHom C, F h * G h := by
-  letI : Fintype (SignedHom C) := Fintype.ofFinite _
   have base : ∀ K L : SignedHom C → ℝ, 0 ≤ K → 0 ≤ L → Monotone K → Monotone L →
       (∑ h : SignedHom C, (1 : ℝ) * K h) * (∑ h : SignedHom C, (1 : ℝ) * L h) ≤
         (∑ _h : SignedHom C, (1 : ℝ)) * ∑ h : SignedHom C,
@@ -1343,7 +1334,6 @@ theorem signedHom_fkg {D : Set Lattice}
     ((∑ h : SignedHom C, F h) / (Fintype.card (SignedHom C) : ℝ)) *
         ((∑ h : SignedHom C, G h) / (Fintype.card (SignedHom C) : ℝ)) ≤
       (∑ h : SignedHom C, F h * G h) / (Fintype.card (SignedHom C) : ℝ) := by
-  letI : Fintype (SignedHom C) := Fintype.ofFinite _
   have h := normalized_fkg_of_weighted_aux (fun _ : SignedHom C => (1 : ℝ)) F G
     (by simpa using signedHom_weighted_fkg C F G hF hG) (signedUniform_sum_pos C)
   simpa using h
@@ -1356,8 +1346,6 @@ theorem absoluteHom_weighted_fkg {D : Set Lattice} [Fintype D]
         (∑ x : AbsoluteHom C, profileWeight C x * G x) ≤
       (∑ x : AbsoluteHom C, profileWeight C x) *
         ∑ x : AbsoluteHom C, profileWeight C x * (F x * G x) := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   have base : ∀ K L : AbsoluteHom C → ℝ, 0 ≤ K → 0 ≤ L → Monotone K → Monotone L →
       (∑ x : AbsoluteHom C, profileWeight C x * K x) *
           (∑ x : AbsoluteHom C, profileWeight C x * L x) ≤
@@ -1386,9 +1374,6 @@ theorem absoluteHom_fkg {D : Set Lattice} [Fintype D]
         (∑ x : AbsoluteHom C, profileWeight C x)) ≤
     (∑ x : AbsoluteHom C, profileWeight C x * (F x * G x)) /
       (∑ x : AbsoluteHom C, profileWeight C x) := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Nonempty (AbsoluteHom C) := absoluteNonemptyOfAdmissible C
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   exact normalized_fkg_of_weighted_aux (profileWeight C) F G
     (absoluteHom_weighted_fkg C F G hF hG) (profileWeight_sum_pos C)
 
@@ -1486,7 +1471,7 @@ lemma planarProfileOfHeight_signedPlanarHeight {D : Set Lattice}
   by_cases hv : 0 < x.1 v
   · rw [dif_pos hv, abs_mul, abs_componentSign, one_mul, abs_of_pos hv]
   · have hz : x.1 v = 0 := le_antisymm (le_of_not_gt hv) (x.2.2 v)
-    simp [hv, hz]
+    simp [hz]
 
 /-- The exact signed fibre over one compatible absolute profile. -/
 abbrev AbsoluteHeightFiber {D : Set Lattice} (x : PlanarProfile D) :=
@@ -1793,8 +1778,6 @@ theorem card_signedHom {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Admissible C] :
     Fintype.card (SignedHom C) =
       ∑ x : AbsoluteHom C, 2 ^ Fintype.card (FreeComponent x.1 C.Bpos) := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   rw [Fintype.card_congr (signedHomEquivSigma C), Fintype.card_sigma]
   apply Finset.sum_congr rfl
   intro x _
@@ -1807,8 +1790,6 @@ theorem sum_signedHom_absolute {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Admissible C] (F : PlanarProfile D → ℝ) :
     (∑ h : SignedHom C, F (absoluteOfSignedHom C h).1) =
       ∑ x : AbsoluteHom C, profileWeight C x * F x.1 := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   calc
     (∑ h : SignedHom C, F (absoluteOfSignedHom C h).1) =
         ∑ q : (Σ x : AbsoluteHom C, BoundaryHeightFiber x.1 C.Bpos), F q.1.1 := by
@@ -1828,275 +1809,8 @@ theorem sum_signedHom_absolute {D : Set Lattice} [Fintype D]
 theorem card_signedHom_cast {D : Set Lattice} [Fintype D]
     (C : PlanarBoundaryData D) [Admissible C] :
     (Fintype.card (SignedHom C) : ℝ) = ∑ x : AbsoluteHom C, profileWeight C x := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
   rw [card_signedHom C]
   simp only [profileWeight, Nat.cast_sum, Nat.cast_pow, Nat.cast_ofNat]
-
-
-
-noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
-
-private def cum {α : Type*} [Fintype α] [LinearOrder α] (p : α → ℝ) (i : α) : ℝ :=
-  ∑ k, if k ≤ i then p k else 0
-
-private def pre {α : Type*} [Fintype α] [LinearOrder α] (p : α → ℝ) (i : α) : ℝ :=
-  ∑ k, if k < i then p k else 0
-
-private def w {α β : Type*} [Fintype α] [LinearOrder α] [Fintype β] [LinearOrder β]
-    (p : α → ℝ) (q : β → ℝ) (i : α) (j : β) : ℝ :=
-  max 0 (min (cum p i) (cum q j) - max (pre p i) (pre q j))
-
-private lemma pre_le_cum {α : Type*} [Fintype α] [LinearOrder α]
-    {p : α → ℝ} (hp : 0 ≤ p) (i : α) : pre p i ≤ cum p i := by
-  apply Finset.sum_le_sum
-  intro k _
-  by_cases hk : k < i
-  · simp [hk, hk.le, hp k]
-  · simp only [hk, ↓reduceIte]
-    split
-    · exact hp k
-    · exact le_rfl
-
-private lemma cum_sub_pre {α : Type*} [Fintype α] [LinearOrder α]
-    (p : α → ℝ) (i : α) : cum p i - pre p i = p i := by
-  unfold cum pre
-  rw [← Finset.sum_sub_distrib]
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro b _ hb
-    by_cases hbi : b ≤ i
-    · have hlt : b < i := lt_of_le_of_ne hbi hb
-      simp [hbi, hlt]
-    · have hib : i ≤ b := le_of_not_ge hbi
-      simp [hbi, not_lt.mpr hib]
-  · simp
-
-private lemma pre_nonneg {α : Type*} [Fintype α] [LinearOrder α]
-    {p : α → ℝ} (hp : 0 ≤ p) (i : α) : 0 ≤ pre p i := by
-  apply Finset.sum_nonneg
-  intro k _
-  split
-  · exact hp k
-  · exact le_rfl
-
-private lemma cum_nonneg {α : Type*} [Fintype α] [LinearOrder α]
-    {p : α → ℝ} (hp : 0 ≤ p) (i : α) : 0 ≤ cum p i := by
-  apply Finset.sum_nonneg
-  intro k _
-  split
-  · exact hp k
-  · exact le_rfl
-
-private lemma cum_le_one {α : Type*} [Fintype α] [LinearOrder α]
-    {p : α → ℝ} (hp : 0 ≤ p) (hsum : ∑ k, p k = 1) (i : α) : cum p i ≤ 1 := by
-  rw [← hsum]
-  apply Finset.sum_le_sum
-  intro k _
-  split
-  · exact le_rfl
-  · exact hp k
-
-private lemma overlap_identity {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d) :
-    max 0 (min b d - max a c) = max 0 (min b d - a) - max 0 (min b c - a) := by
-  simp only [max_def, min_def]
-  split_ifs <;> linarith
-
-private lemma w_nonneg {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] (p : α → ℝ) (q : β → ℝ) (i : α) (j : β) :
-    0 ≤ w p q i j := le_max_left _ _
-
-/-- The one fixed row has the prescribed mass by a telescoping overlap sum. -/
-private lemma sum_w_row {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] {p : α → ℝ} {q : β → ℝ}
-    (hp : 0 ≤ p) (hq : 0 ≤ q) (hpsum : ∑ k, p k = 1) (hqsum : ∑ k, q k = 1)
-    (i : α) : ∑ j : β, w p q i j = p i := by
-  let n := Fintype.card β
-  let eu : (↥(Finset.univ : Finset β)) ≃o β := {
-    toFun := fun x => x.1
-    invFun := fun x => ⟨x, Finset.mem_univ x⟩
-    left_inv := fun _ => rfl
-    right_inv := fun _ => rfl
-    map_rel_iff' := by intros; rfl }
-  let e : Fin n ≃o β := (Finset.orderIsoOfFin Finset.univ (by simp [n])).trans eu
-  let Q : ℕ → ℝ := fun r => ∑ k : Fin n, if k.1 < r then q (e k) else 0
-  let T : ℝ → ℝ := fun t => max 0 (min (cum p i) t - pre p i)
-  have hcum (j : Fin n) : cum q (e j) = Q (j.1 + 1) := by
-    unfold cum Q
-    calc
-      (∑ k, if k ≤ e j then q k else 0) =
-          ∑ k : Fin n, if e k ≤ e j then q (e k) else 0 := by
-        symm
-        apply Fintype.sum_equiv e.toEquiv
-        intro k
-        rfl
-      _ = Q (j.1 + 1) := by
-        apply Finset.sum_congr rfl
-        intro k _
-        by_cases hk : k ≤ j
-        · have hle : e k ≤ e j := e.le_iff_le.mpr hk
-          have hlt : k.1 < j.1 + 1 := by omega
-          simp [hle, hlt]
-        · have hnle : ¬ e k ≤ e j := fun h => hk (e.le_iff_le.mp h)
-          have hnlt : ¬ k.1 < j.1 + 1 := by omega
-          simp [hnle, hnlt]
-  have hpre (j : Fin n) : pre q (e j) = Q j.1 := by
-    unfold pre Q
-    calc
-      (∑ k, if k < e j then q k else 0) =
-          ∑ k : Fin n, if e k < e j then q (e k) else 0 := by
-        symm
-        apply Fintype.sum_equiv e.toEquiv
-        intro k
-        rfl
-      _ = Q j.1 := by
-        apply Finset.sum_congr rfl
-        intro k _
-        by_cases hk : k < j
-        · have hlt : e k < e j := e.lt_iff_lt.mpr hk
-          have hlt' : k.1 < j.1 := hk
-          simp [hlt, hlt']
-        · have hnlt : ¬ e k < e j := fun h => hk (e.lt_iff_lt.mp h)
-          have hnlt' : ¬ k.1 < j.1 := hk
-          simp [hnlt, hnlt']
-  have hstep (j : Fin n) : w p q i (e j) = T (Q (j.1 + 1)) - T (Q j.1) := by
-    unfold w T
-    rw [hcum, hpre]
-    have hQ : Q j.1 ≤ Q (j.1 + 1) := by
-      rw [← hpre j, ← hcum j]
-      exact pre_le_cum hq (e j)
-    exact overlap_identity (pre_le_cum hp i) hQ
-  calc
-    (∑ j : β, w p q i j) = ∑ j : Fin n, w p q i (e j) := by
-      symm
-      apply Fintype.sum_equiv e.toEquiv
-      intro j
-      rfl
-    _ = ∑ j : Fin n, (T (Q (j.1 + 1)) - T (Q j.1)) := by
-      apply Finset.sum_congr rfl
-      intro j _
-      exact hstep j
-    _ = ∑ r ∈ Finset.range n, (T (Q (r + 1)) - T (Q r)) := by
-      exact Fin.sum_univ_eq_sum_range (fun r => T (Q (r + 1)) - T (Q r)) n
-    _ = T (Q n) - T (Q 0) := Finset.sum_range_sub (fun r => T (Q r)) n
-    _ = p i := by
-      have hQn : Q n = 1 := by
-        unfold Q
-        calc
-          _ = ∑ k : Fin n, q (e k) := by
-            apply Finset.sum_congr rfl
-            intro k _
-            simp [k.2]
-          _ = ∑ k : β, q k := e.toEquiv.sum_comp q
-          _ = 1 := hqsum
-      have hQ0 : Q 0 = 0 := by simp [Q]
-      rw [hQn, hQ0]
-      have hle : cum p i ≤ 1 := cum_le_one hp hpsum i
-      have hnonneg : 0 ≤ cum p i := cum_nonneg hp i
-      have hpre0 : 0 ≤ pre p i := pre_nonneg hp i
-      have hpc : pre p i ≤ cum p i := pre_le_cum hp i
-      simp only [T]
-      rw [min_eq_left hle, min_eq_right hnonneg]
-      rw [max_eq_right (by linarith : 0 ≤ cum p i - pre p i)]
-      rw [max_eq_left (by linarith : 0 - pre p i ≤ 0)]
-      simpa using cum_sub_pre p i
-
-
-noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
-
-private lemma w_comm {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] (p : α → ℝ) (q : β → ℝ) (i : α) (j : β) :
-    w p q i j = w q p j i := by
-  unfold w
-  rw [min_comm (cum p i) (cum q j), max_comm (pre p i) (pre q j)]
-
-private lemma sum_w_col {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] {p : α → ℝ} {q : β → ℝ}
-    (hp : 0 ≤ p) (hq : 0 ≤ q) (hpsum : ∑ k, p k = 1) (hqsum : ∑ k, q k = 1)
-    (j : β) : ∑ i : α, w p q i j = q j := by
-  calc
-    _ = ∑ i : α, w q p j i := by
-      apply Finset.sum_congr rfl
-      intro i _
-      exact w_comm p q i j
-    _ = q j := sum_w_row hq hp hqsum hpsum j
-
-private lemma sum_w {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] {p : α → ℝ} {q : β → ℝ}
-    (hp : 0 ≤ p) (hq : 0 ≤ q) (hpsum : ∑ k, p k = 1) (hqsum : ∑ k, q k = 1) :
-    ∑ z : α × β, w p q z.1 z.2 = 1 := by
-  rw [Fintype.sum_prod_type]
-  calc
-    _ = ∑ i : α, p i := by
-      apply Finset.sum_congr rfl
-      intro i _
-      exact sum_w_row hp hq hpsum hqsum i
-    _ = 1 := hpsum
-
-private def valueCdf {α : Type*} [Fintype α] (a : α → ℤ) (p : α → ℝ) (z : ℤ) : ℝ :=
-  ∑ i, if a i ≤ z then p i else 0
-
-private lemma ordered_w_of_cdf {α β : Type*} [Fintype α] [LinearOrder α]
-    [Fintype β] [LinearOrder β] (a : α → ℤ) (b : β → ℤ)
-    (ha : StrictMono a) (hb : StrictMono b) {p : α → ℝ} {q : β → ℝ}
-    (hp : 0 ≤ p) (hq : 0 ≤ q)
-    (hcdf : ∀ z, valueCdf b q z ≤ valueCdf a p z)
-    (i : α) (j : β) (hij : w p q i j ≠ 0) : a i ≤ b j := by
-  by_contra hn
-  have hba : b j < a i := lt_of_not_ge hn
-  have hqp : cum q j ≤ pre p i := by
-    have hpre : valueCdf a p (b j) ≤ pre p i := by
-      unfold valueCdf pre
-      apply Finset.sum_le_sum
-      intro k _
-      by_cases hk : a k ≤ b j
-      · have hki : k < i := ha.lt_iff_lt.mp (lt_of_le_of_lt hk hba)
-        simp [hk, hki, hp k]
-      · simp only [hk, ↓reduceIte]
-        split
-        · exact hp k
-        · exact le_rfl
-    have hcq : cum q j = valueCdf b q (b j) := by
-      unfold cum valueCdf
-      apply Finset.sum_congr rfl
-      intro k _
-      by_cases hk : k ≤ j
-      · have hv : b k ≤ b j := hb.le_iff_le.mpr hk
-        simp [hk, hv]
-      · have hv : ¬ b k ≤ b j := fun h => hk (hb.le_iff_le.mp h)
-        simp [hk, hv]
-    calc
-      cum q j = valueCdf b q (b j) := hcq
-      _ ≤ valueCdf a p (b j) := hcdf _
-      _ ≤ pre p i := hpre
-  have hmin : min (cum p i) (cum q j) ≤ max (pre p i) (pre q j) := by
-    exact (min_le_right _ _).trans (hqp.trans (le_max_left _ _))
-  apply hij
-  unfold w
-  exact max_eq_left (sub_nonpos.mpr hmin)
-
-/-- The explicit finite quantile coupling for integer-valued one-site laws. -/
-private theorem exists_integer_quantile_coupling {α β : Type*}
-    [Fintype α] [LinearOrder α] [Fintype β] [LinearOrder β]
-    (a : α → ℤ) (b : β → ℤ) (ha : StrictMono a) (hb : StrictMono b)
-    (p : α → ℝ) (q : β → ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q)
-    (hpsum : ∑ i, p i = 1) (hqsum : ∑ i, q i = 1)
-    (hcdf : ∀ z, valueCdf b q z ≤ valueCdf a p z) :
-    ∃ c : α × β → ℝ, (∀ z, 0 ≤ c z) ∧ (∑ z, c z = 1) ∧
-      (∀ i, ∑ j, c (i, j) = p i) ∧ (∀ j, ∑ i, c (i, j) = q j) ∧
-      (∀ i j, c (i, j) ≠ 0 → a i ≤ b j) := by
-  refine ⟨fun z => w p q z.1 z.2, ?_, ?_, ?_, ?_, ?_⟩
-  · intro z
-    exact w_nonneg p q z.1 z.2
-  · exact sum_w hp hq hpsum hqsum
-  · intro i
-    exact sum_w_row hp hq hpsum hqsum i
-  · intro j
-    exact sum_w_col hp hq hpsum hqsum j
-  · exact ordered_w_of_cdf a b ha hb hp hq hcdf
-
 
 /-- Finite common carrier for two adapted boundary conditions. -/
 abbrev CrossProfiles {D : Set Lattice}
@@ -2195,16 +1909,10 @@ private lemma local_cdf_neg_comparison {D : Set Lattice} [Fintype D]
         -(if crossCentre v x.1 ≤ z then (1 : ℝ) else 0)) /
         (∑ x : {x : CrossProfiles C C' // SameOutside v t x},
           (crossRightLaw C C').weight x.1) := by
-  letI : DistribLattice (CrossProfiles C C') := unionDistribLattice _ _
+  let : DistribLattice (CrossProfiles C C') := unionDistribLattice _ _
     (fun ha hb => absolute_condition_inf_sup (BoundaryOrder.refl C) ha hb)
     (fun ha hb => absolute_condition_inf_sup (BoundaryOrder.refl C') ha hb)
     (fun ha hb => absolute_condition_inf_sup hCC' ha hb)
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
-  letI : Finite (CrossProfiles C C') := crossProfilesFinite C C'
-  letI : Fintype (CrossProfiles C C') := Fintype.ofFinite _
   have hp : ∀ {a b : CrossProfiles C C'}, SameOutside v s a → SameOutside v s b →
       SameOutside v s (a ⊓ b) ∧ SameOutside v s (a ⊔ b) := by
     intro a b ha hb
@@ -2266,7 +1974,7 @@ private lemma local_cdf_neg_comparison {D : Set Lattice} [Fintype D]
 private lemma local_neg_cdf_raw_eq_kernel {D : Set Lattice} [Fintype D]
     (C C' : PlanarBoundaryData D) [Admissible C] [Admissible C']
     (μ : TorusLimit.SupportedFiniteLaw (CrossProfiles C C'))
-    (v : D) (s : CrossProfiles C C') (hs : μ.support s) (z : ℤ) :
+    (v : D) (s : CrossProfiles C C') (z : ℤ) :
     (∑ x : {x : CrossProfiles C C' // SameOutside v s x},
       μ.weight x.1 * -(if crossCentre v x.1 ≤ z then (1 : ℝ) else 0)) /
         (∑ x : {x : CrossProfiles C C' // SameOutside v s x}, μ.weight x.1) =
@@ -2320,8 +2028,8 @@ private lemma local_cdf_le {D : Set Lattice} [Fintype D]
       if crossCentre v x.1 ≤ z then
         TorusLimit.PositiveFiniteLaw.fiberKernel
           (crossLeftLaw C C').weight (SameOutside v) s x.1 else 0 := by
-  have hL := local_neg_cdf_raw_eq_kernel C C' (crossLeftLaw C C') v s hs z
-  have hR := local_neg_cdf_raw_eq_kernel C C' (crossRightLaw C C') v t ht z
+  have hL := local_neg_cdf_raw_eq_kernel C C' (crossLeftLaw C C') v s z
+  have hR := local_neg_cdf_raw_eq_kernel C C' (crossRightLaw C C') v t z
   have h := local_cdf_neg_comparison C C' hCC' v s t hs ht hst z
   rw [hL, hR] at h
   exact neg_le_neg_iff.mp h
@@ -2406,19 +2114,11 @@ noncomputable def planarAbsoluteLocalOrderedCoupling {D : Set Lattice} [Fintype 
         simp [hx]
       _ = 1 := TorusLimit.SupportedFiniteLaw.sum_fiberKernel_of_support
         ν (SameOutside.refl v) t ht
-  have hcdf : ∀ z, valueCdf b q z ≤ valueCdf a p z := by
-    intro z
-    exact local_cdf_le C C' hCC' v s t hs ht hst z
-  have hex := exists_integer_quantile_coupling a b ha hb p q hp hq hpSum hqSum hcdf
+  have hex := ExactAbsoluteObservation.exists_integer_quantile_coupling
+    a b ha hb p q hp hq hpSum hqSum (local_cdf_le C C' hCC' v s t hs ht hst)
   let c : A × B → ℝ := Classical.choose hex
-  have hc : (∀ z, 0 ≤ c z) ∧ (∑ z, c z = 1) ∧
-      (∀ i, ∑ j, c (i, j) = p i) ∧ (∀ j, ∑ i, c (i, j) = q j) ∧
-      (∀ i j, c (i, j) ≠ 0 → a i ≤ b j) := Classical.choose_spec hex
-  have hc0 := hc.1
-  have hcsum := hc.2.1
-  have hcfst := hc.2.2.1
-  have hcsnd := hc.2.2.2.1
-  have hcord := hc.2.2.2.2
+  obtain ⟨hc0, _, hcfst, hcsnd, hcord⟩ := Classical.choose_spec hex
+  change ∀ z, 0 ≤ c z at hc0
   let lift : CrossProfiles C C' × CrossProfiles C C' → ℝ := fun z =>
     if hx : SameOutside v s z.1 then
       if hy : SameOutside v t z.2 then c (⟨z.1, hx⟩, ⟨z.2, hy⟩) else 0 else 0
@@ -2727,7 +2427,8 @@ decreasing_by
     · refine ⟨v, Finset.mem_univ _, ?_⟩
       apply (Int.toNat_lt_toNat (show 0 < x.1.1 v - y.1.1 v by omega)).2
       rw [hmself]
-      dsimp [mid, z] <;> omega
+      dsimp [mid, z]
+      omega
 
 /-- The actual supported one-coordinate update graph is connected through the
 pointwise minimum of two compatible profiles. -/
@@ -2813,13 +2514,11 @@ theorem crossRight_updateConnected {D : Set Lattice} [Fintype D]
 /-- Componentwise minimum of an actual nonempty adapted support. -/
 noncomputable def absoluteHomMinimum {D : Set Lattice} [Fintype D] (C : PlanarBoundaryData D)
     [Admissible C] : AbsoluteHom C := by
-  letI : Nonempty (AbsoluteHom C) := absoluteNonemptyOfAdmissible C
   exact Finset.inf' Finset.univ Finset.univ_nonempty id
 
 /-- Componentwise maximum of an actual nonempty adapted support. -/
 noncomputable def absoluteHomMaximum {D : Set Lattice} [Fintype D] (C : PlanarBoundaryData D)
     [Admissible C] : AbsoluteHom C := by
-  letI : Nonempty (AbsoluteHom C) := absoluteNonemptyOfAdmissible C
   exact Finset.sup' Finset.univ Finset.univ_nonempty id
 
 lemma absoluteHomMinimum_le {D : Set Lattice} [Fintype D] (C : PlanarBoundaryData D)
@@ -2858,13 +2557,7 @@ theorem crossLeft_pointMass_tendsto {D : Set Lattice} [Fintype D] [Nonempty D]
       (TorusLimit.PositiveFiniteLaw.pointMass x.1) n z)
       Filter.atTop (𝓝 ((crossLeftLaw C C').weight z /
         ∑ w, (crossLeftLaw C C').weight w)) := by
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State (crossLeftLaw C C')) := ⟨x⟩
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
-  letI : Finite (CrossProfiles C C') := crossProfilesFinite C C'
-  letI : Fintype (CrossProfiles C C') := Fintype.ofFinite _
+  let : Nonempty (TorusLimit.SupportedFiniteLaw.State (crossLeftLaw C C')) := ⟨x⟩
   let μ := crossLeftLaw C C'
   have h := TorusLimit.SupportedFiniteLaw.tendsto_sum_iterateUpdates_pointMass_mul_of_period_of_updateConnected
     μ (fun v => SameOutside v) (SameOutside.refl)
@@ -2886,13 +2579,7 @@ theorem crossRight_pointMass_tendsto {D : Set Lattice} [Fintype D] [Nonempty D]
       (TorusLimit.PositiveFiniteLaw.pointMass x.1) n z)
       Filter.atTop (𝓝 ((crossRightLaw C C').weight z /
         ∑ w, (crossRightLaw C C').weight w)) := by
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State (crossRightLaw C C')) := ⟨x⟩
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
-  letI : Finite (CrossProfiles C C') := crossProfilesFinite C C'
-  letI : Fintype (CrossProfiles C C') := Fintype.ofFinite _
+  let : Nonempty (TorusLimit.SupportedFiniteLaw.State (crossRightLaw C C')) := ⟨x⟩
   let ν := crossRightLaw C C'
   have h := TorusLimit.SupportedFiniteLaw.tendsto_sum_iterateUpdates_pointMass_mul_of_period_of_updateConnected
     ν (fun v => SameOutside v) (SameOutside.refl)
@@ -2921,20 +2608,14 @@ theorem nonempty_planarAbsoluteNormalizedOrderedCoupling {D : Set Lattice}
     [Admissible C] [Admissible C'] (hCC' : BoundaryOrder C C') :
     Nonempty (TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
       (crossLeftLaw C C') (crossRightLaw C C')) := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
-  letI : Finite (CrossProfiles C C') := crossProfilesFinite C C'
-  letI : Fintype (CrossProfiles C C') := Fintype.ofFinite _
   let μ := crossLeftLaw C C'
   let ν := crossRightLaw C C'
   let x : TorusLimit.SupportedFiniteLaw.State μ :=
     absoluteHomToCrossLeft C C' (absoluteHomMinimum C)
   let y : TorusLimit.SupportedFiniteLaw.State ν :=
     absoluteHomToCrossRight C C' (absoluteHomMaximum C')
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State μ) := ⟨x⟩
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State ν) := ⟨y⟩
+  let : Nonempty (TorusLimit.SupportedFiniteLaw.State μ) := ⟨x⟩
+  let : Nonempty (TorusLimit.SupportedFiniteLaw.State ν) := ⟨y⟩
   have hxy : x.1 ≤ y.1 := absoluteHomMinimum_le_maximum hCC'
   have hlocal : ∀ v : D, ∀ p : CrossProfiles C C' × CrossProfiles C C',
       TorusLimit.SupportedFiniteLaw.SupportedPair μ ν p → p.1 ≤ p.2 →
@@ -2970,10 +2651,6 @@ theorem planarAbsoluteNormalizedOrderedPMF_map_fst {D : Set Lattice}
     [Admissible C] [Admissible C'] (hCC' : BoundaryOrder C C') :
     (planarAbsoluteNormalizedOrderedPMF C C' hCC').map Prod.fst =
       TorusLimit.RaySpinkaM2.normalizedSupportedPMF (crossLeftLaw C C') := by
-  let μ := crossLeftLaw C C'
-  let x : TorusLimit.SupportedFiniteLaw.State μ :=
-    absoluteHomToCrossLeft C C' (absoluteHomMinimum C)
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State μ) := ⟨x⟩
   exact (planarAbsoluteNormalizedOrderedCoupling C C' hCC').map_fst
 
 /-- Second raw marginal of the chosen product PMF. -/
@@ -2982,10 +2659,6 @@ theorem planarAbsoluteNormalizedOrderedPMF_map_snd {D : Set Lattice}
     [Admissible C] [Admissible C'] (hCC' : BoundaryOrder C C') :
     (planarAbsoluteNormalizedOrderedPMF C C' hCC').map Prod.snd =
       TorusLimit.RaySpinkaM2.normalizedSupportedPMF (crossRightLaw C C') := by
-  let ν := crossRightLaw C C'
-  let y : TorusLimit.SupportedFiniteLaw.State ν :=
-    absoluteHomToCrossRight C C' (absoluteHomMaximum C')
-  letI : Nonempty (TorusLimit.SupportedFiniteLaw.State ν) := ⟨y⟩
   exact (planarAbsoluteNormalizedOrderedCoupling C C' hCC').map_snd
 
 /-- Every positive-mass pair is ordered. -/
@@ -3002,7 +2675,7 @@ private lemma supported_normalized_subsingleton {Ω : Type*} [Fintype Ω]
     [Subsingleton Ω] (μ : TorusLimit.SupportedFiniteLaw Ω)
     (x : TorusLimit.SupportedFiniteLaw.State μ) (z : Ω) :
     μ.weight z / ∑ w, μ.weight w = if z = x.1 then 1 else 0 := by
-  letI : Unique Ω := uniqueOfSubsingleton x.1
+  let : Unique Ω := uniqueOfSubsingleton x.1
   have hpos : 0 < μ.weight x.1 := μ.weight_pos x.1 x.2
   have hsum : (∑ w, μ.weight w) = μ.weight x.1 := by
     rw [Fintype.sum_unique]
@@ -3017,12 +2690,6 @@ noncomputable def empty_planarAbsoluteNormalizedOrderedCoupling {D : Set Lattice
     [Admissible C] [Admissible C'] :
     TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
       (crossLeftLaw C C') (crossRightLaw C C') := by
-  letI : Finite (AbsoluteHom C) := absoluteFiniteOfAdmissible C
-  letI : Finite (AbsoluteHom C') := absoluteFiniteOfAdmissible C'
-  letI : Fintype (AbsoluteHom C) := Fintype.ofFinite _
-  letI : Fintype (AbsoluteHom C') := Fintype.ofFinite _
-  letI : Finite (CrossProfiles C C') := crossProfilesFinite C C'
-  letI : Fintype (CrossProfiles C C') := Fintype.ofFinite _
   letI : Subsingleton (CrossProfiles C C') := ⟨fun x y => by
     apply Subtype.ext
     apply Subtype.ext
@@ -3079,7 +2746,8 @@ noncomputable def empty_planarAbsoluteNormalizedOrderedCoupling {D : Set Lattice
               simp [δ]
         _ = _ := by
           change (if a = x.1 then 1 else 0) = _
-          convert (supported_normalized_subsingleton μ x a).symm using 1 <;> congr
+          convert (supported_normalized_subsingleton μ x a).symm using 1
+          congr
     snd_margin := by
       intro b
       calc
@@ -3095,7 +2763,8 @@ noncomputable def empty_planarAbsoluteNormalizedOrderedCoupling {D : Set Lattice
               simp [δ]
         _ = _ := by
           change (if b = y.1 then 1 else 0) = _
-          convert (supported_normalized_subsingleton ν y b).symm using 1 <;> congr
+          convert (supported_normalized_subsingleton ν y b).symm using 1
+          congr
     ordered := by
       intro p hp
       rw [Subsingleton.elim p.1 p.2]
@@ -3144,7 +2813,5 @@ theorem planarAbsoluteOrderedPMF_ordered {D : Set Lattice}
     (hp : p ∈ (planarAbsoluteOrderedPMF C C' hCC').support) : p.1 ≤ p.2 := by
   exact (planarAbsoluteOrderedCoupling C C' hCC').ordered_of_mem_support hp
 
-end
-end
 end
 end SquareIce.RaySpinkaPlanarFKG

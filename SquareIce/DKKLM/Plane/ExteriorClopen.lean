@@ -1,7 +1,6 @@
 import SquareIce.DKKLM.FiniteEnergy.GeneralExteriorFiniteEnergy
 import SquareIce.Probability.Estimates.ExternalFiniteCoordinateClopen
 import SquareIce.RaySpinka.Limit.LimitCoupling
-import SquareIce.DKKLM.Plane.SpinLaw
 
 set_option autoImplicit false
 set_option warningAsError true

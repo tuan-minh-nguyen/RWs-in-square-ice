@@ -1,6 +1,5 @@
 import SquareIce.Components.Heights.HeightGauge
 import SquareIce.TorusLimit.FilledPlanarRegion
-import SquareIce.InfiniteVolume.Basic
 import SquareIce.TorusLimit.AgreementDiagonalGeometry
 
 /-! # Discrete odd-face components in the embedded agreement graph -/

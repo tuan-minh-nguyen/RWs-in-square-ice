@@ -14,9 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import SquareIce.TorusLimit.BalancedPlaneHighProbability
 import SquareIce.TorusLimit.NativeWindingConditioningDefect
-import SquareIce.TorusLimit.BalancedCenteredDensityComparison
 
 /-!
 # E1 and DCHLRR height variance on one prescribed full-plane law

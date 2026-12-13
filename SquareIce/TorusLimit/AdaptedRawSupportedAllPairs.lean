@@ -1,6 +1,5 @@
 import SquareIce.TorusLimit.AdaptedRawSupportedResidualAssembly
 import SquareIce.TorusLimit.AdaptedProfileSupportedCBC
-import SquareIce.TorusLimit.AbsoluteProfileRootedHolley
 
 /-!
 # Complete supported all-pairs adapted local CBC assembly

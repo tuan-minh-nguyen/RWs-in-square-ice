@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.FiberRadius
-import SquareIce.TorusLimit.ZeroWinding
 
 /-!
 # An exact wired radius numerator on the flat odd-height family

@@ -2,7 +2,6 @@ import SquareIce.RaySpinka.Coupling.ConditionalExploration
 import SquareIce.RaySpinka.Estimates.RestartSuccess
 import SquareIce.RaySpinka.Estimates.EnclosingBoundaries
 import SquareIce.RaySpinka.Finite.DiamondConnectivity
-import SquareIce.RaySpinka.Finite.SourceDiamonds
 
 set_option warningAsError true
 

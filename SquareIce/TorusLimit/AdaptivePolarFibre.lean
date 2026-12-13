@@ -1,6 +1,5 @@
 import SquareIce.TorusLimit.E8PlanarHeightFibre
 import SquareIce.TorusLimit.AdaptiveProtectiveCriterion
-import SquareIce.DKKLM.Circuit.CircuitBoundReduction
 import SquareIce.TorusLimit.E8GeometricCircuitComparison
 
 /-!

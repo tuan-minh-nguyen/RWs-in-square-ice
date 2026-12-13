@@ -1,4 +1,4 @@
-import SquareIce.RaySpinka.Estimates.UnconditionedReturnEmptyFibres
+import SquareIce.RaySpinka.Estimates.UnconditionedStoppedReturn
 import SquareIce.RaySpinka.Coupling.SecondLargeDomainResampling
 
 set_option warningAsError true
@@ -26,7 +26,6 @@ namespace SquareIce.RaySpinka.Equation48GlobalMass
 
 open SquareIce SquareIce.RaySpinka
 open SquareIce.RaySpinka.UnconditionedStoppedReturn
-open SquareIce.RaySpinka.UnconditionedReturnEmptyFibres
 open SquareIce.RaySpinka.Cor43SourceGeometry
 open SquareIce.RaySpinka.GenuineExplorationLawM2
 open SquareIce.RaySpinka.GenuineExplorationHistory

@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Iteration.ProtectedNativeReturn
-import SquareIce.RaySpinka.Estimates.UnconditionedReturnEmptyFibres
 
 set_option warningAsError true
 
@@ -23,7 +22,6 @@ open SquareIce.RaySpinka
 open SquareIce.RaySpinka.ProtectedIteration
 open SquareIce.RaySpinka.ProtectedIteration.NativeReturn
 open SquareIce.RaySpinka.UnconditionedStoppedReturn
-open SquareIce.RaySpinka.UnconditionedReturnEmptyFibres
 open SquareIce.RaySpinkaGeneralHeight
 open SquareIce.RaySpinka.GenuineExplorationLawM2
 open SquareIce.RaySpinka.GenuineExplorationHistory
@@ -52,7 +50,7 @@ theorem probability_sourceDomain_native_protectedTau_returnDepth_lower
           (NativeExactZeroReturnAt (testBox G) G.current a0 h0 (returnDepth G C))
           (returnDepth G C) h ≤ returnDepth G C} := by
   apply probability_native_protectedTau_le_of_exactZero_lower
-  exact UnconditionedReturnEmptyFibres.probability_sourceDomain_unconditioned_stopped_returnDepth_exactZeroFirstInside_uniform_lower
+  exact UnconditionedStoppedReturn.probability_sourceDomain_unconditioned_stopped_returnDepth_exactZeroFirstInside_uniform_lower
     G C a0 ha h0 hgeom hgood
 
 /-- The exact protected non-success complement at the same native horizon.

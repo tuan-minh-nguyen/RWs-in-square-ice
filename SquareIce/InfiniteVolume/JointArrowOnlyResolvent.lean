@@ -1,5 +1,4 @@
 import SquareIce.InfiniteVolume.JointDualResponseComparison
-import SquareIce.InfiniteVolume.ActualMassiveResponse
 import SquareIce.InfiniteVolume.ScaledResponseGate
 
 /-!

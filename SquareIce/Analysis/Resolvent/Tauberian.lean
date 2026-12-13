@@ -1,5 +1,4 @@
 import SquareIce.MainMomentStatement
-import Mathlib
 
 /-!
 # Deterministic Laplace-to-time estimates
@@ -28,12 +27,11 @@ theorem moment_le_four_div_mul_integral
     intervalIntegral.integral_mono_on ht.le intervalIntegrable_const
       ((hNint.const_mul 2).add (hNrefl.const_mul 2)) hstep
   have hrefl : (∫ s in (0 : ℝ)..t, N (t - s)) = ∫ s in (0 : ℝ)..t, N s := by
-    simpa using intervalIntegral.integral_comp_sub_left N (a := (0 : ℝ)) (b := t) t
+    simp
   rw [intervalIntegral.integral_add (hNint.const_mul 2) (hNrefl.const_mul 2),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     hrefl] at havg
-  simp only [intervalIntegral.integral_const, sub_zero, zero_sub, smul_eq_mul,
-    mul_zero, sub_zero] at havg
+  simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul] at havg
   have hlin : t * N t ≤ 4 * ∫ s in (0 : ℝ)..t, N s := by
     convert havg using 1
     ring
@@ -174,7 +172,7 @@ theorem hasSum_laplace_nat_blocks
   change (∫ s in (0 : ℝ)..t, w ((n : ℝ) * t + s)) = _
   rw [integral_Ico_eq_integral_Ioc,
     ← intervalIntegral.integral_of_le (show (n : ℝ) * t ≤ (n : ℝ) * t + t by linarith)]
-  simpa using intervalIntegral.integral_comp_add_left w (a := (0 : ℝ)) (b := t) ((n : ℝ) * t)
+  simp
 
 /-- The block inequality in the paper gives an explicit upper bound for the
 Laplace transform at mass `1/(q*t)`. -/

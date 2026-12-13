@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.CountableMaxEntropyComponents
-import SquareIce.TorusLimit.ConditionedEquivariance
 
 set_option autoImplicit false
 set_option warningAsError true

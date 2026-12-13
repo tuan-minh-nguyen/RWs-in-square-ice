@@ -16,7 +16,6 @@ limitations under the License.
 
 import SquareIce.Components.Signs.NativeBoundedComponentDLR
 import SquareIce.Components.Bands.ActualSingletonBandSign
-import SquareIce.Components.Geometry.ComponentTranslation
 import SquareIce.TorusLimit.FlatFamilyComponentSigns
 import SquareIce.TorusLimit.FiniteDLROpenSupport
 

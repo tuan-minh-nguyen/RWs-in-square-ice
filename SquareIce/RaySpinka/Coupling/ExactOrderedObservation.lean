@@ -1,13 +1,11 @@
 import SquareIce.RaySpinka.Coupling.ExactAbsoluteObservation
-import SquareIce.RaySpinka.Coupling.ObservationQuantile
 import SquareIce.RaySpinka.Limit.Covariance
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000
 
 /-! The next absolute value in the actual uniform conditional height laws.
-The quantile proof is reused in a separate generated module; the production
-source is unchanged. -/
+We couple the conditional laws by their integer quantiles. -/
 
 open scoped BigOperators ENNReal
 open SquareIce InfiniteVolume ProbabilityTheory MeasureTheory

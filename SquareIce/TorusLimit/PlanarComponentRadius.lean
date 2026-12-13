@@ -1,4 +1,3 @@
-import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.TorusLimit.OddFaceInPlanarComponent
 import SquareIce.TorusLimit.PlaneAgreementComponents
 

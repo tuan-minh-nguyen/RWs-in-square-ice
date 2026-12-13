@@ -1,4 +1,3 @@
-import SquareIce.TorusLimit.ZeroWindingWeakLimit
 import SquareIce.TorusLimit.TorusHeightFKG
 
 /-!

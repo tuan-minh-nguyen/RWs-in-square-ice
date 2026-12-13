@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Iteration.ProtectedStop
-import SquareIce.RaySpinka.Iteration.ProtectedEvents
 import SquareIce.RaySpinka.Estimates.Equation47StoppedM5
 import SquareIce.RaySpinka.Iteration.ProtectedPowerArithmetic
 

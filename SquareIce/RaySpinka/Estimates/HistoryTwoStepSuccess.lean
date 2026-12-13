@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Coupling.AdaptiveTwoStageConditional
-import SquareIce.RaySpinka.Exploration.AdaptiveLoop
 
 /-!
 # The second-stage history estimate in Ray--Spinka (4.8)

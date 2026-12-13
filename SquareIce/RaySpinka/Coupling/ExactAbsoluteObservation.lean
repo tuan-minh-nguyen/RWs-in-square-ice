@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Finite.PlanarFKG
-import SquareIce.TorusLimit.AdaptedAbsoluteBoundary
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000

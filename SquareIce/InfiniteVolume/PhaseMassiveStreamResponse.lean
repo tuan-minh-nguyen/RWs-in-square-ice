@@ -1,5 +1,4 @@
 import SquareIce.InfiniteVolume.PhaseFaceGradient
-import SquareIce.Analysis.MassiveResponse.MassiveResponseComparison
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 

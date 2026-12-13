@@ -1,5 +1,4 @@
 import SquareIce.DKKLM.FiniteEnergy.BothZeroExteriorFiniteEnergy
-import SquareIce.DKKLM.Spin.SignedEdgeLaws
 
 set_option warningAsError true
 

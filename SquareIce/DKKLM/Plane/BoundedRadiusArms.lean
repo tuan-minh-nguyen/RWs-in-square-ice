@@ -1,7 +1,6 @@
 import SquareIce.DKKLM.Annulus.BlockingPattern
 import SquareIce.DKKLM.Annulus.ArmCapacity
 import SquareIce.DKKLM.Annulus.CircuitTail
-import SquareIce.DKKLM.Plane.EvenSpinFiniteEnergy
 
 set_option autoImplicit false
 set_option warningAsError true

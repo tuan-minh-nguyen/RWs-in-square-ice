@@ -16,7 +16,6 @@ limitations under the License.
 
 import SquareIce.TorusLimit.BalancedDiagonalUniformity
 import SquareIce.TorusLimit.NativeFlatFamilyLimitFlip
-import SquareIce.TorusLimit.ConditionalCylinderMixing
 
 /-!
 # One full-sequence law for balanced and both-zero-winding tori

@@ -16,7 +16,6 @@ limitations under the License.
 
 import SquareIce.TorusLimit.FiniteComponentFlipDLR
 import SquareIce.TorusLimit.FlatFamilyRemoteSigns
-import SquareIce.TorusLimit.HeightCylinderIdentification
 
 /-!
 # Local native component flips through flat-family torus limits
@@ -446,9 +445,9 @@ theorem measurePreserving_nativeFlip_flatFamily_cond_of_zeroWinding_cluster
         (fun s hs => hFmeas.subtype_image hs) _ MeasurableSet.univ]
     simp only [Set.image_univ, Subtype.range_coe]
     exact ENNReal.inv_mul_cancel hFne (measure_ne_top _ _)
-  letI : IsProbabilityMeasure (((π : Measure Environment) F)⁻¹ •
+  let : IsProbabilityMeasure (((π : Measure Environment) F)⁻¹ •
       Measure.comap (Subtype.val : F → Environment) (π : Measure Environment)) := hsource
-  letI : IsProbabilityMeasure ((π : Measure Environment)[|F]) :=
+  let : IsProbabilityMeasure ((π : Measure Environment)[|F]) :=
     ProbabilityTheory.cond_isProbabilityMeasure hFne
   refine ⟨hf, ?_⟩
   change Measure.map f (((π : Measure Environment) F)⁻¹ •

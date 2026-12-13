@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Square.Region
 import SquareIce.TorusLimit.SourceJordanArm
-import PicksTheorem.Jordan
 
 set_option warningAsError true
 

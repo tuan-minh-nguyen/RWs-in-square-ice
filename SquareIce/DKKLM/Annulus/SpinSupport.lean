@@ -1,5 +1,3 @@
-import SquareIce.Components.Annuli.ContinuousArmSignTransfer
-import SquareIce.TorusLimit.SignedCircuitEvents
 import SquareIce.DKKLM.Crossings.SeparatedGridTail
 import SquareIce.DKKLM.Plane.EvenSpinFiniteEnergy
 

@@ -1,4 +1,3 @@
-import SquareIce.DKKLM.Annulus.CircuitTail
 import SquareIce.DKKLM.Crossings.DoublingAnnulusRectangleTail
 import SquareIce.DKKLM.Plane.BoundedRadiusArms
 

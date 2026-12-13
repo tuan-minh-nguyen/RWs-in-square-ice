@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Finite.AlternatingBoundaryCount
-import SquareIce.RaySpinka.Finite.FiniteNativeLawBridge
 
 set_option warningAsError true
 set_option autoImplicit false

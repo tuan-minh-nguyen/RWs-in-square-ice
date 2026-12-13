@@ -1,7 +1,6 @@
 import SquareIce.Components.Geometry.BoxedComponentFlip
 import SquareIce.Components.Signs.NativeJointComponentDLR
 import SquareIce.Components.Signs.FullPlaneCoherentSignLaw
-import SquareIce.Components.Heights.CompatibleSquareIceUnsignedCovariance
 import SquareIce.TorusLimit.PlanarComponentRadius
 
 /-!

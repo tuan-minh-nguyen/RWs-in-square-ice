@@ -1,6 +1,5 @@
 import SquareIce.TorusLimit.ShiftedColoringParityInvariant
 import SquareIce.TorusLimit.MaxEntropyInvariantConditioning
-import SquareIce.TorusLimit.Bridge.RectangularLimitEntropy
 
 set_option warningAsError true
 set_option autoImplicit false

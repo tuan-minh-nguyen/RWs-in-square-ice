@@ -162,16 +162,6 @@ jobs:
         if: inputs.collect_only
         run: exit 1
 
-      - name: Check the circuit comparison and height proofs with warnings as errors
-        if: steps.compile.outputs.complete == 'true'
-        run: |
-          for file in \
-            SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
-            SquareIce/TorusLimit/E8PlanarHeightFibre.lean
-          do
-            lake env lean -DwarningAsError=true "$file"
-          done
-
       - name: Check the main theorems and Sections 2–6
         if: steps.compile.outputs.complete == 'true'
         run: |

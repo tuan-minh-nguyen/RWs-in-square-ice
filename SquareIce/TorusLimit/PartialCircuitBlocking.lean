@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Geometry.LevelTwoWinding
-import SquareIce.TorusLimit.ZeroWindingWeakLimit
 
 /-!
 # Deterministic partial-circuit blocking for actual signed paths

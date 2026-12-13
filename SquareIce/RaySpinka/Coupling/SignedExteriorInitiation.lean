@@ -1,6 +1,5 @@
 import SquareIce.RaySpinka.Geometry.MaximalDomainSelectionFibre
 import SquareIce.RaySpinka.Finite.CertifiedEvenDomainClient
-import SquareIce.RaySpinka.Limit.Covariance
 
 /-!
 # Signed exterior of the initial exploration

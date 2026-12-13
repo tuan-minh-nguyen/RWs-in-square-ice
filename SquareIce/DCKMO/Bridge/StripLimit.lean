@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Bridge.Finite
-import SquareIce.DCKMO.Comparison.HeightTransport
 
 /-!
 # The bridge in the middle of the infinite strip

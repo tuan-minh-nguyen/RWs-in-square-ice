@@ -1,5 +1,4 @@
 import SquareIce.InfiniteVolume.ScaledResponseGate
-import SquareIce.InfiniteVolume.TiledResidualAreaUniform
 import SquareIce.Analysis.MassiveResponse.ActualSmallMassAssembly
 import SquareIce.InfiniteVolume.CelenerLift
 

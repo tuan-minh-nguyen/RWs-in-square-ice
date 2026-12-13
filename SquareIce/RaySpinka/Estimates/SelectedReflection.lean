@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Exploration.NestedSearch
-import SquareIce.RaySpinka.Limit.Covariance
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,5 +1,4 @@
 import SquareIce.InfiniteVolume.NativeO3VertexExtension
-import SquareIce.InfiniteVolume.TiledMinimizerFluxBalance
 
 /-!
 # Exact adjoint under the weighted extension

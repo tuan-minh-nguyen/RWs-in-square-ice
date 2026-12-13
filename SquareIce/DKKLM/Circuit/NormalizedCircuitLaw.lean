@@ -1,7 +1,6 @@
 import SquareIce.DKKLM.Circuit.HighHeightCircuitTransport
 import SquareIce.DKKLM.Circuit.SmallScaleCircuitLaw
 import SquareIce.DKKLM.Circuit.HighHeightScaling
-import SquareIce.TorusLimit.E8PlanarConditionalTransport
 import SquareIce.TorusLimit.AdaptiveGeometricConditioning
 
 set_option warningAsError true

@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Annulus.CircuitBlocking
 import SquareIce.DKKLM.Circuit.IntermediateLevelSeparation
-import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
 
 set_option autoImplicit false
 set_option warningAsError true

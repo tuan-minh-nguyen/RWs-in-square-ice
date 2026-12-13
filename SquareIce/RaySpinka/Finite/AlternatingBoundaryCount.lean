@@ -1,6 +1,4 @@
 import SquareIce.RaySpinka.Exploration.ActualInitialDomains
-import SquareIce.TorusLimit.CommonLimit.BoxCover
-import SquareIce.TorusLimit.Entropy.FiniteBox
 
 set_option warningAsError true
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.WiredRadiusSignProjectivity
-import SquareIce.Components.Geometry.ComponentTranslation
 import SquareIce.TorusLimit.AgreementDiagonalGeometry
 
 /-!

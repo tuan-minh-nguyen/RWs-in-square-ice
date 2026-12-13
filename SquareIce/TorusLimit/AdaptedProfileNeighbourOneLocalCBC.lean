@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.AdaptedProfileCrossFibers
-import SquareIce.TorusLimit.AbsoluteProfileOuterLawThroughSumWeight
 
 /-!
 # Adapted neighbour-one fibres and ordered local CBC

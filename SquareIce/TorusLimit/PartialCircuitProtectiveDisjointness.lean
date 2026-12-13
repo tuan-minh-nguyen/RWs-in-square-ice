@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.E8GeometricCircuitComparison
-import SquareIce.TorusLimit.OrderedPairDecrement
 
 set_option warningAsError true
 

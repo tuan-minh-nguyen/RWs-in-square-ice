@@ -9,10 +9,13 @@ For the intermediate results, see
 
 ## Guide to the proofs
 
-We keep the five files imported directly by the manuscript checks in this
-directory. They cover the [fixed-cutoff contraction](O3MeasurableFixedCutoffUniform.lean),
-[trial fields](PlanarTrialEstimates.lean), [comparison of responses](PlanarMassiveComparison.lean),
-[cell maximum](PlanarCellMaximum.lean) and [the main theorems](PlanarLocalLimit.lean).
+We collect the results on [trial fields](PlanarTrialEstimates.lean),
+[comparison of responses](PlanarMassiveComparison.lean),
+[the cell maximum](PlanarCellMaximum.lean) and
+[the main theorems](PlanarLocalLimit.lean) in this directory.
+In [Contraction](Contraction/) we first prove the fixed-cutoff estimates for
+measurable heights. For the [finite-range heights](../Components/Radius/RadiusCutoffCellData.lean)
+the required second moments are finite, so we obtain the same constants.
 
 | Topic | Proofs |
 | --- | --- |
@@ -50,7 +53,7 @@ orders of opposite signs in [UnpinnedCircuit.lean](Circuits/UnpinnedCircuit.lean
 | Propositions 4.1–4.2 | We prove the variational formula [`schurResponse_isGreatest`](MassiveResponse/MassiveResponseComparison.lean). For the stationary model, see [the massive response](../InfiniteVolume/README.md). |
 | Lemmas 4.3–4.4 | We prove the [two stream bounds](../InfiniteVolume/PhaseStreamEstimates.lean). For both correctors we control translated differences of the gradient uniformly in the mass for $1<p<\infty$ in [StreamGradientEqMul3FiniteP.lean](Multipliers/StreamGradientEqMul3FiniteP.lean). |
 | Proposition 5.1 | We prove the dual minimum, the matrix order and the residual energy identity in [CellDualityGrid.lean](FiniteCell/CellDualityGrid.lean). |
-| Proposition 5.2 | We prove [`exists_measurable_fixedCutoff_uniform_contraction`](O3MeasurableFixedCutoffUniform.lean) under the height and matrix moment bounds. |
+| Proposition 5.2 | We prove [`exists_measurable_fixedCutoff_uniform_contraction`](Contraction/FixedCutoffUniform.lean) under the height and matrix moment bounds. |
 | Proposition 5.3 | We compute the [change of data under a constant height shift](FiniteCell/CellPerturbation.lean) and bound the effect of oscillation in [`celosc2_grid`](FiniteCell/CellGridPerturbation.lean). |
 
 ## [Section 6](../../paper/main.tex#L2261)

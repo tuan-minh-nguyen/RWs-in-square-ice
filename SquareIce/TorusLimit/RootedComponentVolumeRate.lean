@@ -1,4 +1,3 @@
-import SquareIce.TorusLimit.FiberRadius
 import SquareIce.TorusLimit.WiredAlternatingArm
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov

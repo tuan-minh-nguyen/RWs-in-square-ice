@@ -1,6 +1,5 @@
 import SquareIce.DCKMO.Bridge.Selection
 import SquareIce.DCKMO.Bridge.Conditional
-import SquareIce.DCKMO.Comparison.FiniteObservation
 
 /-!
 # Averaging the conditional bridge estimate

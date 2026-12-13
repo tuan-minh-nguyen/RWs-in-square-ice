@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Geometry.QuadProbability
-import SquareIce.DCKMO.Geometry.CycleInterior
 
 /-!
 # Low crossings in the comparison quads for the slit estimate

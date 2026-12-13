@@ -1,16 +1,14 @@
-import SquareIce.TorusLimit.AgreementPlanarGeometry
 import SquareIce.Components.Geometry.OddOpenStepCorners
 import SquareIce.Components.Geometry.BoundedOddComponent
 import SquareIce.TorusLimit.DualBoundaryCycle
 
 set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 open Set Filter Topology
 namespace SquareIce.TorusLimit
 open InfiniteVolume
 
-/-- Manhatten distance on the real face plane. -/
+/-- Manhattan distance on the real face plane. -/
 def l1Dist (p q : ℝ × ℝ) : ℝ := |p.1 - q.1| + |p.2 - q.2|
 
 lemma l1Dist_comm (p q : ℝ × ℝ) : l1Dist p q = l1Dist q p := by
@@ -104,10 +102,10 @@ theorem exists_oddFace_mem_closedOddDiamond (p : ℝ × ℝ) :
     linear_combination -hvd
   have hsum : |(p.1 - (Pick.toReal v).1) + (p.2 - (Pick.toReal v).2)| ≤ 1 := by
     rw [heqsum, abs_le]
-    constructor <;> nlinarith
+    constructor <;> linarith only [his, hjs]
   have hsub : |(p.1 - (Pick.toReal v).1) - (p.2 - (Pick.toReal v).2)| ≤ 1 := by
     rw [heqsub, abs_le]
-    constructor <;> nlinarith
+    constructor <;> linarith only [hid, hjd]
   exact max_le hsum hsub
 
 /-- A square between two odd cells and a point of its even diagonal cannot
@@ -123,6 +121,16 @@ lemma oddOpenStep_of_sharedSegment_of_notMem
   refine ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, fun hs => ?_⟩
   exact hp ⟨u, z, ⟨huz, hu, hs⟩, hseg⟩
 
+private lemma coords_of_sharedDiagonalDiamonds {x y : ℝ}
+    (h₁ : |x| + |y| ≤ 1) (h₂ : |x - 1| + |y - 1| ≤ 1) :
+    y ∈ Icc (0 : ℝ) 1 ∧ x + y = 1 := by
+  have hy : 0 ≤ y := by
+    linarith only [h₂, abs_nonneg (x - 1), neg_le_abs (y - 1)]
+  have hy' : y ≤ 1 := by
+    linarith only [h₁, abs_nonneg x, le_abs_self y]
+  refine ⟨⟨hy, hy'⟩, le_antisymm ((add_le_add (le_abs_self x) (le_abs_self y)).trans h₁) ?_⟩
+  linarith only [h₂, neg_le_abs (x - 1), neg_le_abs (y - 1)]
+
 /-- The common part of two northeast-neighbouring closed diamonds is on their
 shared even diagonal. -/
 lemma mem_sharedSegment_northeast {v : Lattice} {p : ℝ × ℝ}
@@ -136,23 +144,12 @@ lemma mem_sharedSegment_northeast {v : Lattice} {p : ℝ × ℝ}
       |p.2 - (Pick.toReal (v + (1, 1))).2| ≤ 1 at hw
     simpa only [Pick.toReal, Prod.fst_add, Prod.snd_add, Prod.fst_one,
       Prod.snd_one, Int.cast_add, Int.cast_one, x, y, sub_add_eq_sub_sub] using hw
-  have hx : 0 ≤ x := by
-      rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y - 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
-  have hy : 0 ≤ y := by
-      rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y - 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
-  have hxy : x + y = 1 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y - 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
+  obtain ⟨hy, hxy⟩ := coords_of_sharedDiagonalDiamonds h1 h2
   rw [segment_eq_image]
-  refine ⟨y, ⟨hy, by nlinarith⟩, ?_⟩
+  refine ⟨y, hy, ?_⟩
   apply Prod.ext <;>
     simp [Pick.toReal, Int.cast_add, Int.cast_one] <;>
-    dsimp [x, y] at hxy ⊢ <;> nlinarith
+    dsimp [x, y] at hxy ⊢ <;> linarith only [hxy]
 
 /-- If a point off the agreement graph lies in both a diamond and its northeast
 neighbour, their odd centres are joined by an actual open step. -/
@@ -183,23 +180,13 @@ lemma mem_sharedSegment_southeast {v : Lattice} {p : ℝ × ℝ}
     change |p.1 - (Pick.toReal (v + (1, -1))).1| +
       |p.2 - (Pick.toReal (v + (1, -1))).2| ≤ 1 at hw
     convert hw using 2 <;> (simp [Pick.toReal, x, y]; ring_nf)
-  have hx : 0 ≤ x := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y + 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
-  have hy : y ≤ 0 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y + 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
-  have hxy : x - y = 1 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 1) with k | k <;> rcases abs_cases (y + 1) with l | l <;>
-      simp only [h, k, l] at h1 h2 <;> nlinarith
+  obtain ⟨hy, hxy⟩ := coords_of_sharedDiagonalDiamonds (x := x) (y := -y)
+    (by rwa [abs_neg]) (by rwa [show -y - 1 = -(y + 1) by ring, abs_neg])
   rw [segment_eq_image]
-  refine ⟨-y, ⟨neg_nonneg.mpr hy, by nlinarith⟩, ?_⟩
+  refine ⟨-y, hy, ?_⟩
   apply Prod.ext <;>
     simp [Pick.toReal, Int.cast_add, Int.cast_neg, Int.cast_one] <;>
-    dsimp [x, y] at hxy ⊢ <;> nlinarith
+    dsimp [x, y] at hxy ⊢ <;> linarith only [hxy]
 
 /-- Southeast shared diamond cells give an actual open step. -/
 lemma oddOpenStep_of_southeast_shared {h : Lattice → ℤ} {v : Lattice}
@@ -217,6 +204,13 @@ lemma oddOpenStep_of_southeast_shared {h : Lattice → ℤ} {v : Lattice}
         · dsimp
           omega)), hu, hs⟩, mem_sharedSegment_southeast hv hw⟩
 
+private lemma coords_of_sharedAxialDiamonds {x y : ℝ}
+    (h₁ : |x| + |y| ≤ 1) (h₂ : |x - 2| + |y| ≤ 1) :
+    x = 1 ∧ y = 0 := by
+  have hx : x = 1 := by
+    linarith only [h₁, h₂, le_abs_self x, neg_le_abs (x - 2), abs_nonneg y]
+  exact ⟨hx, abs_nonpos_iff.mp (by linarith only [h₁, hx, le_abs_self x])⟩
+
 /-- Two eastward axial diamonds induce two actual open steps through their
 northeast auxiliary cell. -/
 lemma eqvGen_oddOpenStep_east_two {h : Lattice → ℤ} {v : Lattice}
@@ -230,16 +224,10 @@ lemma eqvGen_oddOpenStep_east_two {h : Lattice → ℤ} {v : Lattice}
     simp [closedOddDiamond, l1Dist, Pick.toReal] at hw
     convert hw using 2
     all_goals (dsimp [x, y]; ring_nf)
-  have hx : x = 1 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 2) with k | k <;>
-      simp only [h, k] at h1 h2 <;> nlinarith
-  have hy : y = 0 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (x - 2) with k | k <;>
-      simp only [h, k] at h1 h2 <;> nlinarith
+  obtain ⟨hx, hy⟩ := coords_of_sharedAxialDiamonds h1 h2
   have hp' : p = Pick.toReal (v + (1, 0)) := by
-    apply Prod.ext <;> simp [Pick.toReal] <;> dsimp [x, y] at hx hy ⊢ <;> nlinarith
+    apply Prod.ext <;> simp [Pick.toReal] <;>
+      dsimp [x, y] at hx hy ⊢ <;> linarith only [hx, hy]
   let q : Lattice := v + (1, 1)
   have hq : p ∈ closedOddDiamond q := by
     rw [hp']
@@ -271,16 +259,11 @@ lemma eqvGen_oddOpenStep_north_two {h : Lattice → ℤ} {v : Lattice}
     simp [closedOddDiamond, l1Dist, Pick.toReal] at hw
     convert hw using 2
     all_goals (dsimp [x, y]; ring_nf)
-  have hx : x = 0 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (y - 2) with k | k <;>
-      simp only [h, k] at h1 h2 <;> nlinarith
-  have hy : y = 1 := by
-    rcases abs_cases x with h | h <;> rcases abs_cases y with h | h <;>
-      rcases abs_cases (y - 2) with k | k <;>
-      simp only [h, k] at h1 h2 <;> nlinarith
+  obtain ⟨hy, hx⟩ := coords_of_sharedAxialDiamonds (x := y) (y := x)
+    (by rwa [add_comm]) (by rwa [add_comm])
   have hp' : p = Pick.toReal (v + (0, 1)) := by
-    apply Prod.ext <;> simp [Pick.toReal] <;> dsimp [x, y] at hx hy ⊢ <;> nlinarith
+    apply Prod.ext <;> simp [Pick.toReal] <;>
+      dsimp [x, y] at hx hy ⊢ <;> linarith only [hx, hy]
   let q : Lattice := v + (1, 1)
   have hq : p ∈ closedOddDiamond q := by
     rw [hp']
@@ -338,63 +321,40 @@ theorem eqvGen_oddOpenStep_of_mem_closedOddDiamond
     linarith
   rw [l1Dist_toReal_eq_abs_add_abs] at hcenter
   have hcenter' : |v.1 - w.1| + |v.2 - w.2| ≤ 2 := by exact_mod_cast hcenter
-  rw [abs_sub_comm v.1 w.1, abs_sub_comm v.2 w.2] at hcenter'
-  obtain ⟨a, ha⟩ := hvodd
-  obtain ⟨b, hb⟩ := hwodd
-  have hvodd0 : OddFace v := ⟨a, ha⟩
-  have hshape :
-      (w.1 = v.1 ∧ w.2 = v.2) ∨
-      (w.1 = v.1 + 1 ∧ w.2 = v.2 + 1) ∨
-      (w.1 = v.1 - 1 ∧ w.2 = v.2 - 1) ∨
-      (w.1 = v.1 + 1 ∧ w.2 = v.2 - 1) ∨
-      (w.1 = v.1 - 1 ∧ w.2 = v.2 + 1) ∨
-      (w.1 = v.1 + 2 ∧ w.2 = v.2) ∨
-      (w.1 = v.1 - 2 ∧ w.2 = v.2) ∨
-      (w.1 = v.1 ∧ w.2 = v.2 + 2) ∨
-      (w.1 = v.1 ∧ w.2 = v.2 - 2) := by
-    have hpar : Even (v.1 + v.2 - (w.1 + w.2)) := ⟨a - b, by omega⟩
-    obtain ⟨c, hc⟩ := hpar
-    rcases abs_cases (w.1 - v.1) with hx | hx <;>
-      rcases abs_cases (w.2 - v.2) with hy | hy <;>
-      simp only [hx, hy] at hcenter' <;> omega
-  rcases hshape with heq | hne | hsw | hse | hnw | he | hwst | hn | hs
-  · have h : v = w := Prod.ext heq.1.symm heq.2.symm
-    exact h ▸ Relation.EqvGen.refl v
-  · have h : w = v + (1, 1) := Prod.ext hne.1 hne.2
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_of_diagonalAdjacent (Or.inl rfl) hvodd0 hp hv hw
-  · have h : w = v - (1, 1) := by apply Prod.ext <;> dsimp <;> omega
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_of_diagonalAdjacent (Or.inr (Or.inl rfl)) hvodd0 hp hv hw
-  · have h : w = v + (1, -1) := Prod.ext hse.1 hse.2
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_of_diagonalAdjacent (Or.inr (Or.inr (Or.inl rfl))) hvodd0 hp hv hw
-  · have h : w = v - (1, -1) := by apply Prod.ext <;> dsimp <;> omega
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_of_diagonalAdjacent (Or.inr (Or.inr (Or.inr rfl))) hvodd0 hp hv hw
-  · have h : w = v + (2, 0) := by apply Prod.ext <;> simp [he.1, he.2]
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_east_two hvodd0 hp hv hw
-  · have h : w = v - (2, 0) := by apply Prod.ext <;> dsimp <;> omega
-    rw [h] at hw ⊢
-    apply Relation.EqvGen.symm _ _ _
-    have hwodd' : OddFace (v - (2, 0)) := by
-      obtain ⟨c, hc⟩ := hvodd0
-      exact ⟨c - 1, by dsimp; omega⟩
-    have h := eqvGen_oddOpenStep_east_two hwodd' hp hw (by simpa using hv)
-    simpa using h
-  · have h : w = v + (0, 2) := by apply Prod.ext <;> simp [hn.1, hn.2]
-    rw [h] at hw ⊢
-    exact eqvGen_oddOpenStep_north_two hvodd0 hp hv hw
-  · have h : w = v - (0, 2) := by apply Prod.ext <;> dsimp <;> omega
-    rw [h] at hw ⊢
-    apply Relation.EqvGen.symm _ _ _
-    have hwodd' : OddFace (v - (0, 2)) := by
-      obtain ⟨c, hc⟩ := hvodd0
-      exact ⟨c - 1, by dsimp; omega⟩
-    have h := eqvGen_oddOpenStep_north_two hwodd' hp hw (by simpa using hv)
-    simpa using h
-
+  by_cases hvw : v = w
+  · exact hvw ▸ Relation.EqvGen.refl v
+  by_cases hx : v.1 = w.1
+  · have hy : v.2 ≠ w.2 := fun he => hvw (Prod.ext hx he)
+    have hstep : w.2 = v.2 + 2 ∨ v.2 = w.2 + 2 := by
+      obtain ⟨a, ha⟩ := hvodd
+      obtain ⟨b, hb⟩ := hwodd
+      rw [hx, sub_self, abs_zero, zero_add, abs_le] at hcenter'
+      omega
+    rcases hstep with hn | hs
+    · have he : w = v + (0, 2) := Prod.ext (by simpa using hx.symm) hn
+      rw [he] at hw ⊢
+      exact eqvGen_oddOpenStep_north_two hvodd hp hv hw
+    · have he : v = w + (0, 2) := Prod.ext (by simpa using hx) hs
+      rw [he] at hv ⊢
+      exact Relation.EqvGen.symm _ _ (eqvGen_oddOpenStep_north_two hwodd hp hw hv)
+  by_cases hy : v.2 = w.2
+  · have hstep : w.1 = v.1 + 2 ∨ v.1 = w.1 + 2 := by
+      obtain ⟨a, ha⟩ := hvodd
+      obtain ⟨b, hb⟩ := hwodd
+      rw [hy, sub_self, abs_zero, add_zero, abs_le] at hcenter'
+      omega
+    rcases hstep with he | hwst
+    · have heq : w = v + (2, 0) := Prod.ext he (by simpa using hy.symm)
+      rw [heq] at hw ⊢
+      exact eqvGen_oddOpenStep_east_two hvodd hp hv hw
+    · have heq : v = w + (2, 0) := Prod.ext hwst (by simpa using hy)
+      rw [heq] at hv ⊢
+      exact Relation.EqvGen.symm _ _ (eqvGen_oddOpenStep_east_two hwodd hp hw hv)
+  refine eqvGen_oddOpenStep_of_diagonalAdjacent ?_ hvodd hp hv hw
+  rw [diagonalAdjacent_iff_coords]
+  rcases abs_cases (v.1 - w.1) with hx' | hx' <;>
+    rcases abs_cases (v.2 - w.2) with hy' | hy' <;>
+    simp only [hx', hy'] at hcenter' <;> omega
 
 /-- The embedded agreement graph is closed: its diagonal edges are locally
 finite in the sup-norm metric. -/

@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.VerticalHighestBelow
-import SquareIce.Components.Geometry.ComponentTranslation
 
 set_option warningAsError true
 

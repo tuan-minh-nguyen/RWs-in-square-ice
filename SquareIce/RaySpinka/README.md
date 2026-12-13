@@ -4,12 +4,12 @@ We prove [Proposition 3.12](../../paper/main.tex#L1503) from two finite
 height estimates, translation invariance of the diamond limit,
 uniqueness of the stationary colouring law of maximal entropy and the
 rectangular torus limit. We [construct one coupling satisfying both
-conditional estimates](Section3ColoringLimit.lean#L123) in the finite
+conditional estimates](Section3ColoringLimit.lean#L121) in the finite
 exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
-The [manuscript check](../../tests/Manuscript.lean#L82) covers
-[the proof from the two height estimates](Section3ColoringLimit.lean#L138).
+The [manuscript check](../../tests/Manuscript.lean#L70) covers
+[the proof from the two height estimates](Section3ColoringLimit.lean#L136).
 
 ## The two annulus estimates
 
@@ -56,7 +56,7 @@ At a small decrease in the radius of the largest centred box, we
 [locate a crossing](Estimates/CloseLoop.lean#L99) about an exterior
 vertex fixed before the next step. By [sign symmetry](Estimates/CloseLoop.lean#L147)
 we need only the estimate at height two. We [sum over successive
-steps](Estimates/UpperTail.lean#L93) and [choose the radii](Estimates/UpperExponents.lean#L130).
+steps](Estimates/UpperTail.lean#L92) and [choose the radii](Estimates/UpperExponents.lean#L130).
 
 For (4.2), we first [bound the probability of too few surrounding
 boundaries](Estimates/EnclosingTail.lean#L59). To count only loops
@@ -74,7 +74,7 @@ subdomain](Estimates/AnnulusReflection.lean#L25-L31) with absolute height
 difference two on its boundary at each step.
 
 For (4.1), the internal boundary of such a domain can touch itself.
-We [rotate the grid](Geometry/DiagonalCells.lean#L20-L52) and
+We [rotate the grid](Geometry/DiagonalCells.lean#L19-L51) and
 [extract a simple cycle of exposed sides](../DCKMO/Geometry/BoundaryCycle.lean#L79)
 around a cell adjacent to the origin. Using [connectivity of the cells
 inside a simple cycle](../DCKMO/Geometry/CycleConnectivity.lean#L349),
@@ -109,7 +109,7 @@ Using the upper estimate with $k=2^{q-1}$ and $a=3u+2$, we
 [choose $M$](Estimates/AnnulusCount.lean#L92) so that the probability of
 such a boundary with $|m|>M$ is at most $1/4$ whenever $q\ge9$,
 $Q_{2^{q+u}}\subseteq D$ and $Q_{2^{q+3u+1}}\nsubseteq D$.
-For each remaining $m$, we [reflect at level $3m$](Estimates/SelectedReflection.lean#L150).
+For each remaining $m$, we [reflect at level $3m$](Estimates/SelectedReflection.lean#L149).
 We preserve the domain selected by the search at multiples of six and
 send the selected level $6m$ to zero. We thus [bound the probability of
 selecting zero](Estimates/SelectedZero.lean#L55) below by $1/(2(2M+1))$.
@@ -122,8 +122,8 @@ height inside the smaller diamond. At each later iteration we alternate
 the two heights in a pair of searches. We stop on failure or when the
 two searches select the same domain. At each [restart](Coupling/RestartLaw.lean#L35)
 we subtract the two selected multiples of six. We prove [uniformity of
-both marginal laws](Coupling/IteratedExterior.lean#L30-L41) after this
-translation and [agreement](Coupling/IteratedExterior.lean#L109) on the
+both marginal laws](Coupling/IteratedExterior.lean#L29-L40) after this
+translation and [agreement](Coupling/IteratedExterior.lean#L108) on the
 common domain after success.
 
 Let $\mathcal F_i$ record the [retained domains and success indicators](Coupling/ConditionalExploration.lean#L60)
@@ -145,13 +145,13 @@ $$
 
 See Ray–Spinka, [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7)
 and the argument following [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8).
-Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L158),
+Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L157),
 we prove the [power bound for disagreement on a box](CitedLocalMixing.lean#L105)
 and [weak convergence on diamonds](Limit/DiamondLimit.lean#L216).
-Assuming [translation invariance](Section3ColoringLimit.lean#L32-L36),
+Assuming [translation invariance](Section3ColoringLimit.lean#L30-L34),
 we prove [maximal entropy](Limit/DiamondMass.lean#L187-L221).
 Using [uniqueness](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35),
-we [identify the limiting colouring law](Section3ColoringLimit.lean#L40)
+we [identify the limiting colouring law](Section3ColoringLimit.lean#L38)
 and deduce local mixing for the rectangular torus limit.
 See Ray–Spinka, [§1](https://arxiv.org/html/2004.00028v1#S1.p5),
 [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2)

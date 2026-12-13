@@ -20,7 +20,6 @@ open SquareIce SquareIce.RaySpinka
 open SquareIce.RaySpinka.Equation48GlobalMass
 open SquareIce.RaySpinka.Proposition41StoppedApplicability
 open SquareIce.RaySpinka.UnconditionedStoppedReturn
-open SquareIce.RaySpinka.UnconditionedReturnEmptyFibres
 open SquareIce.RaySpinka.Cor43SourceGeometry
 open SquareIce.RaySpinka.GenuineExplorationLawM2
 open SquareIce.RaySpinka.GenuineExplorationHistory

@@ -1,6 +1,5 @@
 import SquareIce.InfiniteVolume.NativeAbsoluteBandKhintchineRate
 import SquareIce.Components.Residuals.CumulativeFairResidual
-import SquareIce.Analysis.HeightSpectrum.CumulativeSpectralGradient
 import SquareIce.Analysis.JoinedCell.LocalEnergyMoments
 import SquareIce.Analysis.JoinedCell.PhysicalSource
 

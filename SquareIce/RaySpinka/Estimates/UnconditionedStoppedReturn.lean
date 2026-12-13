@@ -627,7 +627,7 @@ theorem boundedGood_stageHistory_of_completeBoundedGood
 
 /-- One projected return-history fibre has the source central-binomial return
 factor after exact reweighting to the complete interior law. -/
-theorem probability_returnHistory_mul_le_returnSuccess
+private theorem probability_returnHistory_mul_le_returnSuccess_of_nonempty
     (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
     (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
     (h0 : (0 : ℤ) % 2 = 0) (j b : ℕ) (hjb : j ≤ b)
@@ -699,20 +699,78 @@ theorem probability_returnHistory_mul_le_returnSuccess
         _ = Coupling.probability ν (returnSignFibre B γ a h0 j) := hcond.symm
     _ = Coupling.probability μ (returnSuccessEvent B γ a h0 j) := hsuccess.symm
 
-/-- **Unconditioned stopped-law global return.**  The single bounded
-loop-count premise is on the complete interior law.  The surviving fibres
-occur only in the proof, with their exact weights.  No fixed-depth survival
-conditioning or post-stop continuation is present in either the hypothesis or
-conclusion. -/
+/-- An empty corrected-return fibre has zero projected return-history mass.
+The right-hand side needs no nonnegativity or normalization hypothesis beyond
+the probability axioms on the complete interior law. -/
+theorem probability_returnHistory_mul_le_returnSuccess_of_isEmpty
+    (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (h0 : (0 : ℤ) % 2 = 0) (j b : ℕ)
+    [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
+    (hempty : IsEmpty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j))) :
+    (1 / (2 * Real.sqrt (b + 2))) *
+        Coupling.probability (interiorUniformLaw γ a 0)
+          (returnHistoryEvent B γ a h0 j) ≤
+      Coupling.probability (interiorUniformLaw γ a 0)
+        (returnSuccessEvent B γ a h0 j) := by
+  let _ : Fintype (SurvivingExtension γ a 0 h0
+    (2 * zeroHeightReturnIndex j)) :=
+    survivingExtensionFintype γ a 0 h0 (2 * zeroHeightReturnIndex j)
+  have hhist : returnHistoryEvent B γ a h0 j = ∅ := by
+    ext h
+    constructor
+    · intro hh
+      obtain ⟨hs, _hfibre⟩ := hh
+      exact (hempty.false ⟨h, hs⟩).elim
+    · intro hh
+      simp only [Set.mem_empty_iff_false] at hh
+  rw [hhist]
+  have hzero : Coupling.probability (interiorUniformLaw γ a 0)
+      (∅ : Set (InteriorExtension γ a 0)) = 0 := by
+    simp [Coupling.probability]
+  rw [hzero, mul_zero]
+  exact Coupling.probability_nonneg _ _
+
+/-- One projected return-history fibre has the source central-binomial return
+factor after exact reweighting, without supposing that the fibre is nonempty.
+Reflection geometry is required only in the nonempty case. -/
+theorem probability_returnHistory_mul_le_returnSuccess
+    (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
+    (h0 : (0 : ℤ) % 2 = 0) (j b : ℕ) (hjb : j ≤ b)
+    (hgeom : Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
+    [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)] :
+    (1 / (2 * Real.sqrt (b + 2))) *
+        Coupling.probability (interiorUniformLaw γ a 0)
+          (returnHistoryEvent B γ a h0 j) ≤
+      Coupling.probability (interiorUniformLaw γ a 0)
+        (returnSuccessEvent B γ a h0 j) := by
+  let _ : Fintype (SurvivingExtension γ a 0 h0
+    (2 * zeroHeightReturnIndex j)) :=
+    survivingExtensionFintype γ a 0 h0 (2 * zeroHeightReturnIndex j)
+  cases isEmpty_or_nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) with
+  | inl hempty =>
+      exact probability_returnHistory_mul_le_returnSuccess_of_isEmpty
+        B γ a h0 j b hempty
+  | inr hnonempty =>
+      let _ : Nonempty (SurvivingExtension γ a 0 h0
+        (2 * zeroHeightReturnIndex j)) := hnonempty
+      exact probability_returnHistory_mul_le_returnSuccess_of_nonempty
+        B γ a ha h0 j b hjb (hgeom hnonempty)
+
+/-- We sum the return estimate over the possible first entrance times.
+Empty fibres contribute zero. -/
 theorem probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
     (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
     (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
     (h0 : (0 : ℤ) % 2 = 0) (n b : ℕ)
     (hdepth : ∀ j ≤ b, 2 * zeroHeightReturnIndex j ≤ n)
-    (hgeom : ∀ j ≤ b, StoppedHistoryGeometry γ a ha 0 h0
-      (2 * zeroHeightReturnIndex j))
-    (hnonempty : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
-      (2 * zeroHeightReturnIndex j)))
+    (hgeom : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
     [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
     (hgood : 1 / 2 ≤ Coupling.probability (interiorUniformLaw γ a 0)
       {h | BoundedGoodCor43History B b (stageHistory B γ a 0 h0 n h)}) :
@@ -788,10 +846,6 @@ theorem probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
     have hjb : j ≤ b := by
       have hlt := Finset.mem_range.mp hj
       omega
-    let _ : Fintype (SurvivingExtension γ a 0 h0 (2 * zeroHeightReturnIndex j)) :=
-      survivingExtensionFintype γ a 0 h0 (2 * zeroHeightReturnIndex j)
-    let _ : Nonempty (SurvivingExtension γ a 0 h0 (2 * zeroHeightReturnIndex j)) :=
-      hnonempty j hjb
     exact probability_returnHistory_mul_le_returnSuccess
       B γ a ha h0 j b hjb (hgeom j hjb)
   have hc : (0 : ℝ) ≤ 1 / (2 * Real.sqrt (b + 2)) := by positivity
@@ -821,10 +875,9 @@ theorem probability_stoppedBoundedGood_exactZeroFirstInsideOnInterior_uniform_lo
     (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
     (h0 : (0 : ℤ) % 2 = 0) (n b : ℕ)
     (hdepth : ∀ j ≤ b, 2 * zeroHeightReturnIndex j ≤ n)
-    (hgeom : ∀ j ≤ b, StoppedHistoryGeometry γ a ha 0 h0
-      (2 * zeroHeightReturnIndex j))
-    (hnonempty : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
-      (2 * zeroHeightReturnIndex j)))
+    (hgeom : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
     [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
     (hgood : 1 / 2 ≤ Coupling.probability (interiorUniformLaw γ a 0)
       {h | StoppedBoundedGoodCor43History B γ a h0 n b h}) :
@@ -839,7 +892,7 @@ theorem probability_stoppedBoundedGood_exactZeroFirstInsideOnInterior_uniform_lo
     intro h hh
     exact hh.2
   apply probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
-    B γ a ha h0 n b hdepth hgeom hnonempty
+    B γ a ha h0 n b hdepth hgeom
   exact hgood.trans hmono
 
 /-- Strict positivity of the same unconditioned global-return event. -/
@@ -848,10 +901,9 @@ theorem probability_stoppedBoundedGood_exactZeroFirstInsideOnInterior_pos
     (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
     (h0 : (0 : ℤ) % 2 = 0) (n b : ℕ)
     (hdepth : ∀ j ≤ b, 2 * zeroHeightReturnIndex j ≤ n)
-    (hgeom : ∀ j ≤ b, StoppedHistoryGeometry γ a ha 0 h0
-      (2 * zeroHeightReturnIndex j))
-    (hnonempty : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
-      (2 * zeroHeightReturnIndex j)))
+    (hgeom : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
     [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
     (hgood : 1 / 2 ≤ Coupling.probability (interiorUniformLaw γ a 0)
       {h | StoppedBoundedGoodCor43History B γ a h0 n b h}) :
@@ -860,7 +912,7 @@ theorem probability_stoppedBoundedGood_exactZeroFirstInsideOnInterior_pos
   have hp : 0 < 1 / (4 * Real.sqrt (b + 2)) := by positivity
   exact hp.trans_le
     (probability_stoppedBoundedGood_exactZeroFirstInsideOnInterior_uniform_lower
-      B γ a ha h0 n b hdepth hgeom hnonempty hgood)
+      B γ a ha h0 n b hdepth hgeom hgood)
 
 
 /-- Finite real probabilities transport exactly through an identified PMF map. -/
@@ -886,10 +938,9 @@ theorem probability_initialHeight01_completeBoundedGood_exactZeroFirstInside_uni
     (hγ : InitialBoundaryCircuit γ) (hD : FiniteSimplyConnected γ.enclosed)
     (h0 : (0 : ℤ) % 2 = 0) (n b : ℕ) (hbn : b + 2 ≤ n)
     (hdepth : ∀ j ≤ b, 2 * zeroHeightReturnIndex j ≤ n)
-    (hgeom : ∀ j ≤ b, StoppedHistoryGeometry γ a ha 0 h0
-      (2 * zeroHeightReturnIndex j))
-    (hnonempty : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
-      (2 * zeroHeightReturnIndex j)))
+    (hgeom : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
     [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
     [Fintype (Height01 γ.enclosed)]
     (hgood : 1 / 2 ≤ Coupling.probability (uniformHeight01Law γ.enclosed hD)
@@ -899,51 +950,71 @@ theorem probability_initialHeight01_completeBoundedGood_exactZeroFirstInside_uni
       Coupling.probability (uniformHeight01Law γ.enclosed hD)
         ((initialInteriorEquiv γ a ha hγ) ⁻¹'
           {h | HasExactZeroFirstInsideOnInterior B γ a h0 n h}) := by
-  let _ : Nonempty (Height01 γ.enclosed) :=
-    ⟨(heightColorEquiv γ.enclosed hD).symm
-      (alternatingSquareLatticeColoring γ.enclosed (by decide))⟩
   let e := initialInteriorEquiv γ a ha hγ
-  have hmap : (uniformHeight01Law γ.enclosed hD).map e = interiorUniformLaw γ a 0 :=
-    uniformHeight01Law_map_initialInteriorEquiv γ a ha hγ hD
-  have hprobComplete := probability_comp_of_map (uniformHeight01Law γ.enclosed hD)
+  have hmap := uniformHeight01Law_map_initialInteriorEquiv γ a ha hγ hD
+  have hprob := probability_comp_of_map (uniformHeight01Law γ.enclosed hD)
     (interiorUniformLaw γ a 0) e hmap
-    {h | CompleteBoundedGoodCor43History B γ a h0 b h}
-  have hgoodCompleteI : 1 / 2 ≤ Coupling.probability (interiorUniformLaw γ a 0)
-      {h | CompleteBoundedGoodCor43History B γ a h0 b h} := by
-    rw [← hprobComplete]
-    exact hgood
-  have hmono : Coupling.probability (interiorUniformLaw γ a 0)
-      {h | CompleteBoundedGoodCor43History B γ a h0 b h} ≤
-    Coupling.probability (interiorUniformLaw γ a 0)
-      {h | BoundedGoodCor43History B b (stageHistory B γ a 0 h0 n h)} := by
-    apply Coupling.probability_mono
-    intro h hh
-    exact boundedGood_stageHistory_of_completeBoundedGood B γ a h0 hbn hh
-  have hgoodI : 1 / 2 ≤ Coupling.probability (interiorUniformLaw γ a 0)
-      {h | BoundedGoodCor43History B b (stageHistory B γ a 0 h0 n h)} :=
-    hgoodCompleteI.trans hmono
-  have hz := probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
-    B γ a ha h0 n b hdepth hgeom hnonempty hgoodI
-  have hprobZ := probability_comp_of_map (uniformHeight01Law γ.enclosed hD)
-    (interiorUniformLaw γ a 0) e hmap
-    {h | HasExactZeroFirstInsideOnInterior B γ a h0 n h}
-  rw [hprobZ]
-  exact hz
+  rw [hprob] at hgood ⊢
+  apply probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
+    B γ a ha h0 n b hdepth hgeom
+  exact hgood.trans (Coupling.probability_mono fun h hh =>
+    boundedGood_stageHistory_of_completeBoundedGood B γ a h0 hbn hh)
 
+/-- The source's complete stopped loop-count event, written with its actual
+`N = insideCount` and `N' = outsideCount`.  In particular this does not assert
+`M ≤ b+2`, fixed-fuel survival, enclosure of the test box, or a scale gate. -/
+def CompleteSourceLoopCountEvent (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (h0 : (0 : ℤ) % 2 = 0)
+    (b : ℕ) (h : InteriorExtension γ a 0) : Prop :=
+  ∃ F, IsStoppedTrace F (interiorRoot γ a 0 h0 h) ∧
+    2 ≤ insideCount B (genuineDomainTrace F (interiorRoot γ a 0 h0 h)) ∧
+    outsideCount B (genuineDomainTrace F (interiorRoot γ a 0 h0 h)) ≤ b
 
-/-- Literal `DomainData` consumer at `returnDepth = loopCountBound + 2`.
-This is the unconditioned replacement for the old surviving-fibre client. -/
+/-- On a stopped nested trace, `{N ≥ 2, N' ≤ b}` is exactly the complete
+bounded good history.  The outside count is the first-inside index; no global
+bound on `M = N+N'` is imposed. -/
+theorem completeSourceLoopCountEvent_iff_completeBoundedGood
+    (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (h0 : (0 : ℤ) % 2 = 0)
+    (b : ℕ) (h : InteriorExtension γ a 0) :
+    CompleteSourceLoopCountEvent B γ a h0 b h ↔
+      CompleteBoundedGoodCor43History B γ a h0 b h := by
+  let root := interiorRoot γ a 0 h0 h
+  constructor
+  · rintro ⟨F, hs, hN, hN'⟩
+    let D := genuineDomainTrace F root
+    have hn : NestedDomainChain D := genuineDomainTrace_nested F root
+    cases hfirst : firstInsideIndex? B D with
+    | none =>
+        have hzero : insideCount B D = 0 :=
+          insideCount_eq_zero_of_firstInsideIndex_none hfirst
+        change 2 ≤ insideCount B D at hN
+        omega
+    | some j =>
+        have hout : outsideCount B D = j := outsideCount_eq_firstInsideIndex hn hfirst
+        refine ⟨F, hs, j, ?_, ?_⟩
+        · change outsideCount B D ≤ b at hN'
+          omega
+        · change firstInsideIndex? B D = some j ∧ 2 ≤ insideCount B D
+          exact ⟨hfirst, hN⟩
+  · rintro ⟨F, hs, j, hjb, hgood⟩
+    refine ⟨F, hs, hgood.2, ?_⟩
+    have hout := outsideCount_eq_firstInsideIndex
+      (genuineDomainTrace_nested F root) hgood.1
+    change outsideCount B (genuineDomainTrace F root) ≤ b
+    omega
+
+/-- We apply the return estimate at depth `loopCountBound G C + 2`. -/
 theorem probability_sourceDomain_unconditioned_stopped_returnDepth_exactZeroFirstInside_uniform_lower
     {K a s : ℕ} (G : DomainData v K a s) (C : ℕ)
     (a0 : (G.current.enclosed : Set (ℤ × ℤ))) (ha : a0.1 ∈ G.current.circuit)
     (h0 : (0 : ℤ) % 2 = 0)
-    (hgeom : ∀ j ≤ loopCountBound G C, StoppedHistoryGeometry G.current a0 ha 0 h0
-      (2 * zeroHeightReturnIndex j))
-    (hnonempty : ∀ j ≤ loopCountBound G C, Nonempty (SurvivingExtension G.current a0 0 h0
-      (2 * zeroHeightReturnIndex j)))
+    (hgeom : ∀ j ≤ loopCountBound G C, Nonempty (SurvivingExtension G.current a0 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry G.current a0 ha 0 h0 (2 * zeroHeightReturnIndex j))
     [Fintype (InteriorExtension G.current a0 0)] [Nonempty (InteriorExtension G.current a0 0)]
     (hgood : 1 / 2 ≤ Coupling.probability (interiorUniformLaw G.current a0 0)
-      {h | CompleteBoundedGoodCor43History (testBox G) G.current a0 h0
+      {h | CompleteSourceLoopCountEvent (testBox G) G.current a0 h0
         (loopCountBound G C) h}) :
     1 / (4 * Real.sqrt (loopCountBound G C + 2)) ≤
       Coupling.probability (interiorUniformLaw G.current a0 0)
@@ -956,12 +1027,42 @@ theorem probability_sourceDomain_unconditioned_stopped_returnDepth_exactZeroFirs
     apply Coupling.probability_mono
     intro h hh
     exact boundedGood_stageHistory_of_completeBoundedGood (testBox G) G.current a0 h0
-      (by unfold returnDepth; omega) hh
+      (by unfold returnDepth; omega)
+      ((completeSourceLoopCountEvent_iff_completeBoundedGood _ _ _ _ _ h).mp hh)
   apply probability_boundedGood_exactZeroFirstInsideOnInterior_uniform_lower
     (testBox G) G.current a0 ha h0 (returnDepth G C) (loopCountBound G C)
-    _ hgeom hnonempty hgoodB
+    _ hgeom hgoodB
   intro j hj
   simpa only [two_mul_zeroHeightReturnIndex] using returnDepth_spec G C j hj
 
+/-- The initial alternating-boundary-law client with the source's complete
+`N,N'` event.  Both the statistical premise and the conclusion live on the
+actual `uniformHeight01Law`; surviving fibres occur only inside the proof. -/
+theorem probability_initialHeight01_sourceLoopCount_exactZeroFirstInside_uniform_lower
+    (B : Finset (ℤ × ℤ)) (γ : LoopGeometry v)
+    (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
+    (hγ : InitialBoundaryCircuit γ) (hD : FiniteSimplyConnected γ.enclosed)
+    (h0 : (0 : ℤ) % 2 = 0) (n b : ℕ) (hbn : b + 2 ≤ n)
+    (hdepth : ∀ j ≤ b, 2 * zeroHeightReturnIndex j ≤ n)
+    (hgeom : ∀ j ≤ b, Nonempty (SurvivingExtension γ a 0 h0
+      (2 * zeroHeightReturnIndex j)) →
+      StoppedHistoryGeometry γ a ha 0 h0 (2 * zeroHeightReturnIndex j))
+    [Fintype (InteriorExtension γ a 0)] [Nonempty (InteriorExtension γ a 0)]
+    [Fintype (Height01 γ.enclosed)]
+    (hgood : 1 / 2 ≤ Coupling.probability (uniformHeight01Law γ.enclosed hD)
+      ((initialInteriorEquiv γ a ha hγ) ⁻¹'
+        {h | CompleteSourceLoopCountEvent B γ a h0 b h})) :
+    1 / (4 * Real.sqrt (b + 2)) ≤
+      Coupling.probability (uniformHeight01Law γ.enclosed hD)
+        ((initialInteriorEquiv γ a ha hγ) ⁻¹'
+          {h | HasExactZeroFirstInsideOnInterior B γ a h0 n h}) := by
+  apply probability_initialHeight01_completeBoundedGood_exactZeroFirstInside_uniform_lower
+    B γ a ha hγ hD h0 n b hbn hdepth hgeom
+  apply hgood.trans
+  apply Coupling.probability_mono
+  intro h hh
+  exact (completeSourceLoopCountEvent_iff_completeBoundedGood B γ a h0 b _).mp hh
+
 end
+
 end SquareIce.RaySpinka.UnconditionedStoppedReturn

@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Geometry.HeightRSWMechanisms
-import SquareIce.TorusLimit.ZeroWindingWeakLimit
 
 /-!
 # Symmetric-quad crossing estimates for finite uniform homomorphisms

@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Square.IntermediateCircuits
 import SquareIce.TorusLimit.E8PlanarCircuitTransport
-import SquareIce.DKKLM.Circuit.CircuitBoundReduction
 
 set_option warningAsError true
 set_option autoImplicit false

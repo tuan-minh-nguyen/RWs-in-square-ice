@@ -2,7 +2,7 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.NativeWideCorrectorInsertion
+import SquareIce.Analysis.Comparison.NativeWideCorrectorInsertion
 import SquareIce.Analysis.Contraction.RectRestriction
 
 set_option maxHeartbeats 800000

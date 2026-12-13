@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Bridge.StripLimit
-import SquareIce.DCKMO.Slit.DomainComparison
 
 /-!
 # Comparison of a capped strip trace with the flat boundary

@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Exploration.SourceSimpleRecursion
-import SquareIce.RaySpinka.Finite.ActualReflection
 
 set_option warningAsError true
 

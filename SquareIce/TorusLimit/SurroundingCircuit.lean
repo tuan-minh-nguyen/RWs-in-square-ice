@@ -1,6 +1,4 @@
-import SquareIce.TorusLimit.HomogeneousCircuitMarkov
 import SquareIce.TorusLimit.ScarFreeHomogeneousPolar
-import SquareIce.TorusLimit.FiniteComponentFlipDLR
 
 open scoped BigOperators ENNReal NNReal
 open SquareIce Environment.Torus MeasureTheory

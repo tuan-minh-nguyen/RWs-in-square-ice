@@ -1,23 +1,14 @@
-import SquareIce.InfiniteVolume.StationaryStreamEstimates
-import SquareIce.InfiniteVolume.FluxGluingResidual
-import SquareIce.InfiniteVolume.TiledResidualEnergy
-import SquareIce.InfiniteVolume.TiledOffsetFaceMap
 import SquareIce.InfiniteVolume.ScaledResponseGate
 import SquareIce.InfiniteVolume.TiledMinimizerFluxBalance
 import SquareIce.InfiniteVolume.TiledResidualArrowBridgeConstruction
 
 /-!
-# Checked substrate for the actual tiled residual decomposition
+# The residual decomposition for the tiled corrector
 
-The five sections below are the locally rebuilt stream-dictionary and
-finite-cutoff tiled-corrector modules used by `ActualTiledResidualHdecomp`.
-The integrated `TiledMinimizerFluxBalance` supplies flux solenoidality directly.
+We express the stream and the forcing as divergences of lattice currents.
+Using the flux balance in `TiledMinimizerFluxBalance`, we prove the scaled
+corrector equation on the joint space and then on the environment space.
 -/
-
-
-
--- ==== StreamRawCorrector ==== --
-
 
 open scoped BigOperators ENNReal InnerProduct ComplexConjugate
 open MeasureTheory ComplexConjugate InnerProductSpace RCLike
@@ -29,6 +20,8 @@ open SquareIce.InfiniteVolume.StationaryModel
 open SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
 
 noncomputable section
+
+/-! ## Lattice currents and the full stream -/
 
 /-- Ordinary backward divergence of a two-forward real lattice current. -/
 def backwardDivergence (F : Axis → Lattice → ℝ) (x : Lattice) : ℝ :=
@@ -172,23 +165,7 @@ theorem coeFn_fullForcing_eq_rawHeightForcingC (xi : Axis → ℝ) :
 
 end StationaryModel
 
-end
-end SquareIce.InfiniteVolume.StationaryCellTrial
-
-
--- ==== FiniteCutoffStream ==== --
-
-
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
-open MeasureTheory ComplexConjugate InnerProductSpace RCLike
-
-namespace SquareIce.InfiniteVolume.StationaryCellTrial
-
-open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
-open SquareIce.InfiniteVolume.StationaryModel
-open SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
-
-noncomputable section
+/-! ## The finite cutoff stream -/
 
 namespace StationaryModel.StreamEstimates
 
@@ -197,22 +174,14 @@ variable (D : SquareIce.InfiniteVolume.StationaryModel)
 lemma coeFn_streamDplus (v : D.H) :
     streamDplusLp D 2 v =ᵐ[D.π] fun ω =>
       v (translate (step 0 + step 1) ω) - v ω := by
-  change (D.translateL (step 0 + step 1) - ContinuousLinearMap.id ℂ D.H) v =ᵐ[D.π] _
-  filter_upwards [Lp.coeFn_sub (D.translateL (step 0 + step 1) v) v,
-    D.coeFn_translateL (step 0 + step 1) v] with ω hsub htrans
-  change (D.translateL (step 0 + step 1) v - v) ω = _
-  rw [hsub]
-  simp only [Pi.sub_apply, ContinuousLinearMap.id_apply, htrans]
+  exact (Lp.coeFn_sub (D.translateL (step 0 + step 1) v) v).trans
+    ((D.coeFn_translateL (step 0 + step 1) v).sub ae_eq_rfl)
 
 lemma coeFn_streamDminus (v : D.H) :
     streamDminusLp D 2 v =ᵐ[D.π] fun ω =>
       v (translate (step 1) ω) - v (translate (step 0) ω) := by
-  change (D.translateL (step 1) - D.translateL (step 0)) v =ᵐ[D.π] _
-  filter_upwards [Lp.coeFn_sub (D.translateL (step 1) v) (D.translateL (step 0) v),
-    D.coeFn_translateL (step 1) v, D.coeFn_translateL (step 0) v] with ω hsub h1 h0
-  change (D.translateL (step 1) v - D.translateL (step 0) v) ω = _
-  rw [hsub]
-  simp only [Pi.sub_apply, h1, h0]
+  exact (Lp.coeFn_sub (D.translateL (step 1) v) (D.translateL (step 0) v)).trans
+    ((D.coeFn_translateL (step 1) v).sub (D.coeFn_translateL (step 0) v))
 
 /-- Expanded pointwise representative of the bounded stationary stream. -/
 theorem coeFn_streamOperator (psi : StreamBoundedFace D) (v : D.H) :
@@ -222,20 +191,15 @@ theorem coeFn_streamOperator (psi : StreamBoundedFace D) (v : D.H) :
   let A := D.mulL (psi.toLp ∞) (streamDplusLp D 2 v)
   let B := D.mulL (psi.toLp ∞) (streamDminusLp D 2 v)
   rw [streamOperator, adjoint_streamDplus, adjoint_streamDminus]
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.id_apply]
+  simp only [ContinuousLinearMap.comp_apply, sub_apply, ContinuousLinearMap.id_apply]
   change D.translateL (-step 1) A - D.translateL (-step 0) A -
     (D.translateL (-(step 0 + step 1)) B - B) =ᵐ[D.π] _
-  have hA : A =ᵐ[D.π] fun ω => psi.toFun ω * (streamDplusLp D 2 v ω) := by
-    filter_upwards [D.coeFn_mulL (psi.toLp ∞) (streamDplusLp D 2 v),
-      psi.coeFn_toLp ∞] with ω hmul hψ
-    rw [hmul, hψ]
+  have hmul (w : D.H) : D.mulL (psi.toLp ∞) w =ᵐ[D.π] fun ω => psi.toFun ω * w ω := by
+    filter_upwards [D.coeFn_mulL (psi.toLp ∞) w, psi.coeFn_toLp ∞] with ω hw hψ
+    rw [hw, hψ]
     rfl
-  have hB : B =ᵐ[D.π] fun ω => psi.toFun ω * (streamDminusLp D 2 v ω) := by
-    filter_upwards [D.coeFn_mulL (psi.toLp ∞) (streamDminusLp D 2 v),
-      psi.coeFn_toLp ∞] with ω hmul hψ
-    rw [hmul, hψ]
-    rfl
+  have hA := hmul (streamDplusLp D 2 v)
+  have hB := hmul (streamDminusLp D 2 v)
   filter_upwards [
     Lp.coeFn_sub (D.translateL (-step 1) A - D.translateL (-step 0) A)
       (D.translateL (-(step 0 + step 1)) B - B),
@@ -244,13 +208,12 @@ theorem coeFn_streamOperator (psi : StreamBoundedFace D) (v : D.H) :
     D.coeFn_translateL (-step 1) A, D.coeFn_translateL (-step 0) A,
     D.coeFn_translateL (-(step 0 + step 1)) B,
     D.ae_translate (-step 1) hA, D.ae_translate (-step 0) hA,
-    D.ae_translate (-(step 0 + step 1)) hB, hA, hB,
+    D.ae_translate (-(step 0 + step 1)) hB, hB,
     D.ae_translate (-step 1) (coeFn_streamDplus D v),
     D.ae_translate (-step 0) (coeFn_streamDplus D v),
     D.ae_translate (-(step 0 + step 1)) (coeFn_streamDminus D v),
-    coeFn_streamDplus D v, coeFn_streamDminus D v]
-    with ω hout hleft hright htA1 htA0 htB hA1 hA0 hBt hAz hBz
-      hdp1 hdp0 hdmt hdp hdm
+    coeFn_streamDminus D v]
+    with ω hout hleft hright htA1 htA0 htB hA1 hA0 hBt hBz hdp1 hdp0 hdmt hdm
   rw [hout]
   simp only [Pi.sub_apply]
   rw [hleft, hright]
@@ -264,10 +227,9 @@ theorem coeFn_streamOperator (psi : StreamBoundedFace D) (v : D.H) :
   have hzm0 : step 0 + -(step 0 + step 1) = -step 1 := by abel
   rw [hz1, hz0, hzm1, hzm0]
   unfold rawDiagonalStreamC
-  change _ = _
   push_cast
   simp only [translate_zero]
-  ring
+  ring_nf
 
 /-- A covariant finite-range field determines a bounded face observable. -/
 noncomputable def cutoffFace (E : FiniteRangeFaceField) : StreamBoundedFace D where
@@ -297,30 +259,14 @@ theorem coeFn_streamOperator_cutoffFace (E : FiniteRangeFaceField) (v : D.H) :
 
 end StationaryModel.StreamEstimates
 
-end
-end SquareIce.InfiniteVolume.StationaryCellTrial
-
-
--- ==== TiledCorrectorBase ==== --
-
-
 /-!
-# Joint-space scaled corrector equation for the literal tiled trial
+## Joint-space scaled corrector equation for the literal tiled trial
 
-The minimizing field is `F = p + ∇u`, not just `∇u`. This module keeps that
-datum, the physical flux, and the residual current separate. All stream
-currents below are the literal `fullStreamData` of the finite-range input field.
+We write the minimizing field as `F = p + ∇u` and retain the contributions
+of the datum, the physical flux and the residual current separately.
 -/
 
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
-open MeasureTheory ComplexConjugate InnerProductSpace RCLike
-
-namespace SquareIce.InfiniteVolume.StationaryCellTrial
-
-open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
-open SquareIce.InfiniteVolume.StationaryModel
-
-noncomputable section
+section TiledCorrectorBase
 
 /-- The full minimizing gradient as an environment/offset observable. -/
 def tiledMinimizingValue (G : FiniteRangeFaceField) (U : Rect)
@@ -545,10 +491,7 @@ theorem tiledMinimizing_divergence (G : FiniteRangeFaceField)
       currentDivergenceValue (tiledGradientValue G U ν hν P) a x := by
   unfold currentDivergenceValue currentDivergenceData
   dsimp only
-  rw [tiledMinimizingValue_eq_datum_add_gradient,
-    tiledMinimizingValue_eq_datum_add_gradient,
-    tiledMinimizingValue_eq_datum_add_gradient,
-    tiledMinimizingValue_eq_datum_add_gradient]
+  simp only [tiledMinimizingValue_eq_datum_add_gradient]
   ring
 
 /-- Stream current of the constant datum, with an arbitrary raw height field. -/
@@ -643,10 +586,7 @@ theorem tiled_truncatedScaledCorrector_eq
           (tiledCorrectorStreamCurrentValue G U ν hν P (G.data.toFun a.1)) a x := by
     unfold currentDivergenceValue currentDivergenceData
     dsimp only
-    rw [tiledStreamCurrentValue_eq_datum_add_corrector,
-      tiledStreamCurrentValue_eq_datum_add_corrector,
-      tiledStreamCurrentValue_eq_datum_add_corrector,
-      tiledStreamCurrentValue_eq_datum_add_corrector]
+    simp only [tiledStreamCurrentValue_eq_datum_add_corrector]
     ring
   rw [hstream] at hres
   unfold tiledTruncatedScaledCorrectorValue
@@ -711,35 +651,16 @@ lemma coeFn_jointCurrentDivergence_jointField_l2 (D : StationaryModel) {U : Rect
   rw [hsub0, hsub1]
   simp only [Pi.sub_apply]
   rw [hF0back, hF0, hF1back, hF1]
-  push_cast
   simp [jointFieldDivergenceValue]
 
-end
-end SquareIce.InfiniteVolume.StationaryCellTrial
-
-
--- ==== TiledCorrectorMarginalBase ==== --
-
+end TiledCorrectorBase
 
 /-!
-# Joint and environment-marginal scaled corrector equations
+## Joint and environment-marginal scaled corrector equations
 
-This extension uses a second covariant finite-range stream `E`.  Thus the
-full-minus-cutoff current is an actual covariant joint field, not a fixed
-nonstationary height substituted into the raw equation.  All equations below
-are at finite upper cutoff; no unbounded full-height `L²` current is asserted.
+Using a second covariant finite-range stream `E`, we express the difference
+between the two currents as a covariant joint field at finite upper cutoff.
 -/
-
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
-open MeasureTheory ComplexConjugate InnerProductSpace RCLike
-
-namespace SquareIce.InfiniteVolume.StationaryCellTrial
-
-open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
-open SquareIce.InfiniteVolume.StationaryModel
-open SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
-
-noncomputable section
 
 /-- Pair two finite-range observables on the same probability space. -/
 def FiniteRangeMap.pair {α β γ : Type*} [MeasurableSpace α]
@@ -766,7 +687,7 @@ lemma fullStreamData_translate (H : Lattice → ℝ) (F : Axis → Lattice → �
       fullStreamData H F i x := by
   fin_cases i <;>
     simp only [fullStreamData, fullFaceA, fullFaceB] <;>
-    congr 1 <;> congr 1 <;> abel
+    congr 1 <;> congr 1 <;> abel_nf
 
 /-- The constant-datum stream of a covariant finite-range upper stream. -/
 def tiledDatumStreamJointField (E : FiniteRangeFaceField) (P : Datum2)
@@ -778,11 +699,8 @@ def tiledDatumStreamJointField (E : FiniteRangeFaceField) (P : Datum2)
     change fullStreamData (E.data.toFun (translate z a.1))
       (fun j _ => (WithLp.fst P).ofLp j) i (x - z) =
         tiledDatumStreamCurrentValue (E.data.toFun a.1) P i x
-    have hE : E.data.toFun (translate z a.1) =
-        (fun y => E.data.toFun a.1 (y + z)) := by
-      funext y
-      exact E.covariant z a.1 y
-    rw [hE]
+    rw [show E.data.toFun (translate z a.1) = (fun y => E.data.toFun a.1 (y + z)) from
+      funext (E.covariant z a.1)]
     exact fullStreamData_translate (E.data.toFun a.1)
       (fun j _ => (WithLp.fst P).ofLp j) i z x
 
@@ -801,11 +719,8 @@ def tiledCorrectorStreamJointField (G E : FiniteRangeFaceField) (U : Rect)
       (fun j y => tiledGradientValue G U ν hν P j (jointTranslate U z a) y) i
         (x - z) = tiledCorrectorStreamCurrentValue G U ν hν P
           (E.data.toFun a.1) i a x
-    have hE : E.data.toFun (translate z a.1) =
-        (fun y => E.data.toFun a.1 (y + z)) := by
-      funext y
-      exact E.covariant z a.1 y
-    rw [hE]
+    rw [show E.data.toFun (translate z a.1) = (fun y => E.data.toFun a.1 (y + z)) from
+      funext (E.covariant z a.1)]
     have hF : (fun j y => tiledGradientValue G U ν hν P j (jointTranslate U z a) y) =
         (fun j y => tiledGradientValue G U ν hν P j a (y + z)) := by
       funext j y
@@ -891,80 +806,27 @@ theorem joint_tiled_fullScaledCorrector_eq (D : StationaryModel)
       jointCurrentDivergence D U
         ((tiledOmittedStreamJointField G E U ν hν P 0).l2 D 0)
         ((tiledOmittedStreamJointField G E U ν hν P 1).l2 D 0) := by
+  have hadd {f g : Lp ℂ 2 (jointLaw D U)} {f' g' : Environment × GridOffset U → ℂ}
+      (hf : f =ᵐ[jointLaw D U] f') (hg : g =ᵐ[jointLaw D U] g') :
+      ⇑(f + g) =ᵐ[jointLaw D U] f' + g' :=
+    (Lp.coeFn_add f g).trans (hf.add hg)
+  have hsmul (c : ℂ) {f : Lp ℂ 2 (jointLaw D U)} {f' : Environment × GridOffset U → ℂ}
+      (hf : f =ᵐ[jointLaw D U] f') : ⇑(c • f) =ᵐ[jointLaw D U] c • f' :=
+    (Lp.coeFn_smul c f).trans (hf.const_smul c)
+  have hdiv := fun (F : Axis → FiniteRangeJointField U) =>
+    coeFn_jointCurrentDivergence_jointField_l2 D (F 0) (F 1)
+  have hm := hsmul m (coeFn_tiledPotentialL2 D G U ν hν P 0)
+  have hg := hsmul ν (hdiv (tiledGradientJointField G U ν hν P))
+  have hc := hdiv (tiledCorrectorStreamJointField G E U ν hν P)
+  have hd := hdiv (tiledDatumStreamJointField (U := U) E P)
+  have hz := hsmul ν (hdiv (tiledResidualZJointField G U ν hν P))
+  have ho := hdiv (tiledOmittedStreamJointField G E U ν hν P)
   apply Lp.ext
-  filter_upwards [
-    Lp.coeFn_add
-      ((m : ℂ) • tiledPotentialL2 D G U ν hν P 0 +
-        (ν : ℂ) • jointCurrentDivergence D U
-          (tiledGradientL2 D G U ν hν P 0 0)
-          (tiledGradientL2 D G U ν hν P 1 0) +
-        jointCurrentDivergence D U
-          ((tiledCorrectorStreamJointField G E U ν hν P 0).l2 D 0)
-          ((tiledCorrectorStreamJointField G E U ν hν P 1).l2 D 0))
-      (jointCurrentDivergence D U
-        ((tiledDatumStreamJointField (U := U) E P 0).l2 D 0)
-        ((tiledDatumStreamJointField (U := U) E P 1).l2 D 0)),
-    Lp.coeFn_add
-      ((m : ℂ) • tiledPotentialL2 D G U ν hν P 0 +
-        (ν : ℂ) • jointCurrentDivergence D U
-          (tiledGradientL2 D G U ν hν P 0 0)
-          (tiledGradientL2 D G U ν hν P 1 0))
-      (jointCurrentDivergence D U
-        ((tiledCorrectorStreamJointField G E U ν hν P 0).l2 D 0)
-        ((tiledCorrectorStreamJointField G E U ν hν P 1).l2 D 0)),
-    Lp.coeFn_add ((m : ℂ) • tiledPotentialL2 D G U ν hν P 0)
-      ((ν : ℂ) • jointCurrentDivergence D U
-        (tiledGradientL2 D G U ν hν P 0 0)
-        (tiledGradientL2 D G U ν hν P 1 0)),
-    Lp.coeFn_add
-      ((m : ℂ) • tiledPotentialL2 D G U ν hν P 0 +
-        (ν : ℂ) • jointCurrentDivergence D U
-          ((tiledResidualZJointField G U ν hν P 0).l2 D 0)
-          ((tiledResidualZJointField G U ν hν P 1).l2 D 0))
-      (jointCurrentDivergence D U
-        ((tiledOmittedStreamJointField G E U ν hν P 0).l2 D 0)
-        ((tiledOmittedStreamJointField G E U ν hν P 1).l2 D 0)),
-    Lp.coeFn_add ((m : ℂ) • tiledPotentialL2 D G U ν hν P 0)
-      ((ν : ℂ) • jointCurrentDivergence D U
-        ((tiledResidualZJointField G U ν hν P 0).l2 D 0)
-        ((tiledResidualZJointField G U ν hν P 1).l2 D 0)),
-    Lp.coeFn_smul (m : ℂ) (tiledPotentialL2 D G U ν hν P 0),
-    Lp.coeFn_smul (ν : ℂ) (jointCurrentDivergence D U
-      (tiledGradientL2 D G U ν hν P 0 0)
-      (tiledGradientL2 D G U ν hν P 1 0)),
-    Lp.coeFn_smul (ν : ℂ) (jointCurrentDivergence D U
-      ((tiledResidualZJointField G U ν hν P 0).l2 D 0)
-      ((tiledResidualZJointField G U ν hν P 1).l2 D 0)),
-    coeFn_tiledPotentialL2 D G U ν hν P 0,
-    coeFn_jointCurrentDivergence_jointField_l2 D
-      (tiledGradientJointField G U ν hν P 0)
-      (tiledGradientJointField G U ν hν P 1),
-    coeFn_jointCurrentDivergence_jointField_l2 D
-      (tiledCorrectorStreamJointField G E U ν hν P 0)
-      (tiledCorrectorStreamJointField G E U ν hν P 1),
-    coeFn_jointCurrentDivergence_jointField_l2 D
-      (tiledDatumStreamJointField (U := U) E P 0)
-      (tiledDatumStreamJointField (U := U) E P 1),
-    coeFn_jointCurrentDivergence_jointField_l2 D
-      (tiledResidualZJointField G U ν hν P 0)
-      (tiledResidualZJointField G U ν hν P 1),
-    coeFn_jointCurrentDivergence_jointField_l2 D
-      (tiledOmittedStreamJointField G E U ν hν P 0)
-      (tiledOmittedStreamJointField G E U ν hν P 1)] with a hL hL0 hL1 hR hR0
-      hm hmG hmZ hu hg hc hd hz ho
-  rw [hL]
-  simp only [Pi.add_apply]
-  rw [hL0]
-  simp only [Pi.add_apply]
-  rw [hL1, hR]
-  simp only [Pi.add_apply]
-  rw [hR0]
-  simp only [Pi.add_apply]
-  rw [hm, hmG, hmZ]
-  simp only [Pi.smul_apply, smul_eq_mul]
-  simp only [tiledGradientL2]
-  rw [hu, hg, hc, hd, hz, ho]
-  simp only [jointFieldDivergenceValue, tiledGradientJointField_toFun,
+  refine (hadd (hadd (hadd hm hg) hc) hd).trans
+    (Filter.EventuallyEq.trans ?_ (hadd (hadd hm hz) ho).symm)
+  filter_upwards with a
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    jointFieldDivergenceValue, tiledGradientJointField_toFun,
     tiledCorrectorStreamJointField_toFun,
     tiledDatumStreamJointField_toFun, tiledResidualZJointField_toFun,
     tiledOmittedStreamJointField_toFun]
@@ -1009,14 +871,12 @@ theorem forwardDivergence_forward_differences (D : StationaryModel) (u : D.H) :
     forwardDivergence D (D.difference (step 0) u) (D.difference (step 1) u) =
       ((D.faceMap)†.comp D.faceMap) u := by
   rw [forwardDivergence_eq, D.faceMap_adjoint_comp_eq_neg_two_explicitSymmetric]
-  simp only [ContinuousLinearMap.comp_apply, smul_apply]
+  simp only [smul_apply]
   unfold StationaryModel.explicitSymmetric StationaryModel.difference
   rw [Fin.sum_univ_two]
-  simp only [sum_apply, sub_apply, add_apply, ContinuousLinearMap.id_apply,
-    smul_sub, smul_add, map_sub, map_add, map_smul]
+  simp only [sub_apply, add_apply, ContinuousLinearMap.id_apply, smul_sub, smul_add, map_sub]
   simp_rw [D.translateL_apply_translateL]
-  simp only [neg_add_cancel, D.translateL_zero, ContinuousLinearMap.id_apply]
-  simp only [ContinuousLinearMap.smul_apply, smul_smul,
+  simp only [neg_add_cancel, D.translateL_zero, smul_apply, smul_smul,
     ContinuousLinearMap.id_apply]
   norm_num
   module
@@ -1128,25 +988,10 @@ theorem environmentMarginalBridge_scaledStreamResidual_hdecomp
           (environmentMarginalBridge D G U ν hν P).tiledStrongOmittedStream E xi) := by
   exact (environmentMarginalBridge D G U ν hν P).scaledStreamResidual_hdecomp E m xi
 
-end
-end SquareIce.InfiniteVolume.StationaryCellTrial
+/-! ## Actual and cutoff streams -/
 
-
--- ==== ActualCutoffDictionary ==== --
-
-
-open scoped BigOperators ENNReal InnerProduct ComplexConjugate
-open MeasureTheory ComplexConjugate InnerProductSpace RCLike
-
-namespace SquareIce.InfiniteVolume.StationaryCellTrial
-
-open SquareIce CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
-open SquareIce.InfiniteVolume.StationaryModel
-open SquareIce.InfiniteVolume.StationaryModel.StreamEstimates
 open SquareIce.InfiniteVolume.StationaryCellTrial.StationaryModel.StreamEstimates
 open SquareIce.InfiniteVolume.StationaryCellTrial.StationaryModel
-
-noncomputable section
 
 local instance actualDictionaryNeZeroM (U : Rect) : NeZero U.m := ⟨U.hm.ne'⟩
 local instance actualDictionaryNeZeroN (U : Rect) : NeZero U.n := ⟨U.hn.ne'⟩
@@ -1482,28 +1327,19 @@ def rawActualCutoffTail (D : StationaryModel) (G : FiniteRangeFaceField) (P : Da
     rawHeightForcingC (fun x => (G.data.toFun ω x : ℂ))
       (fun i => (WithLp.fst P).ofLp i))
 
-/-- AE form of the remaining actual-minus-cutoff tail. -/
+/-- The almost-everywhere identity holds independently of the rectangle and the rate. -/
 theorem actual_sub_cutoff_ae_eq_rawActualCutoffTail
-    (D : StationaryModel) (G : FiniteRangeFaceField) (U : Rect)
-    (ν : ℝ) (hν : 0 < ν) (P : Datum2) (xi : Axis → ℝ)
-    (v : D.H) :
+    (D : StationaryModel) (G : FiniteRangeFaceField) :
+    (U : Rect) → (ν : ℝ) → (hν : 0 < ν) → (P : Datum2) → (xi : Axis → ℝ) → (v : D.H) →
     ((D.fullStream v - streamOperator D (cutoffFace D G) v) +
       (D.fullForcing xi - cutoffForcing D G (fun i => (WithLp.fst P).ofLp i))) =ᵐ[D.π]
       rawActualCutoffTail D G P xi v := by
-  filter_upwards [coeFn_fullStream_eq_rawDiagonalStreamC D v,
-    coeFn_streamOperator_cutoffFace D G v, coeFn_fullForcing_eq_rawHeightForcingC D xi,
-    coeFn_cutoffForcing D G (fun i => (WithLp.fst P).ofLp i),
-    Lp.coeFn_add (D.fullStream v - streamOperator D (cutoffFace D G) v)
-      (D.fullForcing xi - cutoffForcing D G (fun i => (WithLp.fst P).ofLp i)),
-    Lp.coeFn_sub (D.fullStream v) (streamOperator D (cutoffFace D G) v),
-    Lp.coeFn_sub (D.fullForcing xi)
-      (cutoffForcing D G (fun i => (WithLp.fst P).ofLp i))]
-    with ω hfull hcut hforce hfc hadd hs hf
-  rw [hadd]
-  simp only [Pi.add_apply]
-  rw [hs, hf]
-  simp only [Pi.sub_apply, hfull, hcut, hforce, hfc]
-  rfl
+  intro _U _ν _hν P xi v
+  refine (Lp.coeFn_add _ _).trans ?_
+  exact ((Lp.coeFn_sub _ _).trans ((coeFn_fullStream_eq_rawDiagonalStreamC D v).sub
+    (coeFn_streamOperator_cutoffFace D G v))).add
+    ((Lp.coeFn_sub _ _).trans ((coeFn_fullForcing_eq_rawHeightForcingC D xi).sub
+      (coeFn_cutoffForcing D G (fun i => (WithLp.fst P).ofLp i))))
 
 /-- The exact decomposition at the `2 * lambda` mass required by
 `ScaledResponseGate`. -/

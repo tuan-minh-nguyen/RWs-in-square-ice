@@ -1,7 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativePhysicalCovarianceRange
 
-set_option pp.fullNames true
-
 /-!
 # Direct nonperiodic Cesàro zero mode of cumulative physical cutoffs
 

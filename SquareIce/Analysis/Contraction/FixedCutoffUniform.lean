@@ -1,7 +1,7 @@
-import SquareIce.Analysis.Contraction.FiniteRangeFixedCutoff
+import SquareIce.Analysis.Contraction.MeasurableFixedCutoff
 
 /-!
-# Uniform constants for the finite-range fixed-cutoff contraction
+# Uniform constants for the fixed-cutoff contraction
 
 The scale assumptions use the ratios of side lengths. We can therefore
 specialize the estimate to the triadic squares of Section 5.3.
@@ -84,35 +84,40 @@ theorem exists_fixedCutoff_uniform_constants {C₀ : ℝ} (hC₀ : 0 ≤ C₀) :
       _ = _ := by ring
   exact hp.trans (by linarith only [hfirst, hsecond, hR'])
 
-/-- The finite-range fixed-cutoff estimate with constants depending only on
+/-- The fixed-cutoff estimate for measurable heights with constants depending only on
 `C₀`. The outer, middle, and fine squares have side lengths `N*M*k`, `M*k`,
 and `k`. We can take `N = 3^(n-m)`, `M = 3^(m-a)`, and `k = 3^a`. -/
-theorem exists_finiteRange_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ : 0 < C₀) :
+theorem exists_measurable_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ : 0 < C₀) :
     ∃ (b₀ : ℕ) (C θ : ℝ), 1 ≤ b₀ ∧ 0 < C ∧ 0 < θ ∧ θ < 1 ∧
     ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
       (N M k : ℕ) (hN : 0 < N) (hM : 0 < M) (hk : 0 < k)
-      (ν : ℝ) (hν : 0 < ν) (s : ℝ) (hs : ν ≤ s)
-      (hNlarge : 3 ^ b₀ ≤ N) (hMlarge : C * s / ν ≤ (M : ℝ))
-      (ε : ℝ) (p : EuclideanSpace ℝ (Fin 2)) (gm : ℝ),
+      (ν : ℝ) (hν : 0 < ν) (s : ℝ),
+    (hs : ν ≤ s) → (hNlarge : 3 ^ b₀ ≤ N) → (hMlarge : C * s / ν ≤ (M : ℝ)) →
+    ∀ (ε : ℝ) (p : EuclideanSpace ℝ (Fin 2)) (gm : ℝ),
     let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
     let Q := smallSquare (M*k) (Nat.mul_pos hM hk)
     let V := smallSquare k hk
     let restrict := restrictTileFace N (M*k) hN (Nat.mul_pos hM hk)
     let t := (Real.sqrt s)⁻¹
-    ∀ (g : FiniteRangeMap Ω (Face U → ℝ)) (G : Set Ω), MeasurableSet G →
+    ∀ (g : Ω → Face U → ℝ), AEMeasurable g μ → ∀ (G : Set Ω), MeasurableSet G →
+    MemLp (fun a => cellHeightMaximum U (g a)) 2 μ →
+    MemLp (fun a => ‖normalizedCellCoarse U (g a) ν hν t‖) 2 μ →
     (∀ ω ∈ G, ∀ (q : Fin N × Fin N) (j : Fin M × Fin M) (X : Datum2),
       inner ℝ X (coarseOperator ν hν
-        (streamOperator V (restrictTileFace M k hM hk j (restrict q (g.toFun ω))))
+        (streamOperator V (restrictTileFace M k hM hk j (restrict q (g ω))))
         (datumConstant V) (potZero V) (solZero V) X) ≤
       C₀*(s*‖WithLp.fst X‖^2+s⁻¹*‖WithLp.snd X‖^2)) →
-    (∀ q : Fin N × Fin N, (∫ ω, dualCellEnergy Q (restrict q (g.toFun ω)) ν hν
+    (∀ q : Fin N × Fin N, (∫ ω, dualCellEnergy Q (restrict q (g ω)) ν hν
       (datumDiagonalScale t (pair p p)) ∂μ) = gm) →
+    (∀ q : Fin N × Fin N, MemLp (fun ω =>
+      ‖normalizedCellCoarse Q (restrict q (g ω)) ν hν t -
+        ContinuousLinearMap.id ℝ Datum2‖) 2 μ) →
     (∀ q : Fin N × Fin N,
-      (∫ ω, ‖normalizedCellCoarse Q (restrict q (g.toFun ω)) ν hν t -
+      (∫ ω, ‖normalizedCellCoarse Q (restrict q (g ω)) ν hν t -
         ContinuousLinearMap.id ℝ Datum2‖ ^ 2 ∂μ) ≤ ε ^ 2) →
-    let gn := ∫ ω, dualCellEnergy U (g.toFun ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
-    let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse U (g.toFun ω) ν hν t‖ ^ 2 ∂μ)
-    let Hn := Real.sqrt (∫ ω, (cellHeightMaximum U (g.toFun ω)) ^ 2 ∂μ)
+    let gn := ∫ ω, dualCellEnergy U (g ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
+    let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse U (g ω) ν hν t‖ ^ 2 ∂μ)
+    let Hn := Real.sqrt (∫ ω, (cellHeightMaximum U (g ω)) ^ 2 ∂μ)
     gn ≤ θ*gm + C*ε^2*‖p‖^2 + C*(1+Mn)*‖p‖^2*
       (((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ)*(1+ν⁻¹*Hn)+Real.sqrt (μ.real Gᶜ)) := by
   obtain ⟨δ₀, A, θ, hδ₀, hA, hθ, hθ₁, hconstants⟩ := exists_fixedCutoff_uniform_constants hC₀.le
@@ -121,13 +126,13 @@ theorem exists_finiteRange_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ :
   refine ⟨b+1, C, θ, Nat.succ_pos b, hA.trans_le (le_max_left _ _), hθ, hθ₁, ?_⟩
   intro Ω _ μ _ N M k hN hM hk ν hν s hs hNlarge hMlarge ε p gm
   dsimp only
-  intro g G hG hAfine hstat herror
+  intro g hg G hG hH hM₂ hAfine hstat hErr₂ herror
   let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
   let t := (Real.sqrt s)⁻¹
   let δ := ((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ)
-  let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse U (g.toFun ω) ν hν t‖ ^ 2 ∂μ)
-  let Hn := Real.sqrt (∫ ω, (cellHeightMaximum U (g.toFun ω)) ^ 2 ∂μ)
-  let gn := ∫ ω, dualCellEnergy U (g.toFun ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
+  let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse U (g ω) ν hν t‖ ^ 2 ∂μ)
+  let Hn := Real.sqrt (∫ ω, (cellHeightMaximum U (g ω)) ^ 2 ∂μ)
+  let gn := ∫ ω, dualCellEnergy U (g ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
   let bad := Real.sqrt (μ.real Gᶜ)
   have hs₀ : 0 < s := hν.trans_le hs
   have hN₀ : 0 < (N : ℝ) := Nat.cast_pos.mpr hN
@@ -181,8 +186,8 @@ theorem exists_finiteRange_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ :
     (Real.sqrt_nonneg _) (by positivity) (Real.sqrt_nonneg _) (sq_nonneg _) hgm
   have hsmall' : 32*((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ) ≤ 1/4 := by
     simpa only [δ, div_eq_mul_inv, mul_assoc] using hsmall
-  have h := integral_finiteRange_fixedCutoff_contraction N M k hN hM hk μ hL hsmall'
-    ν hν hs hC₀.le ht hts p gm g G hG hAfine hscale hstat herror (hd.trans_lt (by norm_num))
+  have h := integral_fixedCutoff_contraction N M k hN hM hk μ hL hsmall'
+    ν hν hs hC₀.le ht hts p gm g hg G hG hH hM₂ hAfine hscale hstat hErr₂ herror (hd.trans_lt (by norm_num))
   have hh := hbound (by simpa only [gn, δ, Mn, Hn, bad, mul_assoc, add_assoc] using h)
   change _ ≤ θ*gm + C*ε^2*‖p‖^2 + C*(1+Mn)*‖p‖^2*(δ*(1+ν⁻¹*Hn)+bad)
   exact hh.trans (by
@@ -191,6 +196,55 @@ theorem exists_finiteRange_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ :
     have h₂ : A*(1+Mn)*‖p‖^2*(δ*(1+ν⁻¹*Hn)+bad) ≤
         C*(1+Mn)*‖p‖^2*(δ*(1+ν⁻¹*Hn)+bad) := by gcongr
     linarith only [h₁, h₂])
+
+/-- The finite-range fixed-cutoff estimate with constants depending only on
+`C₀`. The outer, middle, and fine squares have side lengths `N*M*k`, `M*k`,
+and `k`. We can take `N = 3^(n-m)`, `M = 3^(m-a)`, and `k = 3^a`. -/
+theorem exists_finiteRange_fixedCutoff_uniform_contraction {C₀ : ℝ} (hC₀ : 0 < C₀) :
+    ∃ (b₀ : ℕ) (C θ : ℝ), 1 ≤ b₀ ∧ 0 < C ∧ 0 < θ ∧ θ < 1 ∧
+    ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+      (N M k : ℕ) (hN : 0 < N) (hM : 0 < M) (hk : 0 < k)
+      (ν : ℝ) (hν : 0 < ν) (s : ℝ),
+    (hs : ν ≤ s) → (hNlarge : 3 ^ b₀ ≤ N) → (hMlarge : C * s / ν ≤ (M : ℝ)) →
+    ∀ (ε : ℝ) (p : EuclideanSpace ℝ (Fin 2)) (gm : ℝ),
+    let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
+    let Q := smallSquare (M*k) (Nat.mul_pos hM hk)
+    let V := smallSquare k hk
+    let restrict := restrictTileFace N (M*k) hN (Nat.mul_pos hM hk)
+    let t := (Real.sqrt s)⁻¹
+    ∀ (g : FiniteRangeMap Ω (Face U → ℝ)) (G : Set Ω), MeasurableSet G →
+    (∀ ω ∈ G, ∀ (q : Fin N × Fin N) (j : Fin M × Fin M) (X : Datum2),
+      inner ℝ X (coarseOperator ν hν
+        (streamOperator V (restrictTileFace M k hM hk j (restrict q (g.toFun ω))))
+        (datumConstant V) (potZero V) (solZero V) X) ≤
+      C₀*(s*‖WithLp.fst X‖^2+s⁻¹*‖WithLp.snd X‖^2)) →
+    (∀ q : Fin N × Fin N, (∫ ω, dualCellEnergy Q (restrict q (g.toFun ω)) ν hν
+      (datumDiagonalScale t (pair p p)) ∂μ) = gm) →
+    (∀ q : Fin N × Fin N,
+      (∫ ω, ‖normalizedCellCoarse Q (restrict q (g.toFun ω)) ν hν t -
+        ContinuousLinearMap.id ℝ Datum2‖ ^ 2 ∂μ) ≤ ε ^ 2) →
+    let gn := ∫ ω, dualCellEnergy U (g.toFun ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
+    let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse U (g.toFun ω) ν hν t‖ ^ 2 ∂μ)
+    let Hn := Real.sqrt (∫ ω, (cellHeightMaximum U (g.toFun ω)) ^ 2 ∂μ)
+    gn ≤ θ*gm + C*ε^2*‖p‖^2 + C*(1+Mn)*‖p‖^2*
+      (((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ)*(1+ν⁻¹*Hn)+Real.sqrt (μ.real Gᶜ)) := by
+  obtain ⟨b, C, θ, hb, hC, hθ, hθ₁, h⟩ :=
+    exists_measurable_fixedCutoff_uniform_contraction.{u} hC₀
+  refine ⟨b, C, θ, hb, hC, hθ, hθ₁, ?_⟩
+  intro Ω _ μ _ N M k hN hM hk ν hν s hs hNlarge hMlarge ε p gm
+  dsimp only
+  intro g G hG hAfine hstat herror
+  let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
+  let Q := smallSquare (M*k) (Nat.mul_pos hM hk)
+  let restrict := restrictTileFace N (M*k) hN (Nat.mul_pos hM hk)
+  let t := (Real.sqrt s)⁻¹
+  exact h μ N M k hN hM hk ν hν s hs hNlarge hMlarge ε p gm
+    g.toFun g.measurable_toFun.aemeasurable G hG
+    (g.memLp_comp 2 (cellHeightMaximum U))
+    (g.memLp_comp 2 (fun v => ‖normalizedCellCoarse U v ν hν t‖))
+    hAfine hstat (fun q => g.memLp_comp 2 (fun v =>
+      ‖normalizedCellCoarse Q (restrict q v) ν hν t - ContinuousLinearMap.id ℝ Datum2‖))
+    herror
 
 end
 end SquareIce.FiniteCell.Grid

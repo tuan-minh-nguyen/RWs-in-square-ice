@@ -1,5 +1,4 @@
 import SquareIce.DKKLM.Plane.GaugeSymmetry
-import SquareIce.TorusLimit.FlatStarComponentSigns
 import Mathlib.MeasureTheory.Constructions.Cylinders
 import Mathlib.MeasureTheory.Measure.MeasuredSets
 

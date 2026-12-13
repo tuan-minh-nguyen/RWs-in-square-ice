@@ -1,6 +1,5 @@
 import SquareIce.RaySpinka.Limit.AlternatingSquareLimit
 import SquareIce.RaySpinka.Limit.ProtectedHistoryTranslation
-import SquareIce.TorusLimit.CommonLimit.MaximalColoringEntropy
 import Mathlib.Algebra.Ring.Periodic
 
 set_option warningAsError true

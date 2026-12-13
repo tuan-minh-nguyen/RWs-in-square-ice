@@ -1,5 +1,4 @@
 import SquareIce.InfiniteVolume.StreamResolventMultiplier
-import SquareIce.Analysis.Heat.MassiveResolventGenerating
 
 /-!
 # Two-sided massive Green resolvents and their mass defect

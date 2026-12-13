@@ -1,5 +1,4 @@
 import Carleson.TwoSidedCarleson.WeakCalderonZygmund
-import Carleson.ToMathlib.RealInterpolation.Main
 import SquareIce.Analysis.Multipliers.SingularReciprocalDuality
 
 /-!
@@ -154,7 +153,7 @@ lemma norm_reciprocalCZKernel_le_cK_div_vol (x y : ℤ) :
     ‖reciprocalCZKernel x y‖ ≤ C_K 4 / Real.vol x y := by
   by_cases hxy : x = y
   · subst y
-    simp [norm_reciprocalCZKernel, realVol_int, reciprocalCZKernel, reciprocalKernel]
+    simp [norm_reciprocalCZKernel, realVol_int]
   · rw [norm_reciprocalCZKernel, if_neg hxy, realVol_int, dist_int_eq_natAbs]
     let n := (x - y).natAbs
     have hn : 0 < n := Int.natAbs_pos.mpr (sub_ne_zero.mpr hxy)
@@ -252,7 +251,6 @@ lemma norm_reciprocalCZKernel_sub_le {x y y' : ℤ}
     apply (div_le_div_iff₀ hA hVpos).2
     rw [realVol_int_of_ne hxy]
     have hmul := mul_le_mul_of_nonneg_right hC hA.le
-    push_cast at hmul ⊢
     nlinarith
   have hstrong : ‖reciprocalCZKernel x y - reciprocalCZKernel x y'‖ ≤
       2 * (dist y y' / dist x y) / dist x y := by
@@ -260,7 +258,7 @@ lemma norm_reciprocalCZKernel_sub_le {x y y' : ℤ}
     rw [Int.dist_eq, Int.dist_eq, ← Int.cast_sub, ← Int.cast_sub]
     rw [show y' - y = -(y - y') by abel, Int.cast_neg, abs_neg, ← sq_abs]
     field_simp [ne_of_gt hA]
-    ring
+    ring_nf
     simp
   apply hstrong.trans
   calc
@@ -365,8 +363,8 @@ lemma czOperator_half_eq_finiteReciprocalConvolution
         exact hyS (mem_boundedCZSupport.mpr hfy)
       simp [hfy]
     _ = ∑ y ∈ s.erase x, reciprocalCZKernel x y * f y := by
-      rw [MeasureTheory.integral_finset _ hint]
-      simp [Measure.real, volume_int_eq_count, Measure.count_singleton]
+      rw [MeasureTheory.setIntegral_finset _ hint]
+      simp [Measure.real, volume_int_eq_count]
     _ = finiteReciprocalConvolution s f x := by
       rw [finiteReciprocalConvolution]
       exact (finiteReciprocalConvolution_eq_erase s f x).symm

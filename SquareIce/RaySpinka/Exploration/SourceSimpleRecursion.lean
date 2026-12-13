@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Exploration.SourceSimpleSaturation
-import SquareIce.RaySpinka.Exploration.GenuineTrace
 import SquareIce.RaySpinka.Estimates.Cor42Geometry
 
 set_option maxHeartbeats 800000

@@ -1,7 +1,6 @@
 import SquareIce.RaySpinka.Exploration.RetainedHistorySecondOutsideIn
 import SquareIce.RaySpinka.Iteration.ProtectedProbeGeometry
 import SquareIce.RaySpinka.Estimates.Equation47StoppedM5
-import SquareIce.TorusLimit.CommonLimit.BoxCover
 
 set_option warningAsError true
 

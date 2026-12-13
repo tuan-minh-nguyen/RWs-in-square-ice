@@ -1,5 +1,5 @@
 import SquareIce.Analysis.FiniteCell.CellGrid
-import SquareIce.CellMoserConvex
+import SquareIce.Analysis.JoinedCell.CellMoserConvex
 
 /-!
 # The boundary-identified graph of a finite rectangular cell

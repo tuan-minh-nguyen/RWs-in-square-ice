@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Coupling.AdaptiveExteriorIndependence
-import SquareIce.RaySpinka.Limit.Covariance
 import SquareIce.RaySpinka.Finite.Reflection
 
 /-!

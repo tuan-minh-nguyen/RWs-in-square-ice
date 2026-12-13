@@ -15,7 +15,6 @@ limitations under the License.
 -/
 
 import SquareIce.TorusLimit.ZeroWindingRemoteConditionalSignLaw
-import SquareIce.TorusLimit.BalancedWeakLimit
 
 /-!
 # Positive atomic flat-pair fibres in finite torus laws

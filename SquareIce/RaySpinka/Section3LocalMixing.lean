@@ -2,7 +2,6 @@ import SquareIce.RaySpinka.CitedLocalMixing
 import SquareIce.RaySpinka.Limit.WholeInteriorTranslation
 import SquareIce.RaySpinka.Limit.WholeInteriorCovariance
 import SquareIce.RaySpinka.Iteration.ProtectedWholeBoxGeometry
-import SquareIce.InfiniteVolume.PhaseConditioning
 import Mathlib.MeasureTheory.Function.FactorsThrough
 
 /-! Proposition 3.12 on the checkerboard-augmented square-ice law. We use

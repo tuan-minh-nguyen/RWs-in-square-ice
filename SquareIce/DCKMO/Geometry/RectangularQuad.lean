@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Slit.Observation
-import SquareIce.DCKMO.Geometry.QuadCrossings
 
 /-!
 # Generated rectangles and their complementary crossings

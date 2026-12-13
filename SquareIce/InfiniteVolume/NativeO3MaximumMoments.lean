@@ -1,6 +1,5 @@
 import SquareIce.Components.Moments.QuantitativeBandMoments
 import SquareIce.InfiniteVolume.NativeO3LocalMoments
-import SquareIce.Probability.JumpMoments.FixedFieldStatistics
 
 /-!
 # Maximum of the actual cumulative field on a finite cell

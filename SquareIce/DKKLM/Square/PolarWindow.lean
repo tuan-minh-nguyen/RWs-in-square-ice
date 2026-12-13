@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.Square.Enclosure
 import SquareIce.TorusLimit.E8PlanarHeightFibre
-import SquareIce.TorusLimit.ScarFreeHomogeneousPolar
 import SquareIce.TorusLimit.E8GeometricCircuitComparison
 
 set_option autoImplicit false

@@ -23,7 +23,7 @@ second moment. In [FullPlaneMassiveCorrector.lean](FullPlaneMassiveCorrector.lea
 we prove the [massive corrector equation](../../paper/main.tex#L548) at all
 vertices simultaneously for almost every environment. Assuming invariance
 under arrow reversal, we also prove that the corrector has mean zero at the origin.
-We check both results in [tests/Manuscript.lean](../../tests/Manuscript.lean#L32).
+We check both results in [tests/Manuscript.lean](../../tests/Manuscript.lean#L20).
 See also the [stationary model and massive response](../InfiniteVolume/README.md).
 
 ## The clock and stopping

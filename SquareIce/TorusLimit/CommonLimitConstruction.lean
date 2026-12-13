@@ -1,11 +1,7 @@
-import SquareIce.TorusLimit.ConditionalFiber
 import SquareIce.TorusLimit.ConditionedEquivariance
-import SquareIce.TorusLimit.CommonLimit.RawColoringRecovery
 import SquareIce.TorusLimit.BalancedPlaneHighProbability
 import SquareIce.TorusLimit.DCHLRRLogConversion
 import SquareIce.TorusLimit.Bridge.RectangularLimitEntropy
-import SquareIce.TorusLimit.Entropy.TorusEntropy
-import SquareIce.TorusLimit.Entropy.LocalFibers
 
 /-!
 # Conditional torus fibres and the common limit

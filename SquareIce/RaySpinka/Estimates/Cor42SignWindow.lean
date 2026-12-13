@@ -1,5 +1,3 @@
-import SquareIce.RaySpinka.Estimates.Cor43GenuineProbability
-import SquareIce.RaySpinka.Estimates.WalkHitting
 import SquareIce.RaySpinka.Geometry.Proposition41StoppedApplicability
 import SquareIce.RaySpinka.Finite.CertifiedEvenDomain
 import Mathlib.Logic.Equiv.Fin.Basic

@@ -1,4 +1,4 @@
-import SquareIce.Analysis.Contraction.FiniteRangeFixedCutoff
+import SquareIce.Analysis.Contraction.NestedNormalizedContraction
 import SquareIce.InfiniteVolume.CellHeightContinuity
 
 /-!
@@ -18,6 +18,18 @@ open SquareIce.CellGrid SquareIce.CellGrid.Rect
 open SquareIce.InfiniteVolume.StationaryCellTrial
 
 noncomputable section
+
+/-- The maximum of the absolute height over the plaquettes of a rectangle. -/
+def cellHeightMaximum (U : Rect) (g : Face U → ℝ) : ℝ :=
+  Finset.univ.sup' ⟨(⟨0, U.hm⟩, ⟨0, U.hn⟩), Finset.mem_univ _⟩ (fun x => |g x|)
+
+theorem abs_le_cellHeightMaximum (U : Rect) (g : Face U → ℝ) (x : Face U) :
+    |g x| ≤ cellHeightMaximum U g :=
+  Finset.le_sup' (fun x => |g x|) (Finset.mem_univ x)
+
+theorem cellHeightMaximum_nonneg (U : Rect) (g : Face U → ℝ) : 0 ≤ cellHeightMaximum U g :=
+  (abs_nonneg (g (⟨0, U.hm⟩, ⟨0, U.hn⟩))).trans
+    (abs_le_cellHeightMaximum U g _)
 
 private theorem continuous_cellDualGradient (U : Rect) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
     Continuous (fun g : Face U → ℝ => cellDualGradient U g ν hν P) := by
@@ -40,7 +52,7 @@ private theorem continuous_localizedEdgeEnergy (U : Rect) (χ : Vertex U → ℝ
       ∑ e : Edge U, edgeWeight U e * cellEdgeAverage U χ e * (F e)^2 :=
     funext (localizedEdgeEnergy_eq U χ)
   rw [heq]
-  apply continuous_const.mul (continuous_finset_sum _ fun e _ => ?_)
+  apply continuous_const.mul (continuous_finsetSum _ fun e _ => ?_)
   let ev : EdgeField U →ₗ[ℝ] ℝ :=
     { toFun F := F e, map_add' _ _ := rfl, map_smul' _ _ := rfl }
   exact continuous_const.mul (ev.continuous_of_finiteDimensional.pow 2)
@@ -73,7 +85,7 @@ private theorem continuous_tileActualFluxEnergy (ν : ℝ) (hν : 0 < ν) (t : �
     (p : EuclideanSpace ℝ (Fin 2)) :
     Continuous (fun g : Face OuterSquare → ℝ => tileActualFluxEnergy N r hN hr g ν hν t p) := by
   unfold tileActualFluxEnergy
-  apply continuous_finset_sum _ fun q _ => ?_
+  apply continuous_finsetSum _ fun q _ => ?_
   have hW := (continuous_restrictTileEdge N r hN hr q).comp
     (continuous_cellDualGradient OuterSquare ν hν (datumDiagonalScale t (pair p p)))
   have h := (continuous_adjointFlux SingleTile ν).comp
@@ -262,7 +274,7 @@ theorem integral_fixedCutoff_contraction
     simpa only [err, Real.norm_of_nonneg (norm_nonneg _)] using
       (hErr₂ q).integrable_norm_pow (by decide : (2 : ℕ) ≠ 0)
   have herr : (∫ a, ∑ q, middleCellWeight * err q a ∂μ) ≤ ε^2 := by
-    rw [integral_finset_sum _ (fun q _ => (herrInt q).const_mul _)]
+    rw [integral_finsetSum _ (fun q _ => (herrInt q).const_mul _)]
     simp only [integral_const_mul]
     calc
       _ ≤ ∑ _q : Fin N × Fin N, middleCellWeight * ε^2 :=
@@ -274,7 +286,7 @@ theorem integral_fixedCutoff_contraction
     (fun a => abs_le_cellHeightMaximum OuterCell (g a))
     (fun a => cellHeightMaximum_nonneg OuterCell (g a)) hz (fun a _ => hmean a)
     hAfine hscale hlocal hstat hglobal hE hM₂ hH hflux hlocalized
-    (integrable_finset_sum _ fun q _ => (herrInt q).const_mul _) herr hd
+    (integrable_finsetSum _ fun q _ => (herrInt q).const_mul _) herr hd
 
 private theorem dualCellEnergy_le_of_height_bound (R : Rect) (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
     ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
@@ -356,6 +368,59 @@ theorem integral_dualCellEnergy_le_of_stationary
     integral_nonneg (fun a => tileCoarseGap_nonneg N r hN hr (g a) ν hν P)
   exact sub_nonneg.mp (hgap ▸ hnonneg)
 
+/-- The mean energy on a tiled square is at most the common mean energy on
+its tiles. Stationarity identifies the tile expectations in Section 5. -/
+theorem integral_finiteRange_dualCellEnergy_le_of_stationary
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (N r : ℕ) (hN : 0 < N) (hr : 0 < r) (ν : ℝ) (hν : 0 < ν) (P : Datum2)
+    (g : FiniteRangeMap Ω (Face (largeSquare N r hN hr) → ℝ)) (gm : ℝ)
+    (hstat : ∀ q : Fin N × Fin N,
+      (∫ ω, dualCellEnergy (smallSquare r hr) (restrictTileFace N r hN hr q (g.toFun ω))
+        ν hν P ∂μ) = gm) :
+    (∫ ω, dualCellEnergy (largeSquare N r hN hr) (g.toFun ω) ν hν P ∂μ) ≤ gm := by
+  exact integral_dualCellEnergy_le_of_stationary μ N r hN hr ν hν P g.toFun
+    g.measurable_toFun.aemeasurable (g.memLp_comp 2 (cellHeightMaximum _)) gm hstat
+
+/-- For a finite-range random height, the fixed-cutoff contraction follows
+from the fine-scale pointwise bound and the middle-scale second moment.
+The local expectations agree by stationarity in the manuscript. -/
+theorem integral_finiteRange_fixedCutoff_contraction
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (hL : 2 ≤ N*(M*k)) (hsmall : 32*((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ) ≤ 1/4)
+    (ν : ℝ) (hν : 0 < ν) {s C₀ ε : ℝ} (hs : ν ≤ s) (hC₀ : 0 ≤ C₀)
+    {t : ℝ} (ht : t ≠ 0) (hts : t^2 = s⁻¹)
+    (p : EuclideanSpace ℝ (Fin 2)) (gm : ℝ)
+    (g : FiniteRangeMap Ω (Face OuterCell → ℝ)) (G : Set Ω) (hG : MeasurableSet G)
+    (hAfine : ∀ ω ∈ G, ∀ (q : Fin N × Fin N) (j : Fin M × Fin M) (X : Datum2),
+      inner ℝ X (coarseOperator ν hν
+        (streamOperator FineCell (restrictTileFace M k hM hk j (restrictMiddleCell q (g.toFun ω))))
+        (datumConstant FineCell) (potZero FineCell) (solZero FineCell) X) ≤
+      C₀ * (s * ‖WithLp.fst X‖ ^ 2 + s⁻¹ * ‖WithLp.snd X‖ ^ 2))
+    (hscale : (k : ℝ) ≤ Real.sqrt (2*C₀*ν/s)*((M*k : ℕ) : ℝ))
+    (hstat : ∀ q : Fin N × Fin N,
+      (∫ ω, dualCellEnergy MiddleCell (restrictMiddleCell q (g.toFun ω)) ν hν
+        (datumDiagonalScale t (pair p p)) ∂μ) = gm)
+    (herror : ∀ q : Fin N × Fin N,
+      (∫ ω, ‖normalizedCellCoarse MiddleCell (restrictMiddleCell q (g.toFun ω)) ν hν t -
+        ContinuousLinearMap.id ℝ Datum2‖ ^ 2 ∂μ) ≤ ε ^ 2)
+    (hd : 4*(200*Real.sqrt (8*C₀)+64)*(((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ)) < 1/2) :
+    let gn := ∫ ω, dualCellEnergy OuterCell (g.toFun ω) ν hν (datumDiagonalScale t (pair p p)) ∂μ
+    let a := 1600*Real.sqrt (8*C₀)
+    let d := 4*(200*Real.sqrt (8*C₀)+64)*(((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ))
+    let Mn := Real.sqrt (∫ ω, ‖normalizedCellCoarse OuterCell (g.toFun ω) ν hν t‖ ^ 2 ∂μ)
+    let Hn := Real.sqrt (∫ ω, (cellHeightMaximum OuterCell (g.toFun ω)) ^ 2 ∂μ)
+    let R := 16*(200*Real.sqrt (8*C₀)+64)*(((M*k : ℕ) : ℝ)/((N*(M*k) : ℕ) : ℝ))*
+      ν⁻¹*Hn*Mn*‖p‖^2 + 32*Mn*‖p‖^2*Real.sqrt (μ.real Gᶜ)
+    let K := 16+a^2*C₀/2
+    gn ≤ (K/(K+1/2-d))*gm + (a^2/2*(ε^2*‖p‖^2)+R)/(K+1/2-d) := by
+  exact integral_fixedCutoff_contraction N M k hN hM hk μ hL hsmall
+    ν hν hs hC₀ ht hts p gm g.toFun g.measurable_toFun.aemeasurable G hG
+    (g.memLp_comp 2 (cellHeightMaximum OuterCell))
+    (g.memLp_comp 2 (fun v => ‖normalizedCellCoarse OuterCell v ν hν t‖))
+    hAfine hscale hstat (fun q => g.memLp_comp 2 (fun v =>
+      ‖normalizedCellCoarse MiddleCell (restrictMiddleCell q v) ν hν t -
+        ContinuousLinearMap.id ℝ Datum2‖))
+    herror hd
 
 end
 end SquareIce.FiniteCell.Grid

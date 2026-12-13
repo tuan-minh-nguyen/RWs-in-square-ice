@@ -2,7 +2,6 @@ import SquareIce.TorusLimit.CommonLawCoherentGeometry
 import SquareIce.TorusLimit.M2PlanarRadiusPaperClient
 import SquareIce.TorusLimit.Bridge.CommonLimitClient
 import SquareIce.Components.Annuli.ActualJordanCutArmBridge
-import SquareIce.Components.Heights.ActualFullPlaneComponentStatistics
 
 /-!
 # Native common-law realization with the actual Jordan cut-arm tail

@@ -2,7 +2,7 @@
 
 We specialise the estimates of [Duminil-Copin, Kozlowski, Lammers and
 Manolescu (DKKLM)](https://arxiv.org/abs/2603.06268v1) to
-$\mathsf a=\mathsf b=\mathsf c=1$. For the [unpinned spin law](Plane/SpinLaw.lean#L24-L44),
+$\mathsf a=\mathsf b=\mathsf c=1$. For the [unpinned spin law](Plane/SpinLaw.lean#L23-L43),
 we add an independent uniform element of $\lbrace 0,2\rbrace$ to the height
 anchored at the origin. We write $\mathbf P$ for this law.
 
@@ -60,7 +60,7 @@ entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)
 ([Ray–Spinka, §1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5)), we
 [identify the limiting spin law](Plane/SpinLimit.lean#L84-L97). By finite
 energy we prove [crossing bounds for bounded widths](Plane/BoundedWidthCrossing.lean#L201-L211)
-and [circuit bounds for bounded radii](Plane/BoundedRadiusArms.lean#L177-L186).
+and [circuit bounds for bounded radii](Plane/BoundedRadiusArms.lean#L176-L185).
 The constants depend on the cutoffs. In a [separate proof of the anchored
-tails](Annulus/TailFromCircuits.lean#L145-L168) we assume exterior crossing
+tails](Annulus/TailFromCircuits.lean#L144-L167) we assume exterior crossing
 and circuit estimates above those cutoffs.

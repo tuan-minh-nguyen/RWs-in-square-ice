@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.E8GeometricCircuitComparison
-import SquareIce.TorusLimit.HighestOrderedExploration
 
 /-!
 # Fixed-path support for a geometric highest-crossing exploration

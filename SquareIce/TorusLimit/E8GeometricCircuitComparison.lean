@@ -1,6 +1,8 @@
 import SquareIce.TorusLimit.E8WindowCircuitComparison
 import SquareIce.TorusLimit.GeometricPartialCircuitEvents
 
+set_option warningAsError true
+
 /-!
 # The open annular circuit comparison with both windings zero
 

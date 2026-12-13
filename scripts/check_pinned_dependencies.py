@@ -20,6 +20,9 @@ for package in manifest["packages"]:
             raise SystemExit(f"{name}: no materialized source checkout at {checkout}")
         checkout = fallback
         print(f"{name}: using full main checkout for source verification", flush=True)
+    # Git otherwise walks up to the parent repository for an unpacked archive.
+    if not (checkout / ".git").exists():
+        raise SystemExit(f"{name}: no Git metadata in {checkout}, cannot verify its revision")
     expected = package["rev"]
     try:
         actual = subprocess.check_output(

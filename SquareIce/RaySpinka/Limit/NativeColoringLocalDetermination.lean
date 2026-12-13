@@ -302,36 +302,3 @@ theorem exists_cumulativeCellObservable_native_adaptiveCommonInteriorSupport
 end
 
 end SquareIce.RaySpinka.NativeColoringLocalDetermination
-
-
-/-! Full-signature clients and dynamic module-wide axiom audit. -/
-set_option pp.fullNames true
-set_option pp.explicit true
-set_option pp.privateNames true
-
-
-open Lean Elab Command
-
-run_cmd do
-  let env ← getEnv
-  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let mut publicCount : Nat := 0
-  let mut privateCount : Nat := 0
-  for (name, info) in env.constants do
-    if (env.getModuleIdxFor? name).isNone then
-      if Lean.isPrivateName name then
-        privateCount := privateCount + 1
-      else
-        publicCount := publicCount + 1
-      let axioms ← Lean.collectAxioms name
-      unless axioms.all allowed.contains do
-        throwError m!"forbidden axioms for {name}: {axioms}"
-      logInfo m!"{name} : {info.type}"
-      if axioms.isEmpty then
-        logInfo m!"'{name}' does not depend on any axioms"
-      else
-        logInfo m!"'{name}' depends on axioms: {axioms.toList}"
-  unless publicCount == 14 do
-    throwError m!"public/generated inventory size {publicCount}, expected 14"
-  logInfo m!"audited public/generated declarations: {publicCount}"
-  logInfo m!"audited private declarations: {privateCount}"

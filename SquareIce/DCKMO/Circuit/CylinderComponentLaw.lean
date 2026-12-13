@@ -1,4 +1,4 @@
-import SquareIce.SixVertexCylinderClusterSeparation
+import SquareIce.SixVertex.Cylinder.ClusterSeparation
 import SquareIce.DCKMO.BoundaryPushing
 
 /-!

@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 """Compile local Lean modules serially or as one part of the CI build."""
 import argparse
-import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import time
 
-from build_square_ice_parallel import STATE_VERSION, cluster_hashes, discover
-from square_ice_build_executor import BuildLock
+from square_ice_build_executor import BuildLock, JsonState
 from square_ice_module_artifacts import (
-    artifact_paths, complete_artifacts, generate_module_setup, is_module_source,
+    LOCK, STATE, BuildCache, artifact_paths, complete_artifacts, generate_module_setup,
 )
 
 WAVES, WORKERS = 4, 4
 FINAL = WAVES + 1
-STATE = "square-ice-build-state.json"
 
 
 def partition(local, ordered):
@@ -91,19 +88,14 @@ def main():
         parser.error("this stage has only one worker")
     root = Path(__file__).resolve().parent.parent
     out = root / ".lake/build/lib/lean"
-    files, texts, local, ordered = discover(root)
-    hashes, config = cluster_hashes(root, files, texts, local, ordered)
-    modular = {m: is_module_source(texts[m]) for m in ordered}
-    paths = {m: files[m].relative_to(root).with_suffix(".olean") for m in ordered}
+    cache = BuildCache(root)
+    files, local, ordered = cache.files, cache.local, cache.ordered
+    hashes, modular, paths = cache.hashes, cache.modular, cache.paths
     state_path = out / STATE
     temp = Path(os.environ["RUNNER_TEMP"]) if stage is not None else None
 
     def write_state(path, entries):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps({"format": STATE_VERSION, "config": config,
-                                   "modules": entries}, sort_keys=True) + "\n")
-        tmp.replace(path)
+        JsonState(path, cache.payload(entries)).save()
 
     def transfer(m, src, dest):
         for path in artifact_paths(paths[m], modular[m]):
@@ -112,24 +104,13 @@ def main():
     valid = {}
 
     def restore(folder):
-        try:
-            saved = json.loads((folder / STATE).read_text())
-            if (saved["format"] != STATE_VERSION or saved["config"] != config or
-                    not isinstance(saved["modules"], dict)):
-                raise ValueError("build configuration mismatch")
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            if folder != out:
-                raise RuntimeError(f"invalid build objects in {folder}") from exc
-            print(f"Local cache unavailable ({exc}).", flush=True)
-            return
-        for m, digest in saved["modules"].items():
-            if (m in hashes and digest == hashes[m] and
-                    complete_artifacts(folder / paths[m], modular[m])):
-                if folder != out:
-                    transfer(m, folder, out)
-                valid[m] = digest
+        matches = cache.matching(folder, required=folder != out)
+        if folder != out:
+            for m in matches:
+                transfer(m, folder, out)
+        valid.update(matches)
 
-    with BuildLock(out / "square-ice-parallel-build.lock"):
+    with BuildLock(out / LOCK):
         if args.incremental or stage == 0:
             restore(out)
         if stage:
@@ -141,11 +122,7 @@ def main():
             for part in sorted(incoming.glob("objects-*-*")):
                 if int(part.name.split("-")[1]) < stage:
                     restore(part)
-        # A consumer with an absent prerequisite cannot be reused, even if
-        # its own file survived an interrupted build or an incomplete upload.
-        for m in ordered:
-            if any(d not in valid for d in local[m]):
-                valid.pop(m, None)
+        cache.prune(valid)
         if args.collect_only:
             if valid:
                 write_state(state_path, valid)
@@ -174,6 +151,9 @@ def main():
                     raise RuntimeError(f"{m}: missing verified imports {missing}")
                 target = out / paths[m]
                 target.parent.mkdir(parents=True, exist_ok=True)
+                # A partial compiler output must never inherit stale companions.
+                for artifact in artifact_paths(target, modular[m]):
+                    artifact.unlink(missing_ok=True)
                 print(f"lean {files[m].relative_to(root)}", flush=True)
                 start = time.monotonic()
                 setup = generate_module_setup(m, modular[m], out / ".module-setups")

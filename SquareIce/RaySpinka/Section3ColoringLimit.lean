@@ -4,8 +4,6 @@ import SquareIce.RaySpinka.Estimates.AnnulusLower
 import SquareIce.RaySpinka.Section3LocalMixing
 import SquareIce.RaySpinka.Limit.DiamondLimit
 import SquareIce.RaySpinka.Limit.DiamondMass
-import SquareIce.TorusLimit.Bridge.RectangularLimitEntropy
-import SquareIce.TorusLimit.CommonLimit.MaximalColoringEntropy
 
 /-! # Identification of the limit in Proposition 3.12
 

@@ -1,6 +1,5 @@
 import SquareIce.DCKMO.Geometry.CycleConnectivity
 import SquareIce.RaySpinka.Estimates.BoundaryNesting
-import SquareIce.Components.Signs.SpinSigns
 
 set_option autoImplicit false
 set_option warningAsError true

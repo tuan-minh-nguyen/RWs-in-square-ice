@@ -1,6 +1,5 @@
 import SquareIce.InfiniteVolume.JointActualResidualHdecomp
 import SquareIce.InfiniteVolume.JointDualResponseComparison
-import SquareIce.InfiniteVolume.ActualOmittedStream
 
 /-!
 # Joint dual residual budget

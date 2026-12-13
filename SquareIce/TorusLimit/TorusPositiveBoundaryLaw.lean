@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.TorusBoundarySignFibers
-import SquareIce.TorusLimit.FiniteExpectation
 
 /-!
 # The normalized absolute-height law with positive boundary wiring

@@ -1,5 +1,4 @@
 import SquareIce.Analysis.Multipliers.ActionTransference
-import SquareIce.InfiniteVolume.PhaseAugmented
 
 /-!
 # Finite-support `L²` transference to the canonical phase action

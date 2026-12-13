@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Limit.ProtectedHistoryTranslation
-import SquareIce.TorusLimit.CommonLimit.MaximalColoringEntropy
 
 set_option warningAsError true
 set_option autoImplicit false

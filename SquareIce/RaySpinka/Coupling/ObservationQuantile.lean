@@ -177,10 +177,6 @@ private lemma sum_w_row {α β : Type*} [Fintype α] [LinearOrder α]
       rw [max_eq_left (by linarith : 0 - pre p i ≤ 0)]
       simpa using cum_sub_pre p i
 
-
-noncomputable section
-private local instance (p : Prop) : Decidable p := Classical.propDecidable p
-
 private lemma w_comm {α β : Type*} [Fintype α] [LinearOrder α]
     [Fintype β] [LinearOrder β] (p : α → ℝ) (q : β → ℝ) (i : α) (j : β) :
     w p q i j = w q p j i := by
@@ -253,12 +249,12 @@ private lemma ordered_w_of_cdf {α β : Type*} [Fintype α] [LinearOrder α]
   exact max_eq_left (sub_nonpos.mpr hmin)
 
 /-- The explicit finite quantile coupling for integer-valued one-site laws. -/
-private theorem exists_integer_quantile_coupling {α β : Type*}
+theorem exists_integer_quantile_coupling {α β : Type*}
     [Fintype α] [LinearOrder α] [Fintype β] [LinearOrder β]
     (a : α → ℤ) (b : β → ℤ) (ha : StrictMono a) (hb : StrictMono b)
     (p : α → ℝ) (q : β → ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hpsum : ∑ i, p i = 1) (hqsum : ∑ i, q i = 1)
-    (hcdf : ∀ z, valueCdf b q z ≤ valueCdf a p z) :
+    (hcdf : ∀ z : ℤ, (∑ j, if b j ≤ z then q j else 0) ≤ ∑ i, if a i ≤ z then p i else 0) :
     ∃ c : α × β → ℝ, (∀ z, 0 ≤ c z) ∧ (∑ z, c z = 1) ∧
       (∀ i, ∑ j, c (i, j) = p i) ∧ (∀ j, ∑ i, c (i, j) = q j) ∧
       (∀ i j, c (i, j) ≠ 0 → a i ≤ b j) := by
@@ -272,10 +268,7 @@ private theorem exists_integer_quantile_coupling {α β : Type*}
     exact sum_w_col hp hq hpsum hqsum j
   · exact ordered_w_of_cdf a b ha hb hp hcdf
 
-
-
-/-- Public PMF form of the finite integer quantile coupling. The private
-quantile proof above is unchanged. -/
+/-- Ordered coupling of two probability mass functions under stochastic domination. -/
 theorem exists_ordered_observationPMF {A : Type*} [Fintype A] [LinearOrder A]
     (val : A → ℤ) (hv : StrictMono val) (μ ν : PMF A)
     (hcdf : ∀ z : ℤ,
@@ -326,6 +319,5 @@ theorem exists_ordered_observationPMF {A : Type*} [Fintype A] [LinearOrder A]
     exact (p.mem_support_iff z).mp hz (by change ENNReal.ofReal (c z) = 0; simp [h])
 
 
-end
 end
 end SquareIce.RaySpinka.ExactAbsoluteObservation

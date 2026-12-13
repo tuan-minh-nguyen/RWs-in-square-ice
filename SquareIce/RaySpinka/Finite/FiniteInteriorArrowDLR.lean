@@ -1,6 +1,4 @@
 import SquareIce.RaySpinka.Finite.FiniteInteriorConditional
-import SquareIce.RaySpinka.Limit.NativeColoringCoupling
-import SquareIce.TorusLimit.ShiftedColoringLawM7
 import SquareIce.TorusLimit.Bridge.CommonFinitePatternExchange
 
 set_option warningAsError true

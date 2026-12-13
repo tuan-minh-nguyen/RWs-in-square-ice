@@ -1,5 +1,4 @@
 import SquareIce.TorusLimit.AdaptedProfileLocalCaseCompletion
-import SquareIce.TorusLimit.AbsoluteProfileCouplingInduction
 
 /-!
 # Supported ordered pairs in the common-neighbour branch
@@ -27,8 +26,6 @@ noncomputable section
 
 local instance adaptedRawSupportedCommonNeighboursPropDecidable (p : Prop) :
     Decidable p := Classical.propDecidable p
-
-set_option maxHeartbeats 1600000
 
 /-- Heat-bath kernels are invariant under a change of base point in one
 exterior-equivalence class. -/
@@ -86,12 +83,12 @@ def LocalOrderedFiberCoupling.rebaseSupported {Ω : Type*} [Fintype Ω] [LE Ω]
 lemma optionalLowerMass_eq_zero_iff {lower upper : Prop} :
     optionalLowerMass lower upper = 0 ↔ ¬ lower := by
   unfold optionalLowerMass
-  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu] <;> norm_num
+  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu]
 
 lemma optionalLowerMass_eq_one_iff {lower upper : Prop} :
     optionalLowerMass lower upper = 1 ↔ lower ∧ ¬ upper := by
   unfold optionalLowerMass
-  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu] <;> norm_num
+  by_cases hl : lower <;> by_cases hu : upper <;> simp [hl, hu]
 
 /-- If the upper source point has positive mass and is above both target
 candidates, no ordered coupling exists. -/
@@ -108,8 +105,7 @@ theorem not_nonempty_twoPointCoupling_of_upper_above_targets
     ¬ Nonempty (LocalOrderedFiberCoupling wμ wν outsideμ outsideν x b) := by
   rintro ⟨C⟩
   have hrow : (∑ t, C.weight (y, t)) = 1 - p := by
-    rw [C.fst_margin, hμ y]
-    simp [hxy, Ne.symm hxy]
+    rw [C.fst_margin, hμ y, if_neg (Ne.symm hxy), if_pos rfl]
   have hzero : (∑ t, C.weight (y, t)) = 0 := by
     apply Finset.sum_eq_zero
     intro t _
@@ -128,8 +124,7 @@ theorem not_nonempty_twoPointCoupling_of_upper_above_targets
           Finset.single_le_sum (fun s _ => C.nonneg (s, t)) (Finset.mem_univ y)
         rw [hcol] at hle
         exact le_antisymm hle (C.nonneg (y, t))
-  rw [hzero] at hrow
-  linarith
+  exact hp.ne (hzero.symm.trans hrow)
 
 /-- If the lower target point has positive mass and lies below both source
 candidates, no ordered coupling exists. -/
@@ -146,8 +141,7 @@ theorem not_nonempty_twoPointCoupling_of_lower_below_sources
     ¬ Nonempty (LocalOrderedFiberCoupling wμ wν outsideμ outsideν a b) := by
   rintro ⟨C⟩
   have hcol : (∑ s, C.weight (s, x')) = q := by
-    rw [C.snd_margin, hν x']
-    simp [hx'y']
+    rw [C.snd_margin, hν x', if_neg hx'y', if_pos rfl]
   have hzero : (∑ s, C.weight (s, x')) = 0 := by
     apply Finset.sum_eq_zero
     intro s _
@@ -166,8 +160,7 @@ theorem not_nonempty_twoPointCoupling_of_lower_below_sources
           Finset.single_le_sum (fun t _ => C.nonneg (s, t)) (Finset.mem_univ x')
         rw [hrow] at hle
         exact le_antisymm hle (C.nonneg (s, x'))
-  rw [hzero] at hcol
-  linarith
+  exact hq.ne (hzero.symm.trans hcol)
 
 private lemma supportedCommon_relation_left {n : ℕ} [NeZero n]
     {ξ η s : NonnegativeTorusHeight n} {v : Vertex n}

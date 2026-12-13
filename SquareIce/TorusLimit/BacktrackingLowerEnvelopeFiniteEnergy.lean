@@ -1,6 +1,5 @@
 import SquareIce.DKKLM.FiniteEnergy.SmallWidthGeometry
 import SquareIce.DKKLM.FiniteEnergy.RectangleExteriorFiniteEnergy
-import SquareIce.TorusLimit.FlatStarComponentSigns
 
 set_option autoImplicit false
 set_option warningAsError true

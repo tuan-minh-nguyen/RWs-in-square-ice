@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Finite.ReflectedAlternatingLaw
-import SquareIce.TorusLimit.ConditionalFiber
 
 set_option warningAsError true
 set_option autoImplicit false

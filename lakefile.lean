@@ -9,7 +9,7 @@ require "leanprover-community" / "mathlib" @ git
 
 @[default_target]
 lean_lib SquareIce where
-  globs := #[`SquareIce.+]
+  globs := #[`SquareIce.*]
 
 lean_lib Carleson where
   globs := #[`Carleson.+]

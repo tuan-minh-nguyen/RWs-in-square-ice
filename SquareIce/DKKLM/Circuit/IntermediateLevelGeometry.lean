@@ -1,5 +1,4 @@
 import SquareIce.Components.Annuli.EnclosingCircuitGeometry
-import SquareIce.Components.Geometry.CircuitGeometry
 
 set_option warningAsError true
 

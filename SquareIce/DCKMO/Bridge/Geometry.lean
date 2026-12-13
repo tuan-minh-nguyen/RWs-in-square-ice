@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Slit.Boundary
-import SquareIce.DCKMO.Geometry.QuadCrossings
 
 /-!
 # The quad between the two crossings

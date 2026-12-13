@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Bridge.StripLimit
-import SquareIce.DCKMO.Comparison.FiniteObservation
 import SquareIce.DCKMO.Comparison.SideSquareBound
 import SquareIce.DCKMO.Comparison.SublevelObservation
 

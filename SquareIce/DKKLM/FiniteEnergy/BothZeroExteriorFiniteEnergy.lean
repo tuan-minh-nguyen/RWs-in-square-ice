@@ -1,5 +1,4 @@
 import SquareIce.DKKLM.FiniteEnergy.ExteriorFiniteEnergy
-import SquareIce.TorusLimit.E8WindowAssociation
 import SquareIce.TorusLimit.E8WindowCircuitComparison
 
 set_option warningAsError true

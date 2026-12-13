@@ -1,5 +1,4 @@
 import SquareIce.DCKMO.Geometry.CycleInterior
-import SquareIce.RaySpinka.Geometry.HeightRSWMechanisms
 
 set_option warningAsError true
 

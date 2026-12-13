@@ -1,16 +1,4 @@
-import SquareIce.FiniteVolumeGibbs
-import SquareIce.Probability.FullPlaneMassiveCorrector
-import SquareIce.FinitePlaquetteStream
-import SquareIce.TorusLimit.RectangularLimitOddComponentFiniteness
-import SquareIce.Components.RealPlanarSameScaleCount
-import SquareIce.Components.PhaseLocalReconstruction
-import SquareIce.InfiniteVolume.PhaseFullMassiveResponse
-import SquareIce.InfiniteVolume.PhaseStreamEstimates
-import SquareIce.Analysis.O3MeasurableFixedCutoffUniform
-import SquareIce.Analysis.PlanarTrialEstimates
-import SquareIce.Analysis.PlanarMassiveComparison
-import SquareIce.Analysis.PlanarCellMaximum
-import SquareIce.Analysis.PlanarLocalLimit
+import SquareIce
 
 /-! We check the proofs of the numbered results in Sections 2–6 and the
 finite-volume law and massive corrector of Section 2. -/

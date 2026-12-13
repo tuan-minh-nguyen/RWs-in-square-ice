@@ -1,5 +1,4 @@
 import SquareIce.DKKLM.Circuit.PolarDomain
-import SquareIce.DKKLM.Spin.SpinLaw
 import SquareIce.DKKLM.Spin.ModEightForward
 
 /-!

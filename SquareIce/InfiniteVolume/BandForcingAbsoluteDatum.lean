@@ -3,9 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.InfiniteVolume.NativeSuccessorBandCoercivity
-import SquareIce.InfiniteVolume.ActualBandOmittedBridge
 import SquareIce.Analysis.FiniteCell.ConstantStreamCommonScale
-import SquareIce.Analysis.FiniteCell.CellEquivariance
 
 set_option maxHeartbeats 800000
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import SquareIce.RaySpinka.Geometry.AbsoluteCrossingSelection
-import SquareIce.TorusLimit.FiniteExpectation
 
 /-!
 # Sign comparison for planar absolute crossings

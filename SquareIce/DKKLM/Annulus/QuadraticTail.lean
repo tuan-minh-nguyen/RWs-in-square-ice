@@ -1,9 +1,6 @@
-import SquareIce.DKKLM.Annulus.LocalArmCount
 import SquareIce.DKKLM.Annulus.ArmCapacity
 import SquareIce.DKKLM.Annulus.ScaleProduct
 import SquareIce.DKKLM.Plane.SpinLimit
-import SquareIce.Components.Annuli.SpinFlipSourceInput
-import SquareIce.Components.Annuli.ContinuousArmSourceProbability
 
 set_option autoImplicit false
 set_option warningAsError true

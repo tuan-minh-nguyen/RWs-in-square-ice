@@ -1,6 +1,5 @@
 import SquareIce.RaySpinka.Coupling.IteratedCoupling
 import SquareIce.RaySpinka.Coupling.TwoSearchCoupling
-import SquareIce.RaySpinka.Exploration.NestedAgreement
 
 set_option warningAsError true
 
