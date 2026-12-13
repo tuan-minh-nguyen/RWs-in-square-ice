@@ -215,38 +215,13 @@ theorem one_le_phaseCentreResponse_pp00_mul_qq00 {D : StationaryModel} {ι : Typ
         (pair CelisoTranspose.SquareOrbit.e0 0) (pair CelisoTranspose.SquareOrbit.e0 0) *
       phaseCentreResponse μ B σ hN ν hν
         (pair 0 CelisoTranspose.SquareOrbit.e0) (pair 0 CelisoTranspose.SquareOrbit.e0) := by
-  let P : Datum2 := pair CelisoTranspose.SquareOrbit.e0 0
-  let Q : Datum2 := pair 0 CelisoTranspose.SquareOrbit.e0
-  let a := phaseCentreResponse μ B σ hN ν hν P P
-  let b := phaseCentreResponse μ B σ hN ν hν Q Q
-  have ha : 0 ≤ a := phaseCentreResponse_quadratic_nonneg μ B σ hN ν hν P
-  have hb : 0 ≤ b := phaseCentreResponse_quadratic_nonneg μ B σ hN ν hν Q
-  have hyoung (t : ℝ) : 2 * t ≤ a + t ^ 2 * b := by
-    have hy := phaseCentreResponse_young μ B σ hN ν hν P (t • Q)
-    have hleft : 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) (t • Q)) = 2 * t := by
-      change 2 * inner ℝ (pair CelisoTranspose.SquareOrbit.e0
-        (0 : EuclideanSpace ℝ (Fin 2)))
-        (exchange (EuclideanSpace ℝ (Fin 2))
-          (t • pair 0 CelisoTranspose.SquareOrbit.e0)) = 2 * t
-      rw [map_smul, real_inner_smul_right]
-      simp
-    have hscale : phaseCentreResponse μ B σ hN ν hν (t • Q) (t • Q) = t ^ 2 * b := by
-      have hlinear_left (R S : Datum2) :
-          phaseCentreResponse μ B σ hN ν hν (t • R) S =
-            t * phaseCentreResponse μ B σ hN ν hν R S := by
-        unfold phaseCentreResponse
-        simp_rw [real_inner_smul_left, integral_const_mul]
-      have hlinear_right (R S : Datum2) :
-          phaseCentreResponse μ B σ hN ν hν R (t • S) =
-            t * phaseCentreResponse μ B σ hN ν hν R S := by
-        unfold phaseCentreResponse
-        simp_rw [map_smul, real_inner_smul_right, integral_const_mul]
-      dsimp only [Q, b]
-      rw [hlinear_left, hlinear_right]
-      ring
-    rw [hleft, hscale] at hy
-    exact hy
-  exact CelisoDuality.one_le_mul_of_nonneg_of_young_family ha hb hyoung
+  refine CelisoDuality.one_le_mul_of_response_young
+    (phaseCentreResponse μ B σ hN ν hν)
+    (phaseCentreResponse_young μ B σ hN ν hν) ?_
+  intro t Q
+  unfold phaseCentreResponse
+  simp_rw [real_inner_smul_left, map_smul, real_inner_smul_right, integral_const_mul]
+  ring
 
 /-- The pure-flux coefficient is strictly positive, from duality rather than a
 positivity assumption on the random band. -/

@@ -10,13 +10,12 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
 /-!
-# Global count assembly for the backward comparison
+# Backward comparison at a fixed time
 
-This file contains the nonnegativity, integrability, and countable-stratum
-bookkeeping needed to apply the adjoint fixed-time moment only after all count
-strata have been reunited. It does not assert the missing positive-count
-projection: the remaining reversed-prefix transport is kept as an explicit
-premise of the final assembly.
+We split the two integrals according to the number of jumps. For zero jumps
+we compare the initial holding intervals. For each positive count we apply
+the reversal identities for the residual and the bracket. We sum over all
+counts before applying the adjoint second-moment identity.
 -/
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set Topology

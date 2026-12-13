@@ -176,6 +176,7 @@ noncomputable def actualRestrictedSpins
     (h : (E.condition g).Config) : s → ℝ :=
   fun i => ((E.condition g).sign h i : ℝ)
 
+omit [Fintype ι] in
 lemma actualRestrictedSpins_eq_spin_signData
     (E : HeightEnsemble seeds) (g : ℤ × ℤ → ℤ) (s : Finset ι)
     (h : (E.condition g).Config) :

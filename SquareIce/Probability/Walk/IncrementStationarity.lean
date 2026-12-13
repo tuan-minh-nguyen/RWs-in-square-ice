@@ -345,7 +345,7 @@ lemma integrable_nextFullPlaneDelayedSummand_ofFinite
 /-- Last-choice Markov recursion for a delayed full-plane characteristic. -/
 lemma fullPlaneDelayedCharacteristic_succ_of_pos (ω : Environment) (start : Lattice)
     (a b : ℕ) (hab : 0 < a + b) (p : Axis → ℝ) {F : Environment → ℂ}
-    (hF : Measurable F) {B : ℝ} (hB : ∀ η, ‖F η‖ ≤ B) :
+    {B : ℝ} (hB : ∀ η, ‖F η‖ ≤ B) :
     fullPlaneDelayedCharacteristic ω start a (b + 1) p F =
       fullPlaneDelayedCharacteristic ω start a b p (fullPlaneTiltKernel p F) := by
   let q := a + b - 1
@@ -478,7 +478,7 @@ theorem fullPlaneSkeletonCharacteristic_eq_kernel_iterate
     | zero => exact fullPlaneSkeletonCharacteristic_one ω start p F
     | succ a =>
       have hrec := fullPlaneDelayedCharacteristic_succ_of_pos ω start 0 (a + 1)
-        (by omega) p hF hB
+        (by omega) p hB
       rw [fullPlaneDelayedCharacteristic_zero_left,
         fullPlaneDelayedCharacteristic_zero_left] at hrec
       calc
@@ -506,7 +506,7 @@ theorem fullPlaneDelayedCharacteristic_eq_kernel_iterate
       exact fullPlaneSkeletonCharacteristic_eq_kernel_iterate ω start a _ hF hB
   | succ b ih =>
       by_cases hab : 0 < a + b
-      · rw [fullPlaneDelayedCharacteristic_succ_of_pos ω start a b hab p hF hB,
+      · rw [fullPlaneDelayedCharacteristic_succ_of_pos ω start a b hab p hB,
           ih (measurable_fullPlaneTiltKernel hF p) (norm_fullPlaneTiltKernel_le hB p),
           Function.iterate_succ_apply]
       · have ha : a = 0 := by omega

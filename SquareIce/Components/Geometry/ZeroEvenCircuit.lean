@@ -156,60 +156,6 @@ lemma not_mem_sameScaleComponents_zeroEven {ι : Type*} [Fintype ι]
   linarith
 
 
-/-- All odd complementary components of a zero-even height are singletons;
-the distinguished Boolean sign of the height does not affect this assertion. -/
-lemma complementComponent_zeroEvenHeight_at (base : ℤ × ℤ) (b : Bool)
-    {rep : ℤ × ℤ} (_hrep : OddFace rep) :
-    complementComponent (zeroEvenHeight base b) rep = {rep} := by
-  ext v
-  constructor
-  · intro hv
-    change Relation.EqvGen (OddOpenStep (zeroEvenHeight base b)) rep v at hv
-    have aux : ∀ {x y : ℤ × ℤ},
-        Relation.EqvGen (OddOpenStep (zeroEvenHeight base b)) x y → x = y := by
-      intro x y hxy
-      induction hxy with
-      | rel x y hxy =>
-          exact False.elim (not_oddOpenStep_zeroEvenHeight (seed := base) b x y hxy)
-      | refl x => rfl
-      | symm x y _ ih => exact ih.symm
-      | trans x y z _ _ ihxy ihyz => exact ihxy.trans ihyz
-    have hs : v = rep := (aux hv).symm
-    simp [hs]
-  · intro hv
-    have hvr : v = rep := by simpa using hv
-    subst v
-    exact seed_mem_complementComponent _ _
-
-lemma componentForm_zeroEvenHeight_at (base rep : ℤ × ℤ) (b : Bool) :
-    componentForm 1 (evenSpin (zeroEvenHeight base b)) {rep} =
-      componentForm 1 (evenSpin (zeroEvenHeight rep b)) {rep} := by
-  funext u v
-  by_cases hu : EvenFace u
-  · rw [componentForm_even _ _ _ hu, componentForm_even _ _ _ hu,
-      evenSpin_zeroEvenHeight_of_even b hu,
-      evenSpin_zeroEvenHeight_of_even (seed := rep) b hu]
-  · by_cases hv : EvenFace v
-    · simp only [componentForm, hu, hv, if_true, if_false,
-        evenSpin_zeroEvenHeight_of_even b hv]
-    · simp [componentForm, hu, hv]
-
-/-- Explicit primitives for every component in the zero-even model. -/
-theorem componentPotential_zeroEvenHeight_at (base : ℤ × ℤ) {rep : ℤ × ℤ}
-    (hrep : OddFace rep) (b : Bool)
-    (hC : (complementComponent (zeroEvenHeight base b) rep).Finite) :
-    componentPotential (zeroEvenHeight base b) rep hC = zeroEvenPotential rep := by
-  apply finiteSupported_primitive_unique (componentPotential_gradient _ _ _)
-  · rw [complementComponent_zeroEvenHeight_at base b hrep]
-    rw [componentForm_zeroEvenHeight_at base rep b]
-    exact zeroEvenPotential_gradient hrep b
-  · exact componentPotential_finite _ _ _
-  · apply Set.Finite.subset (Set.finite_singleton rep)
-    intro z hz
-    by_contra hzr
-    have hne : z ≠ rep := by simpa using hzr
-    exact hz (by simp [zeroEvenPotential, hne])
-
 lemma eq_of_componentPotential_zeroEven_ne_zero (base : ℤ × ℤ)
     {rep x : ℤ × ℤ} (hrep : OddFace rep) (b : Bool)
     (hC : (complementComponent (zeroEvenHeight base b) rep).Finite)

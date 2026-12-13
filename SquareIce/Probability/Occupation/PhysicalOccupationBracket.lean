@@ -775,7 +775,6 @@ theorem integrable_holdingBracketDefectProcess_firstArrivalAfter
     (martingale_holdingBracketDefectProcess i F ω start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae ω start s)
-    (holdingBracketDefectL1Bound_nonneg i F ω start)
     (setIntegral_norm_holdingBracketDefectProcess_step_le i F ω start)
     (summable_tail_firstArrivalAfter ω start s)
 
@@ -788,7 +787,6 @@ theorem integral_holdingBracketDefectProcess_firstArrivalAfter
     (martingale_holdingBracketDefectProcess i F ω start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae ω start s)
-    (holdingBracketDefectL1Bound_nonneg i F ω start)
     (setIntegral_norm_holdingBracketDefectProcess_step_le i F ω start)
     (summable_tail_firstArrivalAfter ω start s)]
   simp [holdingBracketDefectProcess]

@@ -1,7 +1,12 @@
 import SquareIce.Probability.FiniteGrid.PredictableVariationConvergence
 import SquareIce.Probability.Whitt.Lenglart
 
-/-! We apply the discrete Lenglart inequality to the sampled square-ice process. -/
+/-! # Lenglart's inequality for stopped increments
+
+We apply the discrete inequality to the corrected walk sampled on a grid.
+For a finite family of stopping times, we sum over the possible pairs of
+stopping values.
+-/
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology ProbabilityTheory
@@ -18,9 +23,8 @@ noncomputable section
 
 variable {Ω : Type*}
 
-/-- Process form of the discrete Lenglart estimate, with the bracket written
-using the native cumulative conditional quadratic variation.  The stopping
-rules take values in `ℕ`; the separate horizon assumption makes them bounded. -/
+/-- We bound the increment between two bounded stopping times by the
+increment of the predictable quadratic variation and a deterministic error. -/
 theorem measure_abs_sub_stopped_le_gridPredictableQuadraticVariation
     {m : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {f : Filtration ℕ m} {X : ℕ → Ω → ℝ}
@@ -64,12 +68,7 @@ theorem measure_abs_sub_stopped_le_gridPredictableQuadraticVariation
         (fun j => (μ[fun z => (X (j + 1) z - X j z) ^ 2 | f j]) ω) (hσρ ω))
   simpa only [hinc, hbracket] using hcore
 
-/-- The Lenglart estimate on the literal normalized real observation of the
-actual continuous corrected path sampled at `s + kδ`.  Both stopping rules use
-the sampled joint natural filtration; the quadratic-variation event is the
-increment of the existing native cumulative conditional-square process.  No
-clock-hitting representation, bracket convergence, Aldous bound or tightness
-is asserted. -/
+/-- The stopped increment estimate for the corrected walk. -/
 theorem measure_abs_sub_stopped_normalizedContinuousWindowGridRealPath_le
     (a : ℝ) (L : ℂ →L[ℝ] ℝ) (i : Axis) (F : BoundedObservable)
     (ω : Environment) (start : Lattice) (s δ : ℝ≥0) {σ ρ : QuenchedSpace → ℕ}
@@ -96,3 +95,106 @@ theorem measure_abs_sub_stopped_normalizedContinuousWindowGridRealPath_le
 end
 
 end SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridLenglart
+
+/-! ## Finite families of stopping times -/
+
+namespace SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridStoppedWindowUnion
+
+open InfiniteVolume InfiniteVolume.StationaryModel
+open SquareIce.FullPlaneWalk
+open SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence
+open SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridLenglart
+open SquareIce.FullPlaneWalk.FiniteGridMaximal
+open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
+
+noncomputable section
+
+variable {Ω : Type*}
+
+/-- We sum over all possible pairs of stopping values up to n. -/
+theorem measure_stopped_gridPredictableQuadraticVariation_exceedance_le_valueUnion
+    {m : MeasurableSpace Ω} {μ : Measure Ω} {f : Filtration ℕ m} {X : ℕ → Ω → ℝ}
+    {σ ρ : Ω → ℕ} (n : ℕ) (hσρ : ∀ ω, σ ω ≤ ρ ω) (hρn : ∀ ω, ρ ω ≤ n) (η₀ : ℝ) :
+    μ {ω | η₀ < gridPredictableQuadraticVariation μ f X (ρ ω) ω -
+        gridPredictableQuadraticVariation μ f X (σ ω) ω} ≤
+      ∑ s ∈ Finset.range (n + 1), ∑ r ∈ Finset.Icc s n,
+        μ {ω | η₀ < gridPredictableQuadraticVariation μ f X r ω -
+          gridPredictableQuadraticVariation μ f X s ω} := by
+  let E : ℕ → ℕ → Set Ω := fun s r =>
+    {ω | η₀ < gridPredictableQuadraticVariation μ f X r ω -
+      gridPredictableQuadraticVariation μ f X s ω}
+  have hsubset :
+      {ω | η₀ < gridPredictableQuadraticVariation μ f X (ρ ω) ω -
+        gridPredictableQuadraticVariation μ f X (σ ω) ω} ⊆
+        ⋃ s ∈ Finset.range (n + 1), ⋃ r ∈ Finset.Icc s n, E s r := by
+    intro ω hω
+    simp only [Set.mem_iUnion]
+    exact ⟨σ ω, Finset.mem_range.mpr (Nat.lt_succ_of_le ((hσρ ω).trans (hρn ω))),
+      ρ ω, Finset.mem_Icc.mpr ⟨hσρ ω, hρn ω⟩, hω⟩
+  exact (measure_mono hsubset).trans ((measure_biUnion_finset_le _ _).trans
+    (Finset.sum_le_sum fun _ _ => measure_biUnion_finset_le _ _))
+
+/-- We sum the Lenglart bound over a finite family of pairs. -/
+theorem measure_biUnion_abs_sub_stopped_le_deterministic_gridPredictableVariation
+    {m : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {f : Filtration ℕ m} {X : ℕ → Ω → ℝ}
+    (hX : Martingale X f μ) (hX2 : ∀ i, MemLp (X i) 2 μ)
+    {ι : Type*} (I : Finset ι) (σ ρ : ι → Ω → ℕ)
+    (hσ : ∀ q ∈ I, IsStoppingTime f (fun ω => (σ q ω : WithTop ℕ)))
+    (hρ : ∀ q ∈ I, IsStoppingTime f (fun ω => (ρ q ω : WithTop ℕ))) (n : ℕ)
+    (hσρ : ∀ q ∈ I, ∀ ω, σ q ω ≤ ρ q ω)
+    (hρn : ∀ q ∈ I, ∀ ω, ρ q ω ≤ n) {ε η₀ : ℝ} (hε : 0 < ε) (hη₀ : 0 < η₀) :
+    μ (⋃ q ∈ I, {ω | ε ≤ |X (ρ q ω) ω - X (σ q ω) ω|}) ≤
+      (I.card : ℝ≥0∞) *
+          (∑ s ∈ Finset.range (n + 1), ∑ r ∈ Finset.Icc s n,
+            μ {ω | η₀ < gridPredictableQuadraticVariation μ f X r ω -
+              gridPredictableQuadraticVariation μ f X s ω}) +
+        (I.card : ℝ≥0∞) * ENNReal.ofReal (η₀ / ε ^ 2) := by
+  let B : ℝ≥0∞ := ∑ s ∈ Finset.range (n + 1), ∑ r ∈ Finset.Icc s n,
+    μ {ω | η₀ < gridPredictableQuadraticVariation μ f X r ω -
+      gridPredictableQuadraticVariation μ f X s ω}
+  have hsingle (q : ι) (hq : q ∈ I) :
+      μ {ω | ε ≤ |X (ρ q ω) ω - X (σ q ω) ω|} ≤
+        B + ENNReal.ofReal (η₀ / ε ^ 2) := by
+    have hlen := measure_abs_sub_stopped_le_gridPredictableQuadraticVariation
+      hX hX2 (hσ q hq) (hρ q hq) n (hσρ q hq) (hρn q hq) hε hη₀
+    have hvalues := measure_stopped_gridPredictableQuadraticVariation_exceedance_le_valueUnion
+      (μ := μ) (f := f) (X := X) n (hσρ q hq) (hρn q hq) η₀
+    exact hlen.trans (add_le_add hvalues le_rfl)
+  calc
+    _ ≤ ∑ q ∈ I, μ {ω | ε ≤ |X (ρ q ω) ω - X (σ q ω) ω|} :=
+      measure_biUnion_finset_le _ _
+    _ ≤ ∑ _q ∈ I, (B + ENNReal.ofReal (η₀ / ε ^ 2)) := by
+      exact Finset.sum_le_sum fun q hq => hsingle q hq
+    _ = _ := by simp [B]
+
+/-- The finite family estimate for the corrected walk. -/
+theorem measure_biUnion_abs_sub_stopped_normalizedContinuousWindowGridRealPath_le_valueUnion
+    (a : ℝ) (L : ℂ →L[ℝ] ℝ) (i : Axis) (F : BoundedObservable)
+    (ω : Environment) (start : Lattice) (s δ : ℝ≥0)
+    {ι : Type*} (I : Finset ι) (σ ρ : ι → QuenchedSpace → ℕ)
+    (hσ : ∀ q ∈ I, IsStoppingTime (correctedGridFiltration F ω start s δ)
+      (fun z => (σ q z : WithTop ℕ)))
+    (hρ : ∀ q ∈ I, IsStoppingTime (correctedGridFiltration F ω start s δ)
+      (fun z => (ρ q z : WithTop ℕ))) (n : ℕ)
+    (hσρ : ∀ q ∈ I, ∀ z, σ q z ≤ ρ q z)
+    (hρn : ∀ q ∈ I, ∀ z, ρ q z ≤ n) {ε η₀ : ℝ} (hε : 0 < ε) (hη₀ : 0 < η₀) :
+    (independentQuenchedLaw ω start) (⋃ q ∈ I, {z | ε ≤
+      |normalizedContinuousWindowGridRealPath a L i F ω start s δ (ρ q z) z -
+        normalizedContinuousWindowGridRealPath a L i F ω start s δ (σ q z) z|}) ≤
+      (I.card : ℝ≥0∞) *
+          (∑ u ∈ Finset.range (n + 1), ∑ v ∈ Finset.Icc u n,
+            (independentQuenchedLaw ω start) {z | η₀ <
+              normalizedContinuousWindowGridRealPredictableVariation
+                a L i F ω start s δ v z -
+              normalizedContinuousWindowGridRealPredictableVariation
+                a L i F ω start s δ u z}) +
+        (I.card : ℝ≥0∞) * ENNReal.ofReal (η₀ / ε ^ 2) :=
+  measure_biUnion_abs_sub_stopped_le_deterministic_gridPredictableVariation
+    (martingale_normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+    (memLp_normalizedContinuousWindowGridRealPath_two a L i F ω start s δ)
+    I σ ρ hσ hρ n hσρ hρn hε hη₀
+
+end
+
+end SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridStoppedWindowUnion

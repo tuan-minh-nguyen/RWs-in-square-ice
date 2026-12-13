@@ -26,8 +26,7 @@ lemma componentPotential_gradient (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
   intro u v huv
   have hg := oneFormPotential_gradient (closed_complementComponentForm h seed)
     (componentForm_skew 1 (evenSpin h) (complementComponent h seed)) huv
-  dsimp only [componentPotential]
-  linarith
+  simpa only [componentPotential, sub_sub_sub_cancel_right] using hg
 
 lemma componentPotential_anchor (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
     (hC : (complementComponent h seed).Finite) :
@@ -201,7 +200,7 @@ lemma componentFlip_zero (h : ℤ × ℤ → ℤ) (seed : ℤ × ℤ)
   simp [componentFlip, h0]
 
 lemma componentFlip_step_even {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed u v : ℤ × ℤ} (hseed : OddFace seed)
+    (hh : OneLipschitz h) {seed u v : ℤ × ℤ} (_hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) (huv : Adjacent u v)
     (hu : EvenFace u) :
     componentFlip h seed hC v - componentFlip h seed hC u =
@@ -298,41 +297,30 @@ private lemma zero_not_mem_complementComponent {h : ℤ × ℤ → ℤ} {seed : 
   have ho := oddFace_of_mem_complementComponent hseed hc
   exact not_evenFace_of_oddFace ho (by simp [EvenFace])
 
-lemma evenSpin_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed u : ℤ × ℤ} (hseed : OddFace seed)
+private lemma componentFlip_eq_add_four_mul_of_not_mem {h : ℤ × ℤ → ℤ}
+    {seed v : ℤ × ℤ} (hseed : OddFace seed) (hC : (complementComponent h seed).Finite)
+    (hv : v ∉ complementComponent h seed) :
+    ∃ k : ℤ, componentFlip h seed hC v = h v + 4 * k := by
+  obtain ⟨k, hk⟩ := (even_componentPotential_of_not_mem h hseed hC hv).sub
+    (even_componentPotential_of_not_mem h hseed hC (zero_not_mem_complementComponent hseed))
+  refine ⟨-oddSpin h seed * k, ?_⟩
+  rw [componentFlip, hk]
+  ring
+
+lemma evenSpin_componentFlip {h : ℤ × ℤ → ℤ} {seed u : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) (hu : EvenFace u) :
     evenSpin (componentFlip h seed hC) u = evenSpin h u := by
-  have huC : u ∉ complementComponent h seed := fun hc =>
-    not_evenFace_of_oddFace (oddFace_of_mem_complementComponent hseed hc) hu
-  have hd : Even (componentPotential h seed hC u - componentPotential h seed hC 0) := by
-    obtain ⟨k, hk⟩ := even_componentPotential_of_not_mem h hseed hC huC
-    obtain ⟨l, hl⟩ := even_componentPotential_of_not_mem h hseed hC
-      (zero_not_mem_complementComponent hseed)
-    exact ⟨k - l, by omega⟩
-  obtain ⟨k, hk⟩ := hd
-  apply evenSpin_eq_of_add_four_mul (-oddSpin h seed * k)
-  dsimp only [componentFlip]
-  rw [hk]
-  ring
+  obtain ⟨k, hk⟩ := componentFlip_eq_add_four_mul_of_not_mem hseed hC
+    (fun hc => not_evenFace_of_oddFace (oddFace_of_mem_complementComponent hseed hc) hu)
+  exact evenSpin_eq_of_add_four_mul k hk
 
-lemma oddSpin_componentFlip_of_not_mem {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed v : ℤ × ℤ} (hseed : OddFace seed)
-    (hC : (complementComponent h seed).Finite)
-    (hv : v ∉ complementComponent h seed) :
+lemma oddSpin_componentFlip_of_not_mem {h : ℤ × ℤ → ℤ} {seed v : ℤ × ℤ} (hseed : OddFace seed)
+    (hC : (complementComponent h seed).Finite) (hv : v ∉ complementComponent h seed) :
     oddSpin (componentFlip h seed hC) v = oddSpin h v := by
-  have hd : Even (componentPotential h seed hC v - componentPotential h seed hC 0) := by
-    obtain ⟨k, hk⟩ := even_componentPotential_of_not_mem h hseed hC hv
-    obtain ⟨l, hl⟩ := even_componentPotential_of_not_mem h hseed hC
-      (zero_not_mem_complementComponent hseed)
-    exact ⟨k - l, by omega⟩
-  obtain ⟨k, hk⟩ := hd
-  apply oddSpin_eq_of_add_four_mul (-oddSpin h seed * k)
-  dsimp only [componentFlip]
-  rw [hk]
-  ring
+  obtain ⟨k, hk⟩ := componentFlip_eq_add_four_mul_of_not_mem hseed hC hv
+  exact oddSpin_eq_of_add_four_mul k hk
 
-lemma oddSpin_componentFlip_of_mem {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed v : ℤ × ℤ} (hseed : OddFace seed)
+lemma oddSpin_componentFlip_of_mem {h : ℤ × ℤ → ℤ} {seed v : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite)
     (hv : v ∈ complementComponent h seed) :
     oddSpin (componentFlip h seed hC) v = -oddSpin h v := by
@@ -354,23 +342,21 @@ lemma oddSpin_componentFlip_of_mem {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
   dsimp only [componentFlip]
   ring
 
-lemma oddSpin_componentFlip_seed {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma oddSpin_componentFlip_seed {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) :
     oddSpin (componentFlip h seed hC) seed = -oddSpin h seed := by
-  exact oddSpin_componentFlip_of_mem h0 hh hseed hC (seed_mem_complementComponent h seed)
+  exact oddSpin_componentFlip_of_mem hseed hC (seed_mem_complementComponent h seed)
 
-lemma oddOpenStep_componentFlip_iff {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma oddOpenStep_componentFlip_iff {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) (v w : ℤ × ℤ) :
     OddOpenStep (componentFlip h seed hC) v w ↔ OddOpenStep h v w := by
   constructor <;> rintro ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, hs⟩
   · exact ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, by
-      simpa only [evenSpin_componentFlip h0 hh hseed hC hu,
-        evenSpin_componentFlip h0 hh hseed hC hz] using hs⟩
+      simpa only [evenSpin_componentFlip hseed hC hu,
+        evenSpin_componentFlip hseed hC hz] using hs⟩
   · exact ⟨hd, hv, u, z, hu, hz, huv, huw, hzv, hzw, by
-      simpa only [evenSpin_componentFlip h0 hh hseed hC hu,
-        evenSpin_componentFlip h0 hh hseed hC hz] using hs⟩
+      simpa only [evenSpin_componentFlip hseed hC hu,
+        evenSpin_componentFlip hseed hC hz] using hs⟩
 
 /-- The actual flip supplies the existing `FlipRealization` interface, with
 boundary sign equal to the original opposite spin on the component. -/
@@ -382,47 +368,33 @@ noncomputable def flipRealization_complementComponent {h : ℤ × ℤ → ℤ} (
   apply flipRealization_of_spin_flip h0 (componentFlip_zero h seed hC h0) hh
     (componentFlip_oneLipschitz h0 hh hseed hC) (oddSpin h seed)
   · intro u hu
-    exact (evenSpin_componentFlip h0 hh hseed hC hu).symm
+    exact (evenSpin_componentFlip hseed hC hu).symm
   · intro v hv
     constructor
     · exact oddSpin_eq_on_complementComponent h0 hh hv
-    · rw [oddSpin_componentFlip_of_mem h0 hh hseed hC hv,
+    · rw [oddSpin_componentFlip_of_mem hseed hC hv,
         oddSpin_eq_on_complementComponent h0 hh hv]
   · intro v hv
-    exact (oddSpin_componentFlip_of_not_mem h0 hh hseed hC hv).symm
+    exact (oddSpin_componentFlip_of_not_mem hseed hC hv).symm
 
-private lemma eqvGen_mono {α : Type*} {r s : α → α → Prop}
-    (hrs : ∀ x y, r x y → s x y) {x y : α}
-    (hxy : Relation.EqvGen r x y) : Relation.EqvGen s x y := by
-  induction hxy with
-  | rel x y hxy => exact Relation.EqvGen.rel _ _ (hrs x y hxy)
-  | refl x => exact Relation.EqvGen.refl _
-  | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ ihxy ihyz => exact Relation.EqvGen.trans _ _ _ ihxy ihyz
-
-lemma complementComponent_componentFlip_iff {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma complementComponent_componentFlip_iff {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) (v : ℤ × ℤ) :
     v ∈ complementComponent (componentFlip h seed hC) seed ↔
       v ∈ complementComponent h seed := by
-  change Relation.EqvGen (OddOpenStep (componentFlip h seed hC)) seed v ↔
-    Relation.EqvGen (OddOpenStep h) seed v
-  constructor
-  · exact eqvGen_mono (fun x y hxy => (oddOpenStep_componentFlip_iff h0 hh hseed hC x y).mp hxy)
-  · exact eqvGen_mono (fun x y hxy => (oddOpenStep_componentFlip_iff h0 hh hseed hC x y).mpr hxy)
+  have heq : OddOpenStep (componentFlip h seed hC) = OddOpenStep h :=
+    funext fun v => funext fun w => propext (oddOpenStep_componentFlip_iff hseed hC v w)
+  simp only [complementComponent, heq]
 
-lemma complementComponent_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma complementComponent_componentFlip {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) :
     complementComponent (componentFlip h seed hC) seed = complementComponent h seed := by
   ext v
-  exact complementComponent_componentFlip_iff h0 hh hseed hC v
+  exact complementComponent_componentFlip_iff hseed hC v
 
-lemma finite_complementComponentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma finite_complementComponentFlip {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) :
     (complementComponent (componentFlip h seed hC) seed).Finite := by
-  rw [complementComponent_componentFlip h0 hh hseed hC]
+  rw [complementComponent_componentFlip hseed hC]
   exact hC
 
 private lemma componentForm_ext_of_even (s : ℤ) {sigma tau : ℤ × ℤ → ℤ}
@@ -442,8 +414,7 @@ private lemma exterior_anchor_congr {sigma tau : ℤ × ℤ → ℤ}
   subst D
   rfl
 
-lemma componentPotential_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma componentPotential_componentFlip {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite)
     (hC' : (complementComponent (componentFlip h seed hC) seed).Finite)
     (z : ℤ × ℤ) :
@@ -451,27 +422,25 @@ lemma componentPotential_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
       componentPotential h seed hC z := by
   let h' := componentFlip h seed hC
   have hcomp : complementComponent h' seed = complementComponent h seed :=
-    complementComponent_componentFlip h0 hh hseed hC
+    complementComponent_componentFlip hseed hC
   have hform : componentForm 1 (evenSpin h') (complementComponent h' seed) =
       componentForm 1 (evenSpin h) (complementComponent h seed) := by
     rw [hcomp]
     apply componentForm_ext_of_even
     intro u hu
-    exact evenSpin_componentFlip h0 hh hseed hC hu
+    exact evenSpin_componentFlip hseed hC hu
   have ha := exterior_anchor_congr (sigma := evenSpin h') (tau := evenSpin h) hC' hC hcomp
   dsimp only [componentPotential]
   rw [ha, hform]
 
-/-- Component reversal is an involution on normalized heights, with the
-component and primitive recomputed from the flipped height. -/
-theorem componentFlip_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+/-- Reversing the same finite component twice restores the height at every face. -/
+theorem componentFlip_componentFlip {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite)
     (hC' : (complementComponent (componentFlip h seed hC) seed).Finite)
     (z : ℤ × ℤ) :
     componentFlip (componentFlip h seed hC) seed hC' z = h z := by
-  have hp (w : ℤ × ℤ) := componentPotential_componentFlip h0 hh hseed hC hC' w
-  have ht := oddSpin_componentFlip_seed h0 hh hseed hC
+  have hp (w : ℤ × ℤ) := componentPotential_componentFlip hseed hC hC' w
+  have ht := oddSpin_componentFlip_seed hseed hC
   let h' := componentFlip h seed hC
   change componentFlip h' seed hC' z = h z
   unfold componentFlip
@@ -479,21 +448,19 @@ theorem componentFlip_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
   dsimp only [h', componentFlip]
   ring
 
-lemma agreementDiagonal_componentFlip_iff {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma agreementDiagonal_componentFlip_iff {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) (u v : ℤ × ℤ) :
     AgreementDiagonal (componentFlip h seed hC) u v ↔ AgreementDiagonal h u v := by
   constructor <;> rintro ⟨hd, hu, hs⟩
-  · exact ⟨hd, hu, by simpa only [evenSpin_componentFlip h0 hh hseed hC hu,
-      evenSpin_componentFlip h0 hh hseed hC (evenFace_of_diagonal hd hu)] using hs⟩
-  · exact ⟨hd, hu, by simpa only [evenSpin_componentFlip h0 hh hseed hC hu,
-      evenSpin_componentFlip h0 hh hseed hC (evenFace_of_diagonal hd hu)] using hs⟩
+  · exact ⟨hd, hu, by simpa only [evenSpin_componentFlip hseed hC hu,
+      evenSpin_componentFlip hseed hC (evenFace_of_diagonal hd hu)] using hs⟩
+  · exact ⟨hd, hu, by simpa only [evenSpin_componentFlip hseed hC hu,
+      evenSpin_componentFlip hseed hC (evenFace_of_diagonal hd hu)] using hs⟩
 
-lemma Xi_componentFlip {h : ℤ × ℤ → ℤ} (h0 : h 0 = 0)
-    (hh : OneLipschitz h) {seed : ℤ × ℤ} (hseed : OddFace seed)
+lemma Xi_componentFlip {h : ℤ × ℤ → ℤ} {seed : ℤ × ℤ} (hseed : OddFace seed)
     (hC : (complementComponent h seed).Finite) :
     Xi (componentFlip h seed hC) = Xi h := by
   ext e
-  exact agreementDiagonal_componentFlip_iff h0 hh hseed hC e.1 e.2
+  exact agreementDiagonal_componentFlip_iff hseed hC e.1 e.2
 
 end SquareIce

@@ -2,21 +2,16 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.Probability.FiniteGrid.PredictableCandidate
+import SquareIce.Probability.FiniteGrid.PredictableVariationConvergence
 
 set_option maxHeartbeats 1000000
 
-/-!
-# Compensated products and real covariation on a finite grid
+/-! # Compensated products and squares on a finite grid
 
-For two real square-integrable martingales on the same discrete filtration,
-this module identifies the Doob compensator of their product with the explicit
-sum of conditional products of their increments.  The construction is then
-applied to two continuous real linear observations of the actual normalized
-corrected square-ice path sampled on a deterministic real-time grid.
-
-This is a finite-grid statement only.  It constructs no continuous-time
-bracket, takes no mesh limit, and makes no covariance, tightness or FCLT claim.
+For two square-integrable real martingales we identify the predictable part
+of their product with the sum of conditional products of the increments.
+Taking the same martingale twice, we recover the predictable quadratic
+variation. We apply both formulas to the corrected walk at times s + nδ.
 -/
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
@@ -35,9 +30,7 @@ open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- Cumulative conditional covariation of two real processes on a countable
-grid.  Unlike the Hermitian angle covariation, this is the literal real
-product, with both mixed terms retained. -/
+/-- Sum of conditional products of the increments. -/
 noncomputable def gridPredictableCovariation
     (P : Measure Ω) (N : Filtration ℕ m0) (X Y : ℕ → Ω → ℝ) : ℕ → Ω → ℝ :=
   fun n z => ∑ k ∈ range n, P[fun w =>
@@ -165,8 +158,7 @@ lemma martingale_mul_sub_gridPredictableCovariation
   simp only [martingalePart, Pi.sub_apply]
   rw [hz]
 
-/-- Entry `(L,i;K,j)` of the real predictable covariation matrix of the
-actual normalized corrected path on the deterministic grid `s + n δ`. -/
+/-- Predictable covariation of two observations of the corrected walk. -/
 noncomputable def normalizedContinuousWindowGridRealCovariation
     (a : ℝ) (L K : ℂ →L[ℝ] ℝ) (i j : Axis) (F : BoundedObservable)
     (ω : Environment) (start : Lattice) (s δ : ℝ≥0) : ℕ → QuenchedSpace → ℝ :=
@@ -175,8 +167,7 @@ noncomputable def normalizedContinuousWindowGridRealCovariation
     (normalizedContinuousWindowGridRealPath a L i F ω start s δ)
     (normalizedContinuousWindowGridRealPath a K j F ω start s δ)
 
-/-- Exact one-grid-step formula for the real covariation entry.  Both factors
-are the literal normalized continuous-path increments over the same interval. -/
+/-- Increment of the predictable covariation at one step. -/
 lemma normalizedContinuousWindowGridRealCovariation_add_one
     (a : ℝ) (L K : ℂ →L[ℝ] ℝ) (i j : Axis) (F : BoundedObservable)
     (ω : Environment) (start : Lattice) (s δ : ℝ≥0) (n : ℕ) :
@@ -204,8 +195,7 @@ lemma normalizedContinuousWindowGridRealCovariation_add_one
   filter_upwards [] with z
   simp only [Pi.add_apply, normalizedContinuousWindowGridRealPath_sub]
 
-/-- The mixed normalized real coordinate product, compensated by its explicit
-finite-grid covariation, is a martingale for the actual sampled natural past. -/
+/-- Compensated product under the sampled natural filtration. -/
 lemma martingale_normalizedContinuousWindowGridRealCompensatedProduct
     (a : ℝ) (L K : ℂ →L[ℝ] ℝ) (i j : Axis) (F : BoundedObservable)
     (ω : Environment) (start : Lattice) (s δ : ℝ≥0) :
@@ -223,3 +213,91 @@ lemma martingale_normalizedContinuousWindowGridRealCompensatedProduct
 end
 
 end SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence
+
+/-! ## Predictable quadratic variation -/
+
+namespace SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate
+
+noncomputable section
+
+open InfiniteVolume InfiniteVolume.StationaryModel
+open SquareIce.FullPlaneWalk
+open SquareIce.FullPlaneWalk.ContinuousNaturalFiltration
+open SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation
+open SquareIce.FullPlaneWalk.FiniteGridMaximal
+open SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence
+open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω}
+
+/-- Conditional increment squares equal conditional increments of squares for a
+square-integrable real martingale. -/
+lemma condExp_increment_sq {P : Measure Ω} [IsProbabilityMeasure P]
+    {N : Filtration ℕ m0} {X : ℕ → Ω → ℝ}
+    (hX : Martingale X N P) (hX2 : ∀ n, MemLp (X n) 2 P) (n : ℕ) :
+    P[fun z => (X (n + 1) z - X n z) ^ 2 | N n] =ᵐ[P]
+      P[fun z => (X (n + 1) z) ^ 2 - (X n z) ^ 2 | N n] := by
+  simpa only [pow_two] using condExp_increment_mul hX hX hX2 hX2 n
+
+/-- The predictable part of the square is the predictable quadratic variation. -/
+lemma gridVariation_eq_predictablePart {P : Measure Ω} [IsProbabilityMeasure P]
+    {N : Filtration ℕ m0} {X : ℕ → Ω → ℝ}
+    (hX : Martingale X N P) (hX2 : ∀ n, MemLp (X n) 2 P) (n : ℕ) :
+    predictablePart (fun n z => (X n z) ^ 2) N P n =ᵐ[P]
+      gridPredictableQuadraticVariation P N X n := by
+  filter_upwards [gridCovariation_eq_predictablePart hX hX hX2 hX2 n] with z hz
+  simpa only [gridPredictableQuadraticVariation, gridPredictableCovariation, pow_two] using hz
+
+/-- The compensated square is a martingale. -/
+lemma martingale_sq_sub_gridPredictableQuadraticVariation
+    {P : Measure Ω} [IsProbabilityMeasure P] {N : Filtration ℕ m0} {X : ℕ → Ω → ℝ}
+    (hX : Martingale X N P) (hX2 : ∀ n, MemLp (X n) 2 P) :
+    Martingale (fun n z => (X n z) ^ 2 - gridPredictableQuadraticVariation P N X n z) N P := by
+  simpa only [gridPredictableQuadraticVariation, gridPredictableCovariation, pow_two] using
+    martingale_mul_sub_gridPredictableCovariation hX hX hX2 hX2
+/-- We express the conditional increment of the squared observation
+using the increment of the corrected walk. -/
+theorem condExp_normalizedContinuousWindowGridRealPath_realizedIncrement_sq
+    (a : ℝ) (L : ℂ →L[ℝ] ℝ) (i : Axis) (F : BoundedObservable)
+    (ω : Environment) (start : Lattice) (s δ : ℝ≥0) (n : ℕ) :
+    (independentQuenchedLaw ω start)[fun z =>
+        (L ((a : ℂ)⁻¹ * realizedCorrectedVectorIncrement F ω start
+          (correctedGridTime s δ n) (correctedGridTime s δ (n + 1)) z i)) ^ 2 |
+      correctedGridFiltration F ω start s δ n] =ᵐ[independentQuenchedLaw ω start]
+    (independentQuenchedLaw ω start)[fun z =>
+        (normalizedContinuousWindowGridRealPath a L i F ω start s δ (n + 1) z) ^ 2 -
+          (normalizedContinuousWindowGridRealPath a L i F ω start s δ n z) ^ 2 |
+      correctedGridFiltration F ω start s δ n] := by
+  simpa only [normalizedContinuousWindowGridRealPath_sub] using condExp_increment_sq
+    (martingale_normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+    (memLp_normalizedContinuousWindowGridRealPath_two a L i F ω start s δ) n
+
+/-- The predictable part of the squared observation. -/
+theorem normalizedContinuousWindowGridRealPredictableVariation_eq_predictablePart
+    (a : ℝ) (L : ℂ →L[ℝ] ℝ) (i : Axis) (F : BoundedObservable)
+    (ω : Environment) (start : Lattice) (s δ : ℝ≥0) (n : ℕ) :
+    predictablePart (fun n z =>
+        (normalizedContinuousWindowGridRealPath a L i F ω start s δ n z) ^ 2)
+      (correctedGridFiltration F ω start s δ) (independentQuenchedLaw ω start) n =ᵐ[
+        independentQuenchedLaw ω start]
+      normalizedContinuousWindowGridRealPredictableVariation a L i F ω start s δ n :=
+  gridVariation_eq_predictablePart
+    (martingale_normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+    (memLp_normalizedContinuousWindowGridRealPath_two a L i F ω start s δ) n
+
+/-- The compensated square of the normalised observation is a martingale. -/
+theorem martingale_normalizedContinuousWindowGridRealPath_sq_sub_predictableVariation
+    (a : ℝ) (L : ℂ →L[ℝ] ℝ) (i : Axis) (F : BoundedObservable)
+    (ω : Environment) (start : Lattice) (s δ : ℝ≥0) :
+    Martingale (fun n z =>
+        (normalizedContinuousWindowGridRealPath a L i F ω start s δ n z) ^ 2 -
+          normalizedContinuousWindowGridRealPredictableVariation
+            a L i F ω start s δ n z)
+      (correctedGridFiltration F ω start s δ) (independentQuenchedLaw ω start) :=
+  martingale_sq_sub_gridPredictableQuadraticVariation
+    (martingale_normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+    (memLp_normalizedContinuousWindowGridRealPath_two a L i F ω start s δ)
+
+end
+
+end SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate

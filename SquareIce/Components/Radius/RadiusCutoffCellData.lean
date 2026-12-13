@@ -168,9 +168,8 @@ theorem exists_radius_fixedCutoff_contraction {C₀ : ℝ} (hC₀ : 0 < C₀) :
     ∃ (b₀ : ℕ) (C θ : ℝ), 1 ≤ b₀ ∧ 0 < C ∧ 0 < θ ∧ θ < 1 ∧
     ∀ (D : StationaryModel) (I : Set ℝ) (K : ℕ) (hI : I ⊆ Iic ((K : ℝ) + 1))
       (N M k : ℕ) (hN : 0 < N) (hM : 0 < M) (hk : 0 < k)
-      (ν : ℝ) (hν : 0 < ν) (s : ℝ) (hs : ν ≤ s)
-      (hNlarge : 3 ^ b₀ ≤ N) (hMlarge : C * s / ν ≤ (M : ℝ))
-      (ε : ℝ) (p : EuclideanSpace ℝ (Fin 2)),
+      (ν : ℝ) (hν : 0 < ν) (s : ℝ), ν ≤ s → 3 ^ b₀ ≤ N → C * s / ν ≤ (M : ℝ) →
+    ∀ (ε : ℝ) (p : EuclideanSpace ℝ (Fin 2)),
     let U := largeSquare N (M*k) hN (Nat.mul_pos hM hk)
     let Q := smallSquare (M*k) (Nat.mul_pos hM hk)
     let V := smallSquare k hk

@@ -126,7 +126,7 @@ noncomputable def evaluatedFourBlock {D : StationaryModel} {ι : Type*}
   qp := 0
   qq := qqFairScalar B hN ν hν • (1 : Matrix (Fin 2) (Fin 2) ℝ)
 
-private lemma phase_integral_eq_two_sector_average (f : Phase → ℝ) :
+lemma phase_integral_eq_two_sector_average (f : Phase → ℝ) :
     (∫ σ, f σ ∂phaseLaw) = (f 0 + f 1) / 2 := by
   rw [phaseLaw, PMF.integral_eq_sum]
   rw [show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]

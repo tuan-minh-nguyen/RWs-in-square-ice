@@ -73,10 +73,24 @@ for odd faces in the central quarter-box.
 Using the arm bound, we estimate the [failure probability at each phase](Annuli/ContinuousArmSourceProbability.lean).
 For Proposition 3.12 and its additional hypotheses, see [Ray–Spinka](../RaySpinka/README.md).
 
-For local changes of heights on finite tori, see [FiniteEnergy](FiniteEnergy/).
-In [ActualFiniteOrbitBand.lean](FiniteEnergy/ActualFiniteOrbitBand.lean) we
-check the symmetry identities on a four-by-four torus. We prove the general
-identities in [CellSymmetry](CellSymmetry/) independently of this example.
+## Finite tori and cell averages
+
+In [GeneralNLocalFiniteEnergy.lean](FiniteEnergy/GeneralNLocalFiniteEnergy.lean)
+we pair the two possible heights when the four neighbouring heights agree.
+We count the [remaining configurations](Residuals/FrozenResidual.lean)
+separately. In [CrossingFirstMoment.lean](Crossings/CrossingFirstMoment.lean)
+we bound the probability of an event that excludes an all-plus left boundary,
+assuming the stated finite-energy inequality. We apply this bound to both
+alternating crossings and [ordered crossings](Crossings/ConditionalOrderedFirstPair.lean).
+
+In the [four-by-four example](FiniteEnergy/ActualFiniteOrbitBand.lean) we
+choose a uniform translate of a height with one defect. The second moment
+of the band $(1/2,1]$ at $(1,0)$ is $3/4$. We prove reflection invariance
+and exhibit a transposed environment outside the orbit.
+
+In [NativeMeanCellDuality.lean](CellSymmetry/NativeMeanCellDuality.lean)
+we prove the product bound for the two diagonal entries from Young's
+inequality. We apply it [after averaging over both phases](SaturatedBands/FairNormalization.lean).
 For the subsequent cell estimates, see [cutoff data](Radius/RadiusCutoffCellData.lean),
 [phase averages](SaturatedBands/) and
 [residual estimates](Residuals/).

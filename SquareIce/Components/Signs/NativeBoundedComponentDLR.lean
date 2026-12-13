@@ -88,8 +88,7 @@ theorem boundedComponentFlip_boundedComponentFlip (seed : Lattice)
       rwa [← heq]
     rw [heq, boundedComponentFlip, dif_pos hC'']
     exact environmentComponentFlip_environmentComponentFlip ω hseed hC
-      (finite_complementComponentFlip (normalizedHeight_zero ω)
-        (normalizedHeight_oneLipschitz ω) hseed hC)
+      (finite_complementComponentFlip hseed hC)
   · have heq : boundedComponentFlip seed hseed ω = ω := by
       rw [boundedComponentFlip, dif_neg hC]
     rw [heq, boundedComponentFlip, dif_neg hC]
@@ -103,8 +102,7 @@ theorem oddSpin_boundedComponentFlip_seed (seed : Lattice) (hseed : OddFace seed
       else oddSpin (normalizedHeight ω) seed := by
   by_cases hC : FiniteComponentAt seed ω
   · rw [if_pos hC, normalizedHeight_boundedComponentFlip_of_finite seed hseed ω hC]
-    exact oddSpin_componentFlip_seed (normalizedHeight_zero ω)
-      (normalizedHeight_oneLipschitz ω) hseed hC
+    exact oddSpin_componentFlip_seed hseed hC
   · rw [if_neg hC, boundedComponentFlip, dif_neg hC]
 
 

@@ -28,8 +28,7 @@ theorem boxedComponentFlip_involutive (seed : Lattice) (hseed : OddFace seed) (R
   intro ω
   by_cases h : (complementComponent (normalizedHeight ω) seed).Finite ∧
       ContainedInBox R (complementComponent (normalizedHeight ω) seed)
-  · have hc := complementComponent_componentFlip (normalizedHeight_zero ω)
-      (normalizedHeight_oneLipschitz ω) hseed h.1
+  · have hc := complementComponent_componentFlip hseed h.1
     have heq : complementComponent (normalizedHeight (environmentComponentFlip ω hseed h.1)) seed =
         complementComponent (normalizedHeight ω) seed := by
       rw [normalizedHeight_environmentComponentFlip]

@@ -5,19 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SquareIce.Components.SaturatedBands.FairNormalization
 
 /-!
-# Exact physical response and dual residual of the fair normalized cell
+# Physical response and dual residual of the fair normalized cell
 
-The coefficients below are the actual two-axis fair traces, not a four-marked
-family substituted for the joint cell. Same-field covariance of the complete
-seed-saturated band identifies every one-phase native-axis entry with the
-corresponding diagonal scalar. Fair Young and zero-trial inequalities are
-obtained by averaging the one-phase variational inequalities over `phaseLaw`.
-
-At the matched datum `(eᵢ, fairSbar • eᵢ)`, bilinearity and height reversal
-therefore give the literal joint-cell `F+R` energy and `F-R` moment. In
-particular the subtraction `2 * inner p q` is evaluated, not discarded.
-These are fixed-cell identities, not changing-scale smallness or a plane-law
-response theorem.
+We evaluate the cell response at the pair `(eᵢ, fairSbar • eᵢ)`.
+Using bilinearity, height reversal and the two diagonal coefficients in
+`FairNormalization`, we compute the local energy and the dual residual.
 -/
 
 open scoped BigOperators ENNReal InnerProductSpace Matrix
@@ -49,24 +41,7 @@ local instance fairPhysicalOffsetProbability (U : Rect) :
   unfold offsetLaw
   infer_instance
 
-private lemma phase_integral_eq_two_sector_average (f : Phase → ℝ) :
-    (∫ σ, f σ ∂phaseLaw) = (f 0 + f 1) / 2 := by
-  rw [phaseLaw, PMF.integral_eq_sum]
-  rw [show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]
-  simp [PMF.uniformOfFintype_apply, Finset.sum_insert, Finset.mem_singleton]
-  ring
-
-/-- The inverse of the actual fair pure-flux two-axis trace. -/
-noncomputable def fairSbar {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι) {N : ℕ} (hN : 0 < N)
-    (ν : ℝ) (hν : 0 < ν) : ℝ :=
-  AESaturatedFairMeanCell.fairSbar B hN ν hν
-
-/-- The variational defect of the actual fair two-axis traces. -/
-noncomputable def fairDefect {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι) {N : ℕ} (hN : 0 < N)
-    (ν : ℝ) (hν : 0 < ν) : ℝ :=
-  AESaturatedFairMeanCell.fairDefect B hN ν hν
+export AESaturatedFairMeanCell (fairSbar fairDefect fairSbar_pos fairDefect_nonneg nu_le_fairSbar)
 
 private theorem integrable_phaseBandCoarse_cross {D : StationaryModel} {ι : Type*}
     (B : AEActualBandData D ι) {μ : Measure Environment} [IsFiniteMeasure μ]
@@ -194,45 +169,6 @@ private theorem fairCentreResponse_smul_right {D : StationaryModel} {ι : Type*}
     phaseCentreResponse_smul_right B D.π 1 hN ν hν]
   ring
 
-/-- The fair quadratic form is nonnegative on the original joint cells. -/
-theorem fairCentreResponse_quadratic_nonneg {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι) {N : ℕ} (hN : 0 < N)
-    (ν : ℝ) (hν : 0 < ν) (P : Datum2) :
-    0 ≤ fairCentreResponse B hN ν hν P P := by
-  have h0 := AEMeanCell.phaseCentreResponse_quadratic_nonneg D.π B 0 hN ν hν P
-  have h1 := AEMeanCell.phaseCentreResponse_quadratic_nonneg D.π B 1 hN ν hν P
-  simp only [fairCentreResponse, phase_integral_eq_two_sector_average,
-    ← phaseCentreResponse_eq_centreResponse]
-  linarith
-
-/-- Genuine fair Young inequality, obtained by integrating the one-phase
-variational inequality rather than multiplying phasewise product bounds. -/
-theorem fairCentreResponse_young {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι) {N : ℕ} (hN : 0 < N)
-    (ν : ℝ) (hν : 0 < ν) (P Q : Datum2) :
-    2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) Q) ≤
-      fairCentreResponse B hN ν hν P P + fairCentreResponse B hN ν hν Q Q := by
-  let _ := D.probability
-  have h0 := AEMeanCell.phaseCentreResponse_young D.π B 0 hN ν hν P Q
-  have h1 := AEMeanCell.phaseCentreResponse_young D.π B 1 hN ν hν P Q
-  simp only [fairCentreResponse, phase_integral_eq_two_sector_average,
-    ← phaseCentreResponse_eq_centreResponse]
-  linarith
-
-/-- The same zero trial bounds the fair pure-flux response at every datum. -/
-theorem fairCentreResponse_zeroTrial_qq_le {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι) {N : ℕ} (hN : 0 < N)
-    (ν : ℝ) (hν : 0 < ν) (q : EuclideanSpace ℝ (Fin 2)) :
-    fairCentreResponse B hN ν hν (pair 0 q) (pair 0 q) ≤ ν⁻¹ * ‖q‖ ^ 2 := by
-  let _ := D.probability
-  have h0 := AEMeanCell.phaseCentreResponse_zeroTrial_qq_le D.π B 0 hN ν hν q
-  have h1 := AEMeanCell.phaseCentreResponse_zeroTrial_qq_le D.π B 1 hN ν hν q
-  simp only [fairCentreResponse, phase_integral_eq_two_sector_average,
-    ← phaseCentreResponse_eq_centreResponse]
-  have hc : 0 ≤ ν⁻¹ * ‖q‖ ^ 2 :=
-    mul_nonneg (inv_nonneg.mpr hν.le) (sq_nonneg _)
-  linarith
-
 private theorem phase_pp_axis_eq_zero_zero {D : StationaryModel}
     (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
     (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
@@ -354,92 +290,6 @@ private theorem fairCentreResponse_pair_expansion {D : StationaryModel} {ι : Ty
     fairCentreResponse_add_right]
   ring
 
-private lemma nativeAxis_norm_sq (i : Fin 2) :
-    ‖![AEObservableResponse.e0, AEObservableResponse.e1] i‖ ^ 2 = 1 := by
-  fin_cases i <;>
-    simp [EuclideanSpace.norm_eq, AEObservableResponse.e0,
-      AEObservableResponse.e1, Fin.sum_univ_two]
-
-/-- The fair trace product bound follows from the integrated fair Young
-family, with the scalar trial retained explicitly. -/
-theorem one_le_fair_pp_mul_qq {D : StationaryModel}
-    (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
-    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
-    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
-    {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) :
-    1 ≤ ppFairScalar B hN ν hν * qqFairScalar B hN ν hν := by
-  let P : Datum2 := pair AEObservableResponse.e0 0
-  let Q : Datum2 := pair 0 AEObservableResponse.e0
-  let a := ppFairScalar B hN ν hν
-  let b := qqFairScalar B hN ν hν
-  have hpp : fairCentreResponse B hN ν hν P P = a := by
-    dsimp only [P, a]
-    simpa using fairCentreResponse_pp_axis_eq B hs hreflect htrans hN ν hν 0
-  have hqq : fairCentreResponse B hN ν hν Q Q = b := by
-    dsimp only [Q, b]
-    simpa using fairCentreResponse_qq_axis_eq B hs hreflect htrans hN ν hν 0
-  have ha : 0 ≤ a := hpp ▸ fairCentreResponse_quadratic_nonneg B hN ν hν P
-  have hb : 0 ≤ b := hqq ▸ fairCentreResponse_quadratic_nonneg B hN ν hν Q
-  have hyoung (t : ℝ) : 2 * t ≤ a + t ^ 2 * b := by
-    have hy := fairCentreResponse_young B hN ν hν P (t • Q)
-    have hleft : 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) (t • Q)) =
-        2 * t := by
-      dsimp only [P, Q]
-      rw [map_smul, real_inner_smul_right]
-      have hn : ‖AEObservableResponse.e0‖ ^ 2 = 1 := by
-        simpa using nativeAxis_norm_sq 0
-      simp [hn]
-    have hscale : fairCentreResponse B hN ν hν (t • Q) (t • Q) =
-        t ^ 2 * fairCentreResponse B hN ν hν Q Q := by
-      rw [fairCentreResponse_smul_left, fairCentreResponse_smul_right]
-      ring
-    rw [hleft, hscale, hpp, hqq] at hy
-    exact hy
-  exact CelisoDuality.one_le_mul_of_nonneg_of_young_family ha hb hyoung
-
-/-- The inverse fair flux coefficient is strictly positive. -/
-theorem fairSbar_pos {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι)
-    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
-    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
-    {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) :
-    0 < fairSbar B hN ν hν := by
-  exact inv_pos.mpr (qqFairScalar_pos B hreflect htrans hN ν hν)
-
-/-- Fair duality makes the defect nonnegative. -/
-theorem fairDefect_nonneg {D : StationaryModel}
-    (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
-    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
-    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
-    {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) :
-    0 ≤ fairDefect B hN ν hν := by
-  have h := one_le_fair_pp_mul_qq B hs hreflect htrans hN ν hν
-  unfold fairDefect AESaturatedFairMeanCell.fairDefect
-  linarith
-
-/-- The actual fair zero trial gives `ν ≤ fairSbar`, using both native axes
-of the definition of the fair flux trace. -/
-theorem nu_le_fairSbar {D : StationaryModel} {ι : Type*}
-    (B : AEActualBandData D ι)
-    (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
-    (htrans : MeasurePreserving transposeEnvironment D.π D.π)
-    {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) :
-    ν ≤ fairSbar B hN ν hν := by
-  have hbpos := qqFairScalar_pos B hreflect htrans hN ν hν
-  have h0 := fairCentreResponse_zeroTrial_qq_le B hN ν hν AEObservableResponse.e0
-  have h1 := fairCentreResponse_zeroTrial_qq_le B hN ν hν AEObservableResponse.e1
-  have hn0 : ‖AEObservableResponse.e0‖ ^ 2 = 1 := by
-    simpa using nativeAxis_norm_sq 0
-  have hn1 : ‖AEObservableResponse.e1‖ ^ 2 = 1 := by
-    simpa using nativeAxis_norm_sq 1
-  rw [hn0, mul_one] at h0
-  rw [hn1, mul_one] at h1
-  have hb : qqFairScalar B hN ν hν ≤ ν⁻¹ := by
-    unfold qqFairScalar
-    linarith
-  have hi := (inv_le_inv₀ (inv_pos.mpr hν) hbpos).mpr hb
-  simpa only [fairSbar, AESaturatedFairMeanCell.fairSbar, inv_inv] using hi
-
 /-- Exact matched-axis quadratic of the literal fair centre response. -/
 theorem fairCentreResponse_pair_axis_eq {D : StationaryModel}
     (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
@@ -486,7 +336,7 @@ theorem fairLocalEnergy_pair_axis_fairSbar {D : StationaryModel}
     fairCentreResponse_pair_axis_eq B hs hreflect htrans hrev hN ν hν]
   have hb : qqFairScalar B hN ν hν ≠ 0 :=
     ne_of_gt (qqFairScalar_pos B hreflect htrans hN ν hν)
-  unfold fairSbar AESaturatedFairMeanCell.fairSbar fairDefect AESaturatedFairMeanCell.fairDefect
+  unfold fairSbar fairDefect
   field_simp [hb]
   ring
 

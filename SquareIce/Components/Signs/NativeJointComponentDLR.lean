@@ -329,8 +329,7 @@ theorem nativeOddSign_boundedComponentFlip_of_good
     unfold nativeOddSign
     rw [normalizedHeight_boundedComponentFlip_of_finite a.1.1 a.1.2 ω
         (hgood a.1 a.2),
-      oddSpin_componentFlip_of_mem (normalizedHeight_zero ω)
-        (normalizedHeight_oneLipschitz ω) a.1.2 (hgood a.1 a.2) hi,
+      oddSpin_componentFlip_of_mem a.1.2 (hgood a.1 a.2) hi,
       HeightEnsemble.spinBool_neg (oddSpin_eq_or (normalizedHeight ω) i.1.1)]
     simp [hai, Bool.add_eq_xor]
   · have hi : i.1.1 ∉ complementComponent (normalizedHeight ω) a.1.1 := by
@@ -339,8 +338,7 @@ theorem nativeOddSign_boundedComponentFlip_of_good
     unfold nativeOddSign
     rw [normalizedHeight_boundedComponentFlip_of_finite a.1.1 a.1.2 ω
         (hgood a.1 a.2),
-      oddSpin_componentFlip_of_not_mem (normalizedHeight_zero ω)
-        (normalizedHeight_oneLipschitz ω) a.1.2 (hgood a.1 a.2) hi]
+      oddSpin_componentFlip_of_not_mem a.1.2 (hgood a.1 a.2) hi]
     simp only [if_neg hai]
     change _ = _ + (0 : Bool)
     exact (add_zero _).symm

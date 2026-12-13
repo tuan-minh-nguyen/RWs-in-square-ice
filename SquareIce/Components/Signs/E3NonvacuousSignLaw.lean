@@ -31,8 +31,7 @@ lemma selectedField_environmentComponentFlip (ω : Environment) {seed : Lattice}
   change evenSpin (normalizedHeight (environmentComponentFlip ω hseed hC)) u.1 =
     evenSpin (normalizedHeight ω) u.1
   rw [normalizedHeight_environmentComponentFlip ω hseed hC]
-  exact evenSpin_componentFlip (normalizedHeight_zero ω)
-    (normalizedHeight_oneLipschitz ω) hseed hC u.2
+  exact evenSpin_componentFlip hseed hC u.2
 
 /-- Agreement geometry is preserved by the actual flip, at every seed and not
 only at the flipped seed. -/
@@ -45,8 +44,7 @@ lemma complementComponent_environmentComponentFlip (ω : Environment)
   rw [normalizedHeight_environmentComponentFlip ω hseed hC]
   apply complementComponent_eq_of_step_iff
   intro v w _
-  exact (oddOpenStep_componentFlip_iff (normalizedHeight_zero ω)
-    (normalizedHeight_oneLipschitz ω) hseed hC v w).symm
+  exact (oddOpenStep_componentFlip_iff hseed hC v w).symm
 
 /-- Consequently a real component flip preserves every finite marked good
 cylinder, rather than merely the component being reversed. -/

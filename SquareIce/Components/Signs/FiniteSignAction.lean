@@ -103,12 +103,14 @@ theorem card_eq_two_pow_mul_sign_fiber (D : Data ι Ω) (s : ι → Bool) :
       simp only [nsmul_eq_mul]
       norm_cast
 
+omit [Fintype Ω] in
 lemma exists_sign (D : Data ι Ω) [Nonempty Ω] (s : ι → Bool) :
     ∃ h : Ω, D.sign h = s := by
   let h : Ω := Classical.arbitrary Ω
   exact ⟨D.flipBetween (D.sign h) s h,
     (D.sign_flipBetween (D.sign h) s h).2 rfl⟩
 
+omit [Fintype Ω] in
 lemma sign_fiber_nonempty (D : Data ι Ω) [Nonempty Ω] (s : ι → Bool) :
     Nonempty {h : Ω // D.sign h = s} := by
   obtain ⟨h, hs⟩ := exists_sign D s

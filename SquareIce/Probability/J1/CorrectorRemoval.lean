@@ -3,21 +3,9 @@ import SquareIce.Probability.J1.EndpointTransport
 /-!
 # Bounded-horizon corrector removal in distribution
 
-A distributional limit is unchanged by a correction whose distance tends to
-zero in probability. The first part proves this native Slutsky step for
-random variables in a pseudo-metric space. The proof uses bounded Lipschitz
-test functions and keeps the bad-distance event explicitly. No algebraic
-structure is needed on the state space; second countability is required only
-for measurability of pairwise distance and is an explicit hypothesis.
-
-The second part applies this to the root's literal bounded-horizon `J₁`
-metric. Its truncation at one makes all extended distances finite, so the
-same topology has an ordinary pseudo-metric. Consequently a Brownian limit of
-corrected paths, together with a quenched-in-probability path-distance bound
-against the literal scaled square-ice path, yields the latter's Brownian
-limit. The corrected FCLT, path measurability, and vanishing path correction
-remain separate premises: no bracket, tightness, covariance, or `qip` theorem
-is asserted here.
+We compare the probabilities of a closed set and its closed ε-neighbourhood
+and apply the portmanteau theorem. For the Skorokhod distance we then take
+the identity time change to bound the correction by the uniform distance.
 -/
 
 open Filter Function MeasureTheory ProbabilityTheory Set Topology
@@ -36,11 +24,65 @@ def TendstoDistInMeasure {ι E Ω : Type*} [PseudoMetricSpace E]
   ∀ ε : ℝ, 0 < ε → Tendsto
     (fun i => μ.real {ω | ε ≤ dist (X i ω) (Y i ω)}) l (𝓝 0)
 
-/-- **Metric Slutsky step.** A distributional limit can be transported across
-an asymptotically negligible distance. The bad-set estimate is
-`L*ε/2 + M*P(dist Y X ≥ ε/2)`, with the third term controlled by the given
-distributional limit. Second countability makes the pairwise distance and all
-splitting events measurable. -/
+/-- For a closed set F, we bound the probability that Y belongs to F by
+the probability that X lies within ε of F plus the outer measure of the
+event that their distance is at least ε. -/
+private theorem tendstoInDistribution_of_outer_distance
+    {ι E Ω' Ω'' : Type*} {m'' : MeasurableSpace Ω''} {μ'' : Measure Ω''}
+    [IsProbabilityMeasure μ''] {m' : MeasurableSpace Ω'} {μ' : Measure Ω'}
+    [IsProbabilityMeasure μ'] {mE : MeasurableSpace E} [PseudoMetricSpace E]
+    [BorelSpace E] {l : Filter ι} [l.IsCountablyGenerated]
+    {X : ι → Ω'' → E} (Y : ι → Ω'' → E) (Z : Ω' → E)
+    (hXZ : TendstoInDistribution X l Z (fun _ => μ'') μ')
+    (hXY : TendstoDistInMeasure μ'' Y X l)
+    (hX : ∀ i, AEMeasurable (X i) μ'')
+    (hY : ∀ i, AEMeasurable (Y i) μ'') :
+    TendstoInDistribution Y l Z (fun _ => μ'') μ' := by
+  refine ⟨hY, hXZ.aemeasurable_limit, ?_⟩
+  apply tendsto_of_forall_isClosed_limsup_le'
+  intro F hF
+  change limsup (fun i => (μ''.map (Y i)) F) l ≤ (μ'.map Z) F
+  have hlim := tendsto_measure_cthickening_of_isClosed (μ := μ'.map Z)
+    ⟨1, one_pos, measure_ne_top _ _⟩ hF
+  apply ge_of_tendsto (hlim.mono_left (nhdsWithin_le_nhds (s := Ioi 0)))
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  let G := Metric.cthickening ε F
+  have hG : IsClosed G := Metric.isClosed_cthickening
+  have hclosed : limsup (fun i => (μ''.map (X i)) G) l ≤ (μ'.map Z) G :=
+    ProbabilityMeasure.limsup_measure_closed_le_of_tendsto hXZ.tendsto hG
+  have herr : Tendsto (fun i => μ'' {ω | ε ≤ dist (Y i ω) (X i ω)}) l (𝓝 0) := by
+    have h := ENNReal.tendsto_ofReal (hXY ε hε)
+    rw [ENNReal.ofReal_zero] at h
+    exact h.congr (fun i => ofReal_measureReal (measure_ne_top _ _))
+  refine le_trans (limsup_le_limsup ?_)
+    ((ENNReal.limsup_add_of_right_tendsto_zero herr _).le.trans hclosed)
+  filter_upwards with i
+  simp only [Pi.add_apply, Measure.map_apply_of_aemeasurable (hY i) hF.measurableSet,
+    Measure.map_apply_of_aemeasurable (hX i) hG.measurableSet]
+  refine le_trans (measure_mono ?_) (measure_union_le _ _)
+  intro ω hω
+  by_cases h : ε ≤ dist (Y i ω) (X i ω)
+  · exact Or.inr h
+  · exact Or.inl (Metric.mem_cthickening_of_dist_le _ _ _ F hω
+      (by rw [dist_comm]; exact (lt_of_not_ge h).le))
+
+/-- Convergence under a negligible perturbation of two almost everywhere
+strongly measurable maps. -/
+theorem tendstoInDistribution_of_tendstoDistInMeasure_of_aestronglyMeasurable
+    {ι E Ω' Ω'' : Type*} {m'' : MeasurableSpace Ω''} {μ'' : Measure Ω''}
+    [IsProbabilityMeasure μ''] {m' : MeasurableSpace Ω'} {μ' : Measure Ω'}
+    [IsProbabilityMeasure μ'] {mE : MeasurableSpace E} [PseudoMetricSpace E]
+    [BorelSpace E] {l : Filter ι} [l.IsCountablyGenerated]
+    {X : ι → Ω'' → E} (Y : ι → Ω'' → E) (Z : Ω' → E)
+    (hXZ : TendstoInDistribution X l Z (fun _ => μ'') μ')
+    (hXY : TendstoDistInMeasure μ'' Y X l)
+    (hXstrong : ∀ i, AEStronglyMeasurable (X i) μ'')
+    (hYstrong : ∀ i, AEStronglyMeasurable (Y i) μ'') :
+    TendstoInDistribution Y l Z (fun _ => μ'') μ' := by
+  exact tendstoInDistribution_of_outer_distance Y Z hXZ hXY
+    (fun i => (hXstrong i).aemeasurable) (fun i => (hYstrong i).aemeasurable)
+
+/-- In a second-countable space we assume only almost everywhere measurability. -/
 theorem tendstoInDistribution_of_tendstoDistInMeasure
     {ι E Ω' Ω'' : Type*} {m'' : MeasurableSpace Ω''} {μ'' : Measure Ω''}
     [IsProbabilityMeasure μ''] {m' : MeasurableSpace Ω'} {μ' : Measure Ω'}
@@ -51,119 +93,7 @@ theorem tendstoInDistribution_of_tendstoDistInMeasure
     (hXY : TendstoDistInMeasure μ'' Y X l)
     (hY : ∀ i, AEMeasurable (Y i) μ'') :
     TendstoInDistribution Y l Z (fun _ => μ'') μ' := by
-  have hZ : AEMeasurable Z μ' := hXZ.aemeasurable_limit
-  have hX : ∀ i, AEMeasurable (X i) μ'' := hXZ.forall_aemeasurable
-  rcases isEmpty_or_nonempty E with hE | hE
-  · simp
-  let x₀ : E := hE.some
-  refine ⟨hY, hZ, ?_⟩
-  suffices ∀ (F : E → ℝ) (hF_bounded : ∃ (C : ℝ), ∀ x y, dist (F x) (F y) ≤ C)
-      (hF_lip : ∃ L, LipschitzWith L F),
-      Tendsto (fun n => ∫ ω, F ω ∂(μ''.map (Y n))) l
-        (𝓝 (∫ ω, F ω ∂(μ'.map Z))) by
-    rwa [tendsto_iff_forall_lipschitz_integral_tendsto]
-  rintro F ⟨M, hF_bounded⟩ ⟨L, hF_lip⟩
-  have hF_cont : Continuous F := hF_lip.continuous
-  obtain rfl | hL := eq_zero_or_pos L
-  · simp only [LipschitzWith.zero_iff] at hF_lip
-    have hconst (x : E) : F x = F x₀ := by
-      simpa using hF_lip x x₀
-    simp_rw [hconst]
-    simp only [integral_const, smul_eq_mul]
-    have h_probY (n : ι) : IsProbabilityMeasure (μ''.map (Y n)) :=
-      Measure.isProbabilityMeasure_map (hY n)
-    have h_probZ : IsProbabilityMeasure (μ'.map Z) :=
-      Measure.isProbabilityMeasure_map hZ
-    simpa using! (tendsto_const_nhds :
-      Tendsto (fun _ : ι => (μ'.map Z).real Set.univ • F x₀) l
-        (𝓝 ((μ'.map Z).real Set.univ • F x₀)))
-  · simp_rw [Metric.tendsto_nhds, Real.dist_eq]
-    suffices ∀ ε > 0, ∀ᶠ n in l,
-        |∫ ω, F ω ∂(μ''.map (Y n)) - ∫ ω, F ω ∂(μ'.map Z)| < L * ε by
-      intro ε hε
-      convert! this (ε / L) (by positivity)
-      field_simp
-    intro ε hε
-    have h_le n : |∫ ω, F ω ∂(μ''.map (Y n)) - ∫ ω, F ω ∂(μ'.map Z)|
-        ≤ L * (ε / 2) + M * μ''.real {ω | ε / 2 ≤ dist (Y n ω) (X n ω)}
-          + |∫ ω, F ω ∂(μ''.map (X n)) - ∫ ω, F ω ∂(μ'.map Z)| := by
-      refine (abs_sub_le (∫ ω, F ω ∂(μ''.map (Y n)))
-        (∫ ω, F ω ∂(μ''.map (X n))) (∫ ω, F ω ∂(μ'.map Z))).trans ?_
-      gcongr
-      have h_int_Y : Integrable (fun x => F (Y n x)) μ'' := by
-        refine Integrable.of_bound (by fun_prop) (‖F x₀‖ + M)
-          (ae_of_all _ fun a => ?_)
-        specialize hF_bounded (Y n a) x₀
-        rw [← sub_le_iff_le_add']
-        exact (abs_sub_abs_le_abs_sub (F (Y n a)) (F x₀)).trans hF_bounded
-      have h_int_X : Integrable (fun x => F (X n x)) μ'' := by
-        refine Integrable.of_bound (by fun_prop) (‖F x₀‖ + M)
-          (ae_of_all _ fun a => ?_)
-        specialize hF_bounded (X n a) x₀
-        rw [← sub_le_iff_le_add']
-        exact (abs_sub_abs_le_abs_sub (F (X n a)) (F x₀)).trans hF_bounded
-      have h_int_sub : Integrable (fun a => ‖F (Y n a) - F (X n a)‖) μ'' := by
-        rw [integrable_norm_iff (by fun_prop)]
-        exact h_int_Y.sub h_int_X
-      rw [integral_map (by fun_prop) (by fun_prop),
-        integral_map (by fun_prop) (by fun_prop), ← integral_sub h_int_Y h_int_X,
-        ← Real.norm_eq_abs]
-      calc
-        ‖∫ a, F (Y n a) - F (X n a) ∂μ''‖
-            ≤ ∫ a, ‖F (Y n a) - F (X n a)‖ ∂μ'' :=
-          norm_integral_le_integral_norm _
-        _ = ∫ a in {x | dist (Y n x) (X n x) < ε / 2},
-              ‖F (Y n a) - F (X n a)‖ ∂μ''
-            + ∫ a in {x | ε / 2 ≤ dist (Y n x) (X n x)},
-              ‖F (Y n a) - F (X n a)‖ ∂μ'' := by
-          symm
-          simp_rw [← not_lt]
-          refine integral_add_compl₀ ?_ h_int_sub
-          exact nullMeasurableSet_lt (by fun_prop) (by fun_prop)
-        _ ≤ ∫ _a in {x | dist (Y n x) (X n x) < ε / 2}, L * (ε / 2) ∂μ''
-            + ∫ _a in {x | ε / 2 ≤ dist (Y n x) (X n x)}, M ∂μ'' := by
-          gcongr ?_ + ?_
-          · refine setIntegral_mono_on₀ h_int_sub.integrableOn integrableOn_const
-              ?_ ?_
-            · exact nullMeasurableSet_lt (by fun_prop) (by fun_prop)
-            · intro a ha
-              rw [Real.norm_eq_abs, ← Real.dist_eq]
-              exact (hF_lip.dist_le_mul _ _).trans
-                (mul_le_mul_of_nonneg_left ha.le (by positivity))
-          · refine setIntegral_mono h_int_sub.integrableOn integrableOn_const
-              fun a => ?_
-            rw [← dist_eq_norm]
-            convert! hF_bounded (Y n a) (X n a) using 1
-        _ = L * (ε / 2) * μ''.real {x | dist (Y n x) (X n x) < ε / 2}
-            + M * μ''.real {ω | ε / 2 ≤ dist (Y n ω) (X n ω)} := by
-          simp only [integral_const, MeasurableSet.univ, measureReal_restrict_apply,
-            Set.univ_inter, smul_eq_mul]
-          ring
-        _ ≤ L * (ε / 2) + M * μ''.real {ω | ε / 2 ≤ dist (Y n ω) (X n ω)} := by
-          rw [mul_assoc]
-          gcongr
-          grw [measureReal_le_one, mul_one]
-    have h_tendsto : Tendsto
-        (fun n => L * (ε / 2)
-          + M * μ''.real {ω | ε / 2 ≤ dist (Y n ω) (X n ω)}
-          + |∫ ω, F ω ∂(μ''.map (X n)) - ∫ ω, F ω ∂(μ'.map Z)|) l
-        (𝓝 (L * ε / 2)) := by
-      suffices Tendsto
-          (fun n => L * (ε / 2)
-            + M * μ''.real {ω | ε / 2 ≤ dist (Y n ω) (X n ω)}
-            + |∫ ω, F ω ∂(μ''.map (X n)) - ∫ ω, F ω ∂(μ'.map Z)|) l
-          (𝓝 (L * ε / 2 + M * 0 + 0)) by simpa
-      refine (Tendsto.add ?_ (Tendsto.const_mul _ ?_)).add ?_
-      · rw [mul_div_assoc]
-        exact tendsto_const_nhds
-      · exact hXY (ε / 2) (by positivity)
-      · replace hXZ := hXZ.tendsto
-        simp_rw [tendsto_iff_forall_lipschitz_integral_tendsto] at hXZ
-        simpa [tendsto_iff_dist_tendsto_zero] using!
-          hXZ F ⟨M, hF_bounded⟩ ⟨L, hF_lip⟩
-    have h_lt : L * ε / 2 < L * ε := half_lt_self (by positivity)
-    filter_upwards [h_tendsto.eventually_lt_const h_lt] with n hn using
-      (h_le n).trans_lt hn
+  exact tendstoInDistribution_of_outer_distance Y Z hXZ hXY hXZ.forall_aemeasurable hY
 
 end MeasureTheory
 
@@ -199,9 +129,7 @@ lemma j1Dist_le_one {U : ℝ≥0} {E : Type*} [PseudoEMetricSpace E]
   simpa only [j1Dist, ENNReal.toReal_one] using
     ENNReal.toReal_mono (by simp : (1 : ℝ≥0∞) ≠ ∞) (j1EDist_le_one x y)
 
-/-- Remove a uniformly negligible bounded-`J₁` correction from a corrected
-path convergence premise. `Y` is deliberately arbitrary here; the following
-square-ice corollary instantiates it with the literal scaled path. -/
+/-- Metric convergence in probability for the bounded Skorokhod distance. -/
 theorem tendstoInDistribution_j1_of_tendstoDistInMeasure
     {ι E Ω' Ω'' : Type*} {U : ℝ≥0} [PseudoMetricSpace E]
     [MeasurableSpace E] [BorelSpace E]
@@ -226,12 +154,7 @@ theorem tendstoInDistribution_j1_of_tendstoDistInMeasure
     {ω | ε ≤ (j1EDist (Y i ω) (X i ω)).toReal}) l (𝓝 0)
   exact hXY ε hε
 
-/-- **Conditional quenched corrector removal on one bounded horizon.**
-If corrected paths have the Brownian limit and their actual `J₁` distance to
-the literal scaled square-ice paths vanishes in quenched probability, then
-those literal paths have the same limit. The paper's spatial scale and
-physical-time acceleration are unchanged. Second countability is an explicit
-topological premise, not inferred from covariance or path convergence. -/
+/-- We transfer the limit of the corrected paths to the rescaled walk. -/
 theorem tendstoInDistribution_scaledSquareIcePath_of_corrected
     {Ω' : Type*} {U : ℝ≥0}
     {m' : MeasurableSpace Ω'} {μ' : Measure Ω'} [IsProbabilityMeasure μ']
@@ -278,9 +201,7 @@ lemma j1Dist_le_identityPathDist {U : ℝ≥0} {E : Type*} [PseudoEMetricSpace E
     j1EDist x y ≤ distortion x y (OrderIso.refl _) := iInf_le _ _
     _ = pathDistortion x y (OrderIso.refl _) := by simp [distortion, timeDistortion]
 
-/-- Identity-time uniform path correction is sufficient in the preceding
-square-ice theorem; no time-change estimate is required from the corrector
-bound itself. -/
+/-- We bound the Skorokhod distance by taking the identity time change. -/
 theorem tendstoInDistribution_scaledSquareIcePath_of_identityCorrection
     {Ω' : Type*} {U : ℝ≥0}
     {m' : MeasurableSpace Ω'} {μ' : Measure Ω'} [IsProbabilityMeasure μ']
@@ -312,12 +233,7 @@ theorem tendstoInDistribution_scaledSquareIcePath_of_identityCorrection
     (scaledSquareIcePath U T (paperSpatialScale sbar T) start z) (X T z) at hz
   exact hz.trans (j1Dist_le_identityPathDist _ _)
 
-/-- **All-horizons conditional quenched corrector removal.** The conclusion is
-literally the root's `QuenchedLocalJ1Convergence`. The remaining corrected
-whole-path Brownian premise is precisely where a Whitt FCLT application must
-still supply both relative compactness/tightness and covariance/bracket
-identification. This theorem supplies neither, and says nothing about the
-annealed limit or normalized-covariance conjuncts of `qip`. -/
+/-- We remove the corrector on every bounded interval. -/
 theorem quenchedLocalJ1Convergence_of_identityCorrection
     (D : StationaryModel) (sbar : ℝ → ℝ) (M : StandardPlanarBrownianModel)
     (ω : Environment) (start : Lattice)

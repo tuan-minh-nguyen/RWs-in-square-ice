@@ -1,12 +1,8 @@
 /-
-Tauberian assembly for the genuine full-plane annealed second moment.
-
-The probabilistic inputs are those proved in `FullPlaneContinuousMoments`;
-no finite-torus moment or replacement path process occurs here.  The response
-layer uses the actual local drift and generator through `ActualMassiveResponse`.
-The two analytic statements still missing from the development are kept as
-explicit hypotheses: the path-Laplace/operator-Green--Kubo identity, and the
-small-mass response logarithmic bounds.  Neither is asserted by this file.
+We pass from logarithmic bounds on the Laplace transform of the annealed
+second moment to bounds in time. We state the Green–Kubo identity here
+and prove it in `NonzeroTiltTimeHessian`. The small-mass estimates on
+the response enter separately.
 -/
 import SquareIce.Probability.Walk.ContinuousMoments
 import SquareIce.InfiniteVolume.ActualMassiveResponse
@@ -157,10 +153,8 @@ theorem mainMomentStatement_fullPlane_of_laplaceLogBounds
   exact mainMomentStatement_of_separate_constants
     (fullPlaneAnnealedSecondMoment D start) hC hK hlam0 hlam0_half hLaplace hTime
 
-/-- The still-missing nonzero-tilt time-moment bridge, stated with the actual
-full-plane Laplace transform on the left and the existing genuine operator
-characteristic on the right.  No such identity is assumed elsewhere in this
-file. -/
+/-- The identity between the Laplace transform of the second moment and
+the second derivatives of the characteristic function at zero tilt. -/
 def FullPlaneLaplaceGreenKuboIdentity
     (D : StationaryModel) (start : Lattice) : Prop :=
   ∀ lambda : ℝ, 0 < lambda →
@@ -171,10 +165,8 @@ def FullPlaneLaplaceGreenKuboIdentity
         (FiniteGreenKubo.operatorExpectation D.expectation D.one)
         (lambda : ℂ) D.G D.B D.C (Function.update 0 i t)) 0)
 
-/-- Precisely the remaining small-mass trace hypothesis after the accepted
-actual massive-response/Green--Kubo identity.  At symmetric coefficient one
-and `m = 2*lambda`, `D.massiveResponse hlambda (D.phi i)` is exactly the
-paper's `R_{1,i}(m)`, since `F_i = -2*Phi_i`. -/
+/-- At symmetric coefficient one and mass `m = 2 * lambda`, we bound the
+trace of the massive response above and below on the same scale. -/
 def SmallMassMassiveResponseLogBounds
     (D : StationaryModel) (C lam0 : ℝ) : Prop :=
   ∀ lambda : ℝ, ∀ hlambda : 0 < lambda, lambda ≤ lam0 →
@@ -183,8 +175,7 @@ def SmallMassMassiveResponseLogBounds
       2 + ∑ i : Axis, D.massiveResponse hlambda (D.phi i) ≤
         C * Real.sqrt (Real.log lambda⁻¹)
 
-/-- Under only the explicitly named path/operator identity, the scaled actual
-Laplace moment is the real massive-response trace. -/
+/-- We take the real part of the Green–Kubo identity. -/
 theorem fullPlane_scaledLaplace_eq_massiveResponse_trace
     (D : StationaryModel) (start : Lattice)
     (hbridge : FullPlaneLaplaceGreenKuboIdentity D start)
@@ -200,8 +191,7 @@ theorem fullPlane_scaledLaplace_eq_massiveResponse_trace
   rw [hreal] at h
   exact h.trans (D.greenKubo_re_eq_massiveResponse_trace hlambda)
 
-/-- Reduction of the actual Laplace bounds to the two precisely separated
-missing ingredients: the time/operator bridge and small-mass response bounds. -/
+/-- We transfer the bounds on the response to the Laplace transform. -/
 theorem laplaceLogBounds_fullPlane_of_massiveResponse
     (D : StationaryModel) (start : Lattice) {C lam0 : ℝ}
     (hbridge : FullPlaneLaplaceGreenKuboIdentity D start)
@@ -211,9 +201,8 @@ theorem laplaceLogBounds_fullPlane_of_massiveResponse
   rw [fullPlane_scaledLaplace_eq_massiveResponse_trace D start hbridge hlambda]
   exact hresponse lambda hlambda hsmall
 
-/-- Strongest assembled form: the full actual moment statement follows from
-exactly the named path/Green--Kubo identity and small-mass response estimates.
-This theorem proves neither missing ingredient and constructs no Gibbs law. -/
+/-- Using the Green–Kubo identity and the small-mass bounds, we obtain
+the estimates for the second moment. -/
 theorem mainMomentStatement_fullPlane_of_massiveResponse
     (D : StationaryModel) (start : Lattice) {C lam0 : ℝ}
     (hC : 1 < C) (hlam0 : 0 < lam0) (hlam0_half : lam0 ≤ (1 / 2 : ℝ))

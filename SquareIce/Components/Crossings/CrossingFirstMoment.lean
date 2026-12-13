@@ -219,13 +219,14 @@ def LeftBoundaryPlusBranching {Ω : Type*} [Fintype Ω]
   HasPlusBranching (fun ω (u : {u // u ∈ eastLeftBoundary x n}) =>
     EvenFace u.1 → evenSpin (h ω) u.1 = 1) k
 
-/-- First nontrivial actual crossing bound, with the finite-energy input explicit. -/
-theorem expect_alternating_le_one_sub_inv_pow
+/-- We bound the probability of any event excluded by an all-plus left boundary. -/
+theorem expect_le_of_leftBoundaryAllPlus
     {Ω : Type*} [Fintype Ω] [Nonempty Ω]
-    (h : Ω → ℤ × ℤ → ℤ) (x : ℤ × ℤ) (n m k : ℕ) (hm : 1 ≤ m)
-    (hbranch : LeftBoundaryPlusBranching h x n k) :
-    (𝔼 ω : Ω, if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
-      then (1 : ℝ) else 0) ≤ 1 - ((k : ℝ) ^ (48 * n + 1))⁻¹ := by
+    {h : Ω → ℤ × ℤ → ℤ} {x : ℤ × ℤ} {n k : ℕ}
+    (hbranch : LeftBoundaryPlusBranching h x n k)
+    (A : Ω → Prop) [DecidablePred A]
+    (hexcl : ∀ ω, LeftBoundaryAllPlus (h ω) x n → ¬ A ω) :
+    (𝔼 ω : Ω, if A ω then (1 : ℝ) else 0) ≤ 1 - ((k : ℝ) ^ (48 * n + 1))⁻¹ := by
   have hb := inv_pow_le_expect_allPlus hbranch
   have hcard : Fintype.card {u // u ∈ eastLeftBoundary x n} = 48 * n + 1 := by
     rw [Fintype.card_coe, card_eastLeftBoundary]
@@ -235,34 +236,28 @@ theorem expect_alternating_le_one_sub_inv_pow
     calc
       (((k : ℝ) ^ (48 * n + 1))⁻¹) ≤ _ := hb
       _ = _ := expect_ite_decidable_congr _ _ _ _ _
-  have hpoint (ω : Ω) :
-      (if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
-        then (1 : ℝ) else 0) +
-      (if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0) ≤ 1 := by
-    by_cases hA : AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
-    · have hnB : ¬ LeftBoundaryAllPlus (h ω) x n := by
-        intro hB
-        exact not_alternating_of_leftBoundaryAllPlus hB hm hA
-      rw [if_pos hA, if_neg hnB]
-      norm_num
-    · by_cases hB : LeftBoundaryAllPlus (h ω) x n
-      · rw [if_neg hA, if_pos hB]
-        norm_num
-      · rw [if_neg hA, if_neg hB]
-        norm_num
-  have hsum :
-      (𝔼 ω : Ω, if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
-        then (1 : ℝ) else 0) +
-      (𝔼 ω : Ω, if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0) ≤ 1 := by
-    calc
-      _ = (𝔼 ω : Ω, (
-          (if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
-            then (1 : ℝ) else 0) +
-          (if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0))) :=
-        (Finset.expect_add_distrib Finset.univ _ _).symm
-      _ ≤ (𝔼 _ω : Ω, (1 : ℝ)) := Finset.expect_le_expect (fun ω _hω => hpoint ω)
-      _ = 1 := Fintype.expect_const _
-  linarith
+  apply le_sub_iff_add_le.mpr
+  refine (add_le_add le_rfl hb).trans ?_
+  rw [← Finset.expect_add_distrib]
+  calc
+    _ ≤ (𝔼 _ω : Ω, (1 : ℝ)) := by
+      apply Finset.expect_le_expect
+      intro ω _
+      by_cases hp : LeftBoundaryAllPlus (h ω) x n
+      · simp [hp, hexcl ω hp]
+      · by_cases hA : A ω <;> simp [hp, hA]
+    _ = 1 := Fintype.expect_const _
+
+/-- First nontrivial actual crossing bound, with the finite-energy input explicit. -/
+theorem expect_alternating_le_one_sub_inv_pow
+    {Ω : Type*} [Fintype Ω] [Nonempty Ω]
+    (h : Ω → ℤ × ℤ → ℤ) (x : ℤ × ℤ) (n m k : ℕ) (hm : 1 ≤ m)
+    (hbranch : LeftBoundaryPlusBranching h x n k) :
+    (𝔼 ω : Ω, if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
+      then (1 : ℝ) else 0) ≤ 1 - ((k : ℝ) ^ (48 * n + 1))⁻¹ := by
+  exact expect_le_of_leftBoundaryAllPlus hbranch
+    (fun ω => AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m))
+    (fun _ hp => not_alternating_of_leftBoundaryAllPlus hp hm)
 
 /-- The certified first-pair probability bound is strictly smaller than one. -/
 theorem expect_alternating_lt_one
@@ -272,11 +267,8 @@ theorem expect_alternating_lt_one
     (𝔼 ω : Ω, if AlternatingEastCrossingCountAtLeast (h ω) x n (2 * m)
       then (1 : ℝ) else 0) < 1 := by
   have hbound := expect_alternating_le_one_sub_inv_pow h x n m k hm hbranch
-  have hkR : (1 : ℝ) < k := by exact_mod_cast (show 1 < k by omega)
-  have hpow : (1 : ℝ) < (k : ℝ) ^ (48 * n + 1) := one_lt_pow₀ hkR (by omega)
-  have hinvpos : 0 < ((k : ℝ) ^ (48 * n + 1))⁻¹ :=
-    inv_pos.mpr (zero_lt_one.trans hpow)
-  linarith
+  have hkR : 0 < (k : ℝ) := by exact_mod_cast (show 0 < k by omega)
+  exact hbound.trans_lt (sub_lt_self _ (by positivity))
 
 end
 

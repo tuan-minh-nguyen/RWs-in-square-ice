@@ -42,16 +42,11 @@ open TorusLimit
 
 noncomputable section
 
-private lemma fair_e0_norm : ‖(e0 : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-  rw [EuclideanSpace.norm_eq]
-  simp [AEObservableResponse.e0, Fin.sum_univ_two]
-
-private lemma fairPhase_integral_eq_two_sector_average (f : Phase → ℝ) :
-    (∫ σ, f σ ∂phaseLaw) = (f 0 + f 1) / 2 := by
-  rw [phaseLaw, PMF.integral_eq_sum]
-  rw [show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]
-  simp [PMF.uniformOfFintype_apply, Finset.sum_insert, Finset.mem_singleton]
-  ring
+lemma nativeAxis_norm_sq (i : Fin 2) :
+    ‖![AEObservableResponse.e0, AEObservableResponse.e1] i‖ ^ 2 = 1 := by
+  fin_cases i <;>
+    simp [EuclideanSpace.norm_eq, AEObservableResponse.e0,
+      AEObservableResponse.e1, Fin.sum_univ_two]
 
 /-- Nonnegativity of the actual fair-phase quadratic response. -/
 theorem fairCentreResponse_quadratic_nonneg {D : StationaryModel} {ι : Type*}
@@ -60,7 +55,7 @@ theorem fairCentreResponse_quadratic_nonneg {D : StationaryModel} {ι : Type*}
     0 ≤ fairCentreResponse B hN ν hν P P := by
   have h0 := AEMeanCell.phaseCentreResponse_quadratic_nonneg D.π B 0 hN ν hν P
   have h1 := AEMeanCell.phaseCentreResponse_quadratic_nonneg D.π B 1 hN ν hν P
-  simp only [fairCentreResponse, fairPhase_integral_eq_two_sector_average]
+  simp only [fairCentreResponse, phase_integral_eq_two_sector_average]
   change 0 ≤ (phaseCentreResponse D.π B 0 hN ν hν P P +
     phaseCentreResponse D.π B 1 hN ν hν P P) / 2
   linarith
@@ -73,7 +68,7 @@ theorem fairCentreResponse_zeroTrial_qq_le {D : StationaryModel} {ι : Type*}
   let _ := D.probability
   have h0 := AEMeanCell.phaseCentreResponse_zeroTrial_qq_le D.π B 0 hN ν hν q
   have h1 := AEMeanCell.phaseCentreResponse_zeroTrial_qq_le D.π B 1 hN ν hν q
-  simp only [fairCentreResponse, fairPhase_integral_eq_two_sector_average]
+  simp only [fairCentreResponse, phase_integral_eq_two_sector_average]
   change (phaseCentreResponse D.π B 0 hN ν hν (pair 0 q) (pair 0 q) +
     phaseCentreResponse D.π B 1 hN ν hν (pair 0 q) (pair 0 q)) / 2 ≤ _
   linarith
@@ -87,7 +82,7 @@ theorem fairCentreResponse_young {D : StationaryModel} {ι : Type*}
   let _ := D.probability
   have h0 := AEMeanCell.phaseCentreResponse_young D.π B 0 hN ν hν P Q
   have h1 := AEMeanCell.phaseCentreResponse_young D.π B 1 hN ν hν P Q
-  simp only [fairCentreResponse, fairPhase_integral_eq_two_sector_average]
+  simp only [fairCentreResponse, phase_integral_eq_two_sector_average]
   change 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) Q) ≤
     (phaseCentreResponse D.π B 0 hN ν hν P P +
       phaseCentreResponse D.π B 1 hN ν hν P P) / 2 +
@@ -101,36 +96,13 @@ theorem one_le_fairCentreResponse_pp00_mul_qq00 {D : StationaryModel} {ι : Type
     (ν : ℝ) (hν : 0 < ν) :
     1 ≤ fairCentreResponse B hN ν hν (pair e0 0) (pair e0 0) *
       fairCentreResponse B hN ν hν (pair 0 e0) (pair 0 e0) := by
-  let P : Datum2 := pair e0 0
-  let Q : Datum2 := pair 0 e0
-  let a := fairCentreResponse B hN ν hν P P
-  let b := fairCentreResponse B hN ν hν Q Q
-  have ha : 0 ≤ a := fairCentreResponse_quadratic_nonneg B hN ν hν P
-  have hb : 0 ≤ b := fairCentreResponse_quadratic_nonneg B hN ν hν Q
-  have hyoung (t : ℝ) : 2 * t ≤ a + t ^ 2 * b := by
-    have hy := fairCentreResponse_young B hN ν hν P (t • Q)
-    have hleft : 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) (t • Q)) =
-        2 * t := by
-      dsimp only [P, Q]
-      rw [map_smul, real_inner_smul_right]
-      simp [fair_e0_norm]
-    have hscale : fairCentreResponse B hN ν hν (t • Q) (t • Q) = t ^ 2 * b := by
-      have hlinear_left (R S : Datum2) :
-          fairCentreResponse B hN ν hν (t • R) S =
-            t * fairCentreResponse B hN ν hν R S := by
-        unfold fairCentreResponse centreResponse
-        simp_rw [real_inner_smul_left, integral_const_mul]
-      have hlinear_right (R S : Datum2) :
-          fairCentreResponse B hN ν hν R (t • S) =
-            t * fairCentreResponse B hN ν hν R S := by
-        unfold fairCentreResponse centreResponse
-        simp_rw [map_smul, real_inner_smul_right, integral_const_mul]
-      dsimp only [Q, b]
-      rw [hlinear_left, hlinear_right]
-      ring
-    rw [hleft, hscale] at hy
-    exact hy
-  exact CelisoDuality.one_le_mul_of_nonneg_of_young_family ha hb hyoung
+  refine CelisoDuality.one_le_mul_of_response_young
+    (fairCentreResponse B hN ν hν)
+    (fairCentreResponse_young B hN ν hν) ?_
+  intro t Q
+  unfold fairCentreResponse centreResponse
+  simp_rw [real_inner_smul_left, map_smul, real_inner_smul_right, integral_const_mul]
+  ring
 
 private lemma phase_pp00_eq_phase_pp11 {D : StationaryModel}
     (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
@@ -171,7 +143,7 @@ theorem fairCentreResponse_pp00_eq_ppFairScalar {D : StationaryModel}
       ppFairScalar B hN ν hν := by
   have h0 := phase_pp00_eq_phase_pp11 B hs hreflect htrans 0 hN ν hν
   have h1 := phase_pp00_eq_phase_pp11 B hs hreflect htrans 1 hN ν hν
-  simp only [fairCentreResponse, ppFairScalar, fairPhase_integral_eq_two_sector_average]
+  simp only [fairCentreResponse, ppFairScalar, phase_integral_eq_two_sector_average]
   rw [h0, h1]
   ring
 
@@ -186,7 +158,7 @@ theorem fairCentreResponse_qq00_eq_qqFairScalar {D : StationaryModel}
       qqFairScalar B hN ν hν := by
   have h0 := phase_qq00_eq_phase_qq11 B hs hreflect htrans 1 hN ν hν
   have h1 := phase_qq00_eq_phase_qq11 B hs hreflect htrans 0 hN ν hν
-  simp only [fairCentreResponse, qqFairScalar, fairPhase_integral_eq_two_sector_average]
+  simp only [fairCentreResponse, qqFairScalar, phase_integral_eq_two_sector_average]
   rw [h0, h1]
   ring
 
@@ -248,19 +220,27 @@ theorem fairSbar_pos {D : StationaryModel} {ι : Type*}
     0 < fairSbar B hN ν hν := by
   exact inv_pos.mpr (qqFairScalar_pos B hreflect htrans hN ν hν)
 
-/-- The actual zero trial gives `ν ≤ fairSbar`. -/
-theorem nu_le_fairSbar {D : StationaryModel}
-    (B : AEActualBandData D OddFaceIndex) (hs : B.IsSeedSaturated)
+/-- We apply the zero trial on both axes before averaging. -/
+theorem nu_le_fairSbar {D : StationaryModel} {ι : Type*}
+    (B : AEActualBandData D ι)
     (hreflect : MeasurePreserving reflectEnvironment D.π D.π)
     (htrans : MeasurePreserving transposeEnvironment D.π D.π)
     {N : ℕ} (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) :
     ν ≤ fairSbar B hN ν hν := by
   have hbpos := qqFairScalar_pos B hreflect htrans hN ν hν
-  have hb := fairCentreResponse_zeroTrial_qq_le B hN ν hν e0
-  rw [fairCentreResponse_qq00_eq_qqFairScalar B hs hreflect htrans hN ν hν] at hb
-  have hb' : qqFairScalar B hN ν hν ≤ ν⁻¹ := by simpa [fair_e0_norm] using hb
-  have hi := (inv_le_inv₀ (inv_pos.mpr hν) hbpos).mpr hb'
-  simpa [fairSbar] using hi
+  have h0 := fairCentreResponse_zeroTrial_qq_le B hN ν hν AEObservableResponse.e0
+  have h1 := fairCentreResponse_zeroTrial_qq_le B hN ν hν AEObservableResponse.e1
+  have hn0 : ‖AEObservableResponse.e0‖ ^ 2 = 1 := by
+    simpa using nativeAxis_norm_sq 0
+  have hn1 : ‖AEObservableResponse.e1‖ ^ 2 = 1 := by
+    simpa using nativeAxis_norm_sq 1
+  rw [hn0, mul_one] at h0
+  rw [hn1, mul_one] at h1
+  have hb : qqFairScalar B hN ν hν ≤ ν⁻¹ := by
+    unfold qqFairScalar
+    linarith
+  have hi := (inv_le_inv₀ (inv_pos.mpr hν) hbpos).mpr hb
+  simpa only [fairSbar, inv_inv] using hi
 
 /-- The fair potential coefficient has exactly the manuscript's
 `sbar*(1+d/2)` normalization. -/
@@ -341,7 +321,7 @@ private lemma fairPPBlock_eq_ppFairScalar {D : StationaryModel}
   rw [← h00]
   simp only [fairNormalizedMeanCellPPBlock, fairNormalizedMeanCellMatrix,
     fairCentreResponse, Matrix.smul_apply, smul_eq_mul,
-    fairPhase_integral_eq_two_sector_average]
+    phase_integral_eq_two_sector_average]
   rw [phase_native_ppEntry B hs hreflect htrans 0 hN ν hν i j,
     phase_native_ppEntry B hs hreflect htrans 1 hN ν hν i j]
   ring
@@ -360,7 +340,7 @@ private lemma fairQQBlock_eq_qqFairScalar {D : StationaryModel}
   rw [← h00]
   simp only [fairNormalizedMeanCellQQBlock, fairNormalizedMeanCellMatrix,
     fairCentreResponse, Matrix.smul_apply, smul_eq_mul,
-    fairPhase_integral_eq_two_sector_average]
+    phase_integral_eq_two_sector_average]
   rw [phase_native_qqEntry B hs hreflect htrans 0 hN ν hν i j,
     phase_native_qqEntry B hs hreflect htrans 1 hN ν hν i j]
   ring
@@ -380,7 +360,7 @@ private lemma fairMatrix_pq_zero {D : StationaryModel} {ι : Type*}
   change centreResponse D.π (phaseObservable B 1) hN ν hν
     (nativeMeanCellBasis (Sum.inl i)) (nativeMeanCellBasis (Sum.inr j)) = 0 at h1
   simp only [fairNormalizedMeanCellMatrix, fairCentreResponse,
-    fairPhase_integral_eq_two_sector_average]
+    phase_integral_eq_two_sector_average]
   rw [h0, h1]
   ring
 
@@ -399,7 +379,7 @@ private lemma fairMatrix_qp_zero {D : StationaryModel} {ι : Type*}
   change centreResponse D.π (phaseObservable B 1) hN ν hν
     (nativeMeanCellBasis (Sum.inr i)) (nativeMeanCellBasis (Sum.inl j)) = 0 at h1
   simp only [fairNormalizedMeanCellMatrix, fairCentreResponse,
-    fairPhase_integral_eq_two_sector_average]
+    phase_integral_eq_two_sector_average]
   rw [h0, h1]
   ring
 
@@ -440,7 +420,7 @@ theorem fairNormalizedMeanCellMatrix_celiso_of_isSeedSaturated {D : StationaryMo
       fixedBandCelisoDiagonal (fairSbar B hN ν hν) (fairDefect B hN ν hν) := by
   have hd := fairDefect_nonneg B hs hreflect htrans hN ν hν
   have hb := qqFairScalar_pos B hreflect htrans hN ν hν
-  have hsbar := nu_le_fairSbar B hs hreflect htrans hN ν hν
+  have hsbar := nu_le_fairSbar B hreflect htrans hN ν hν
   have ha := ppFairScalar_eq_fairSbar_mul B hreflect htrans hN ν hν
   have hpp : fairNormalizedMeanCellPPBlock B hN ν hν =
       (fairSbar B hN ν hν * (1 + fairDefect B hN ν hν / 2)) •

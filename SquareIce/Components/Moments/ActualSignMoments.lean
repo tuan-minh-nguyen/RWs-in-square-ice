@@ -106,9 +106,8 @@ open SquareIce FiniteSignAction
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {seeds : ι → ℤ × ℤ}
 
-/-- The Boolean sign produced by the component-flip action is not an extra
-random label: its real Rademacher representative is the actual odd spin of
-the normalized height at the marked seed. -/
+omit [Fintype ι] in
+/-- The Rademacher variable is the odd spin at the marked face. -/
 lemma cast_sign_eq_componentSpin (E : HeightEnsemble seeds)
     (h : E.Config) (i : ι) :
     (E.sign h i : ℝ) = ComponentSigns.spin (E.signData.sign h i) := by
@@ -124,6 +123,7 @@ def actualSpinBand (E : HeightEnsemble seeds) (s : Finset ι)
     (a : ι → ℝ) (h : E.Config) : ℝ :=
   ∑ i ∈ s, a i * (E.sign h i : ℝ)
 
+omit [Fintype ι] in
 lemma actualSpinBand_eq_band (E : HeightEnsemble seeds)
     (s : Finset ι) (a : ι → ℝ) (h : E.Config) :
     E.actualSpinBand s a h = ComponentSigns.band s a (E.signData.sign h) := by

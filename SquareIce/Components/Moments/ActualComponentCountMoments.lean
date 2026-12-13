@@ -3,7 +3,6 @@ import SquareIce.Components.Heights.ActualFullPlaneComponentStatistics
 /-! # Moments of the actual count from almost-sure crossing domination -/
 
 set_option warningAsError true
-set_option maxHeartbeats 800000
 
 open scoped ENNReal
 open MeasureTheory Set
@@ -71,32 +70,104 @@ theorem measure_sourceSameScaleCount_ge_le_exp (D : StationaryModel)
   exact (countData D E).measure_count_ge_le_exp x ht m
 
 
-/-- The tail constants are common to all roots and scales. -/
-private def sameScaleCountTail (D : StationaryModel)
+/-- For all counts with a common exponential tail we take the same
+coefficient in the factorial moment bound. -/
+private theorem moments_of_tail {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] (T : NatExponentialTail Ω μ)
+    (N : Ω → ℕ) (hm : Measurable N)
+    (ht : ∀ m : ℕ, μ {ω | m ≤ N ω} ≤ ENNReal.ofReal (T.C * Real.exp (-T.c * (m : ℝ))))
+    (p : ℕ) :
+    Integrable (fun ω => (N ω : ℝ) ^ p) μ ∧
+      (∫ ω, (N ω : ℝ) ^ p ∂μ) ≤ (p.factorial : ℝ) / (T.c / 2) ^ p * T.exponentialMomentBound := by
+  let X : NatExponentialTail Ω μ := { T with N := N, measurable_N := hm, tail := ht }
+  exact ⟨X.integrable_moment p, X.integral_moment_le p⟩
+
+private theorem count_moments (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
-    (hcross : AEInterface D E) (x : Lattice) {t : ℝ} (ht : 1 ≤ t) :
-    NatExponentialTail Environment D.π where
-  N := fun ω => sourceSameScaleCount (normalizedHeight ω) x t
-  measurable_N := measurable_sourceSameScaleCount x t
-  C := (countData D E).uniformTailPrefactor
-  c := (countData D E).countRate
-  C_pos := (countData D E).uniformTailPrefactor_pos
-  c_pos := (countData D E).countRate_pos
-  tail := measure_sourceSameScaleCount_ge_le_exp D E hcross x ht
+    (hcross : AEInterface D E) :
+    ∃ A c : ℝ, 0 < A ∧ 0 < c ∧ ∀ (x : Lattice) (t : ℝ), 1 ≤ t → ∀ p : ℕ,
+      Integrable (fun ω => (sourceSameScaleCount (normalizedHeight ω) x t : ℝ) ^ p) D.π ∧
+      (∫ ω, (sourceSameScaleCount (normalizedHeight ω) x t : ℝ) ^ p ∂D.π) ≤
+        (p.factorial : ℝ) / c ^ p * A := by
+  let T : NatExponentialTail Environment D.π := {
+    N := fun ω => sourceSameScaleCount (normalizedHeight ω) 0 1
+    measurable_N := measurable_sourceSameScaleCount 0 1
+    C := (countData D E).uniformTailPrefactor
+    c := (countData D E).countRate
+    C_pos := (countData D E).uniformTailPrefactor_pos
+    c_pos := (countData D E).countRate_pos
+    tail := measure_sourceSameScaleCount_ge_le_exp D E hcross 0 le_rfl }
+  exact ⟨T.exponentialMomentBound, T.c / 2, T.exponentialMomentBound_pos, half_pos T.c_pos,
+    fun x t ht => moments_of_tail T _ (measurable_sourceSameScaleCount x t)
+      (measure_sourceSameScaleCount_ge_le_exp D E hcross x ht)⟩
 
 theorem exists_uniform_sourceSameScaleCount_momentBound (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hcross : AEInterface D E) (p : ℕ) :
     ∃ Cp : ℝ, 0 < Cp ∧ ∀ (x : Lattice) (t : ℝ), 1 ≤ t →
       (∫ ω, (sourceSameScaleCount (normalizedHeight ω) x t : ℝ)^p ∂D.π) ≤ Cp := by
-  let T := sameScaleCountTail D E hcross 0 (le_rfl : (1 : ℝ) ≤ 1)
-  refine ⟨T.momentBound p, T.momentBound_pos p, ?_⟩
-  intro x t ht
-  let X := sameScaleCountTail D E hcross x ht
-  have he : X.momentBound p = T.momentBound p := rfl
-  have hx := X.integral_moment_le p
-  rw [he] at hx
-  exact hx
+  obtain ⟨A, c, hA, hc, h⟩ := count_moments D E hcross
+  exact ⟨(p.factorial : ℝ) / c ^ p * A, by positivity, fun x t ht => (h x t ht p).2⟩
+
+/-- We dominate each power by an integrable function. At scale zero
+we take the constant $36^p$, and at the other scales we take the
+$p$-th power of four times the component count. -/
+private theorem dyadicEnergy_moments (D : StationaryModel)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : AEInterface D E) :
+    ∃ A B : ℝ, 0 < A ∧ 1 ≤ B ∧ ∀ (p : ℕ) (x : Lattice) (j : ℕ),
+      Integrable (fun ω => (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p) D.π ∧
+      (∫ ω, (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p ∂D.π) ≤
+        A * B ^ p * (p.factorial : ℝ) := by
+  obtain ⟨A, c, hA, hc, h⟩ := count_moments D E hcross
+  let B := max 36 (4 / c)
+  have hB : 36 ≤ B := le_max_left _ _
+  have hB₁ : 1 ≤ B := le_trans (by norm_num : (1 : ℝ) ≤ 36) hB
+  refine ⟨1 + A, B, add_pos one_pos hA, hB₁, fun p x j => ?_⟩
+  have hfac : 1 ≤ (p.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos p
+  let f (ω : Environment) := (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p
+  suffices ∃ g : Environment → ℝ, Integrable g D.π ∧ (∀ ω, f ω ≤ g ω) ∧
+      (∫ ω, g ω ∂D.π) ≤ (1 + A) * B ^ p * (p.factorial : ℝ) by
+    obtain ⟨g, hg, hle, h⟩ := this
+    have hi : Integrable f D.π := by
+      apply hg.mono' ((measurable_sourceDyadicEnergy x j).pow_const p).aestronglyMeasurable
+      exact ae_of_all _ fun ω => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ f ω from
+          pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)]
+        exact hle ω
+    exact ⟨hi, (integral_mono hi hg hle).trans h⟩
+  cases j with
+  | zero =>
+    refine ⟨fun _ => (36 : ℝ) ^ p, integrable_const _, fun ω =>
+      pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
+        (sourceDyadicEnergy_zero_le_thirtySix (normalizedHeight ω) x) p, ?_⟩
+    calc
+      _ = (36 : ℝ) ^ p := by simp
+      _ ≤ B ^ p := pow_le_pow_left₀ (by norm_num) hB p
+      _ ≤ B ^ p * (p.factorial : ℝ) := le_mul_of_one_le_right (by positivity) hfac
+      _ ≤ (1 + A) * B ^ p * (p.factorial : ℝ) := by
+        rw [mul_assoc]
+        exact le_mul_of_one_le_left (by positivity) (le_add_of_nonneg_right hA.le)
+  | succ j =>
+    have ht : (1 : ℝ) ≤ 2 ^ (j + 1) := one_le_pow₀ (by norm_num)
+    obtain ⟨hi, hcount⟩ := h x _ ht p
+    let N (ω : Environment) : ℝ := sourceSameScaleCount (normalizedHeight ω) x (2 ^ (j + 1))
+    refine ⟨fun ω => (4 : ℝ) ^ p * N ω ^ p, hi.const_mul _, fun ω => ?_, ?_⟩
+    · dsimp only
+      rw [← mul_pow]
+      exact pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
+        (sourceDyadicEnergy_succ_le_four_mul_sourceSameScaleCount (normalizedHeight ω) x j) p
+    calc
+      _ = (4 : ℝ) ^ p * (∫ ω, N ω ^ p ∂D.π) := integral_const_mul _ _
+      _ ≤ (4 : ℝ) ^ p * ((p.factorial : ℝ) / c ^ p * A) :=
+        mul_le_mul_of_nonneg_left hcount (by positivity)
+      _ = A * (4 / c) ^ p * (p.factorial : ℝ) := by
+        simp only [div_eq_mul_inv, mul_pow, inv_pow]
+        ac_rfl
+      _ ≤ (1 + A) * B ^ p * (p.factorial : ℝ) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul (le_add_of_nonneg_left zero_le_one)
+          (pow_le_pow_left₀ (by positivity) (le_max_right _ _) p)
+          (by positivity) (add_nonneg zero_le_one hA.le)) (Nat.cast_nonneg _)
 
 /-- Both constants are uniform in the root, scale, and moment order. -/
 theorem exists_uniform_sourceDyadicEnergy_factorial_bound (D : StationaryModel)
@@ -105,61 +176,8 @@ theorem exists_uniform_sourceDyadicEnergy_factorial_bound (D : StationaryModel)
     ∃ A B : ℝ, 0 < A ∧ 1 ≤ B ∧ ∀ (p : ℕ) (x : Lattice) (j : ℕ),
       (∫ ω, (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p ∂D.π) ≤
         A * B ^ p * (p.factorial : ℝ) := by
-  let T := sameScaleCountTail D E hcross 0 (le_rfl : (1 : ℝ) ≤ 1)
-  let A := T.exponentialMomentBound
-  let c := T.c / 2
-  let B := max 36 (4 / c)
-  have hA : 0 < A := T.exponentialMomentBound_pos
-  have hc : 0 < c := half_pos T.c_pos
-  have hB : 36 ≤ B := le_max_left _ _
-  refine ⟨1 + A, B, by linarith, by linarith, fun p x j => ?_⟩
-  have hfac : 1 ≤ (p.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos p
-  cases j with
-  | zero =>
-    calc
-      _ ≤ ∫ _ : Environment, (36 : ℝ) ^ p ∂D.π :=
-        integral_mono_of_nonneg
-          (ae_of_all _ fun ω => pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)
-          (integrable_const _) (ae_of_all _ fun ω =>
-            pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
-              (sourceDyadicEnergy_zero_le_thirtySix (normalizedHeight ω) x) p)
-      _ = (36 : ℝ) ^ p := by simp
-      _ ≤ B ^ p := pow_le_pow_left₀ (by norm_num) hB p
-      _ ≤ B ^ p * (p.factorial : ℝ) := le_mul_of_one_le_right (by positivity) hfac
-      _ ≤ (1 + A) * B ^ p * (p.factorial : ℝ) := by
-        rw [mul_assoc]
-        exact le_mul_of_one_le_left (by positivity) (by linarith)
-  | succ j =>
-    have ht : (1 : ℝ) ≤ 2 ^ (j + 1) := one_le_pow₀ (by norm_num)
-    let X := sameScaleCountTail D E hcross x ht
-    have hcount := X.integral_moment_le p
-    have hXc : X.c / 2 = c := rfl
-    have hXA : X.exponentialMomentBound = A := rfl
-    rw [NatExponentialTail.momentBound, NatExponentialTail.polynomialFactor, hXc, hXA] at hcount
-    let f (ω : Environment) : ℝ := sourceSameScaleCount (normalizedHeight ω) x (2 ^ (j + 1))
-    change (∫ ω, f ω ^ p ∂D.π) ≤ _ at hcount
-    have hi : Integrable (fun ω => f ω ^ p) D.π := X.integrable_moment p
-    calc
-      _ ≤ ∫ ω, (4 : ℝ) ^ p * f ω ^ p ∂D.π := by
-        apply integral_mono_of_nonneg
-          (ae_of_all _ fun ω => pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)
-          (hi.const_mul _)
-        exact ae_of_all _ fun ω => by
-          simpa only [f, mul_pow] using
-            pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
-              (sourceDyadicEnergy_succ_le_four_mul_sourceSameScaleCount (normalizedHeight ω) x j) p
-      _ = (4 : ℝ) ^ p * (∫ ω, f ω ^ p ∂D.π) := integral_const_mul _ _
-      _ ≤ (4 : ℝ) ^ p * ((p.factorial : ℝ) / c ^ p * A) :=
-        mul_le_mul_of_nonneg_left hcount (by positivity)
-      _ = A * (4 / c) ^ p * (p.factorial : ℝ) := by
-        simp only [div_eq_mul_inv, mul_pow, inv_pow]
-        ac_rfl
-      _ ≤ (1 + A) * B ^ p * (p.factorial : ℝ) := by
-        refine mul_le_mul_of_nonneg_right (mul_le_mul ?_ ?_ ?_ ?_) (by positivity)
-        · linarith
-        · exact pow_le_pow_left₀ (by positivity) (le_max_right _ _) p
-        · positivity
-        · positivity
+  obtain ⟨A, B, hA, hB, h⟩ := dyadicEnergy_moments D E hcross
+  exact ⟨A, B, hA, hB, fun p x j => (h p x j).2⟩
 
 theorem exists_uniform_sourceDyadicEnergy_momentBound (D : StationaryModel)
     (E : CrossingArmTails Environment Lattice Lattice D.π)
@@ -174,35 +192,8 @@ theorem integrable_sourceDyadicEnergy_pow (D : StationaryModel)
     (hcross : AEInterface D E)
     (x : Lattice) (j p : ℕ) :
     Integrable (fun ω => (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p) D.π := by
-  have hmeas : AEStronglyMeasurable
-      (fun ω => (sourceDyadicEnergy (normalizedHeight ω) x j) ^ p) D.π :=
-    ((measurable_sourceDyadicEnergy x j).pow_const p).aestronglyMeasurable
-  cases j with
-  | zero =>
-      apply Integrable.of_bound hmeas ((36 : ℝ) ^ p)
-      filter_upwards [] with ω
-      rw [Real.norm_eq_abs, abs_of_nonneg
-        (pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)]
-      exact pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
-        (sourceDyadicEnergy_zero_le_thirtySix _ _) p
-  | succ j =>
-      have ht : (1 : ℝ) ≤ 2 ^ (j + 1) := one_le_pow₀ (by norm_num)
-      let T := sameScaleCountTail D E hcross x ht
-      have hNi : Integrable (fun ω =>
-          (sourceSameScaleCount (normalizedHeight ω) x (2 ^ (j + 1)) : ℝ) ^ p) D.π :=
-        T.integrable_moment p
-      have hg : Integrable (fun ω => (4 : ℝ) ^ p *
-          (sourceSameScaleCount (normalizedHeight ω) x (2 ^ (j + 1)) : ℝ) ^ p) D.π :=
-        hNi.const_mul _
-      apply Integrable.mono' hg hmeas
-      filter_upwards [] with ω
-      rw [Real.norm_eq_abs, abs_of_nonneg
-        (pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)]
-      have hpow := pow_le_pow_left₀ (sourceDyadicEnergy_nonneg _ _ _)
-        (sourceDyadicEnergy_succ_le_four_mul_sourceSameScaleCount
-          (normalizedHeight ω) x j) p
-      simpa only [mul_pow] using hpow
-
+  obtain ⟨_, _, _, _, h⟩ := dyadicEnergy_moments D E hcross
+  exact (h p x j).1
 
 end
 end SquareIce.TorusLimit.O1AECount

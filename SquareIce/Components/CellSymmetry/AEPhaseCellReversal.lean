@@ -6,15 +6,10 @@ set_option maxHeartbeats 400000
 /-!
 # Height-reversal cancellation for the almost-everywhere actual band
 
-The strong-band reversal theorem in `PhaseCellReversal` cannot be applied to
-`AEActualBandData` after the strong interface was shown uninhabitable.  This
-module proves the corresponding pointwise component/potential identities for
-the zero-on-infinite extension, then puts the same literal weighted cell
-response through the offset and two-phase averages.
-
-Only mixed `qp` and `pq` cancellation is established.  No diagonal scalarity,
-nonempty marked realization, Gibbs identification, or `celiso` statement is
-asserted.
+We set the potential to zero on infinite components and prove the
+pointwise reversal identities for `AEActualBandData`. We then average
+over offsets and both checkerboard phases. Under reversal invariance,
+the mixed terms `qp` and `pq` vanish.
 -/
 
 open scoped BigOperators ENNReal InnerProductSpace

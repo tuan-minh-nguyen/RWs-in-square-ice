@@ -58,7 +58,7 @@ noncomputable def flipPerm [DecidableEq ι] (i : ι) : Equiv.Perm E.Config :=
     apply Subtype.ext
     apply Subtype.ext
     funext z
-    exact componentFlip_componentFlip h.1.2.1 h.1.2.2 (E.oddSeeds i)
+    exact componentFlip_componentFlip (E.oddSeeds i)
       (E.finiteComponents h.1 h.2 i)
       (E.finiteComponents (normalizedComponentFlip h.1 (E.oddSeeds i)
         (E.finiteComponents h.1 h.2 i)) (E.flipClosed h.1 h.2 i) i) z)
@@ -70,7 +70,7 @@ lemma flip_sign_same [DecidableEq ι] (i : ι) (h : E.Config) :
     spinBool (sign E (E.flipPerm i h) i) = !spinBool (sign E h i) := by
   change spinBool (oddSpin (componentFlip h.1.1 (seeds i)
     (E.finiteComponents h.1 h.2 i)) (seeds i)) = !spinBool (oddSpin h.1.1 (seeds i))
-  rw [oddSpin_componentFlip_seed h.1.2.1 h.1.2.2 (E.oddSeeds i)
+  rw [oddSpin_componentFlip_seed (E.oddSeeds i)
     (E.finiteComponents h.1 h.2 i)]
   exact spinBool_neg (oddSpin_eq_or h.1.1 (seeds i))
 
@@ -78,7 +78,7 @@ lemma flip_sign_other [DecidableEq ι] (i j : ι) (hij : i ≠ j) (h : E.Config)
     sign E (E.flipPerm i h) j = sign E h j := by
   change oddSpin (componentFlip h.1.1 (seeds i)
     (E.finiteComponents h.1 h.2 i)) (seeds j) = oddSpin h.1.1 (seeds j)
-  exact oddSpin_componentFlip_of_not_mem h.1.2.1 h.1.2.2 (E.oddSeeds i)
+  exact oddSpin_componentFlip_of_not_mem (E.oddSeeds i)
     (E.finiteComponents h.1 h.2 i) (E.separated h.1 h.2 i j hij)
 
 /-- The actual flip action on opposite-spin vectors. -/
@@ -105,7 +105,7 @@ noncomputable def condition (g : ℤ × ℤ → ℤ) : HeightEnsemble seeds wher
     intro u hu
     change evenSpin (componentFlip h.1 (seeds i)
       (E.finiteComponents h (Finset.mem_filter.mp hh).1 i)) u = g u
-    rw [evenSpin_componentFlip h.2.1 h.2.2 (E.oddSeeds i)
+    rw [evenSpin_componentFlip (E.oddSeeds i)
       (E.finiteComponents h (Finset.mem_filter.mp hh).1 i) hu]
     exact (Finset.mem_filter.mp hh).2 u hu
 

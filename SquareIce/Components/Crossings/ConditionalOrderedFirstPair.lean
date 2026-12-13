@@ -1,17 +1,15 @@
-import SquareIce.Components.FiniteEnergy.N2CrossingFiniteEnergy
+import SquareIce.Components.Crossings.CrossingFirstMoment
 import SquareIce.Components.Annuli.FullPlaneConditionalDKKLM
 
 set_option autoImplicit false
 set_option warningAsError true
 
 /-!
-# A conditional first-pair bound for literal ordered east crossings
+# A conditional first-pair bound for ordered east crossings
 
-The left-boundary finite-energy mechanism in `CrossingFirstMoment` is applied
-here directly to `HasOrderedCrossings ... 0 1 (2*m)`, rather than to the
-separate `AlternatingEastCrossingCountAtLeast` event.  The calculation gives a
-single uniform decrement, not the exponential-in-`m` conclusion of DKKLM
-Lemma 19.1 and not a full-plane source-law estimate.
+We apply the left-boundary estimate in `CrossingFirstMoment` to
+`HasOrderedCrossings h x n 0 1 (2 * m)`. The bound is uniform in `m ≥ 1`.
+Exponential decay in `m` as in DKKLM, Lemma 19.1, requires further estimates.
 -/
 
 open scoped BigOperators ENNReal
@@ -60,42 +58,9 @@ theorem expect_hasOrderedCrossings_east_le_one_sub_inv_pow
     (hbranch : LeftBoundaryPlusBranching h x n k) :
     (𝔼 ω : Ω, if HasOrderedCrossings (h ω) x n 0 1 (2 * m)
       then (1 : ℝ) else 0) ≤ 1 - ((k : ℝ) ^ (48 * n + 1))⁻¹ := by
-  have hb := inv_pow_le_expect_allPlus hbranch
-  have hcard : Fintype.card {u // u ∈ eastLeftBoundary x n} = 48 * n + 1 := by
-    rw [Fintype.card_coe, card_eastLeftBoundary]
-  rw [hcard] at hb
-  have hb : (((k : ℝ) ^ (48 * n + 1))⁻¹) ≤
-      (𝔼 ω : Ω, if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0) := by
-    calc
-      (((k : ℝ) ^ (48 * n + 1))⁻¹) ≤ _ := hb
-      _ = _ := expect_ite_decidable_congr _ _ _ _ _
-  have hpoint (ω : Ω) :
-      (if HasOrderedCrossings (h ω) x n 0 1 (2 * m) then (1 : ℝ) else 0) +
-      (if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0) ≤ 1 := by
-    by_cases hA : HasOrderedCrossings (h ω) x n 0 1 (2 * m)
-    · have hnB : ¬ LeftBoundaryAllPlus (h ω) x n := by
-        intro hB
-        exact not_hasOrderedCrossings_east_of_leftBoundaryAllPlus hB hm hA
-      rw [if_pos hA, if_neg hnB]
-      norm_num
-    · by_cases hB : LeftBoundaryAllPlus (h ω) x n
-      · rw [if_neg hA, if_pos hB]
-        norm_num
-      · rw [if_neg hA, if_neg hB]
-        norm_num
-  have hsum :
-      (𝔼 ω : Ω, if HasOrderedCrossings (h ω) x n 0 1 (2 * m)
-        then (1 : ℝ) else 0) +
-      (𝔼 ω : Ω, if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0) ≤ 1 := by
-    calc
-      _ = (𝔼 ω : Ω, (
-          (if HasOrderedCrossings (h ω) x n 0 1 (2 * m)
-            then (1 : ℝ) else 0) +
-          (if LeftBoundaryAllPlus (h ω) x n then (1 : ℝ) else 0))) :=
-        (Finset.expect_add_distrib Finset.univ _ _).symm
-      _ ≤ (𝔼 _ω : Ω, (1 : ℝ)) := Finset.expect_le_expect (fun ω _hω => hpoint ω)
-      _ = 1 := Fintype.expect_const _
-  linarith
+  exact expect_le_of_leftBoundaryAllPlus hbranch
+    (fun ω => HasOrderedCrossings (h ω) x n 0 1 (2 * m))
+    (fun _ hp => not_hasOrderedCrossings_east_of_leftBoundaryAllPlus hp hm)
 
 /-- The same estimate is strictly below one whenever `2 ≤ k`. -/
 theorem expect_hasOrderedCrossings_east_lt_one
@@ -105,11 +70,8 @@ theorem expect_hasOrderedCrossings_east_lt_one
     (𝔼 ω : Ω, if HasOrderedCrossings (h ω) x n 0 1 (2 * m)
       then (1 : ℝ) else 0) < 1 := by
   have hbound := expect_hasOrderedCrossings_east_le_one_sub_inv_pow h x n m k hm hbranch
-  have hkR : (1 : ℝ) < k := by exact_mod_cast (show 1 < k by omega)
-  have hpow : (1 : ℝ) < (k : ℝ) ^ (48 * n + 1) := one_lt_pow₀ hkR (by omega)
-  have hinvpos : 0 < ((k : ℝ) ^ (48 * n + 1))⁻¹ :=
-    inv_pos.mpr (zero_lt_one.trans hpow)
-  linarith
+  have hkR : 0 < (k : ℝ) := by exact_mod_cast (show 0 < k by omega)
+  exact hbound.trans_lt (sub_lt_self _ (by positivity))
 
 /-- Evaluation of the uniform conditional ratio by the conditioned
 cardinality.  No independence or ratio-free probability estimate is assumed. -/

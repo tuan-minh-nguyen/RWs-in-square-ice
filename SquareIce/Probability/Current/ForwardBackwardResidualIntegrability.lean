@@ -7,7 +7,6 @@ import SquareIce.Probability.Current.ForwardJumpCompensation
 import SquareIce.Probability.Occupation.RealizedClockRandomCountOccupation
 
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
 
 /-!
 # Square integrability of the terminal forward/backward qfb residuals
@@ -335,7 +334,8 @@ lemma integrable_qfbForwardResidual_sq_quenched {U : Rect}
     Integrable (fun z => (qfbForwardResidual U V a start T z) ^ 2)
       (independentQuenchedLaw a.1 start) := by
   exact (residual_sq_quenched a.1 start (B := B) hT (qfbForwardResidual U V a start T)
-    ((measurable_qfbForwardResidual V hV start hT).comp (measurable_prodMk_left (x := a)))
+    (Measurable.of_uncurry_left (x := a) (f := fun x => qfbForwardResidual U V x start T)
+      (measurable_qfbForwardResidual V hV start hT))
     (qfbForwardResidual_sq_le_majorant V hB a start hT)).1
 
 /-- A uniform conditional second-moment budget; its fourth-order horizon part
@@ -350,7 +350,8 @@ lemma integral_qfbForwardResidual_sq_quenched_le {U : Rect}
       2 * B ^ 2 + 32 * B ^ 2 * T ^ 2 + 2 * B ^ 2 *
         ((2 * T) ^ 4 + 6 * (2 * T) ^ 3 + 7 * (2 * T) ^ 2 + 2 * T) := by
   exact (residual_sq_quenched a.1 start (B := B) hT (qfbForwardResidual U V a start T)
-    ((measurable_qfbForwardResidual V hV start hT).comp (measurable_prodMk_left (x := a)))
+    (Measurable.of_uncurry_left (x := a) (f := fun x => qfbForwardResidual U V x start T)
+      (measurable_qfbForwardResidual V hV start hT))
     (qfbForwardResidual_sq_le_majorant V hB a start hT)).2
 
 /-- The backward residual has the same count/unfinished majorant on the literal
@@ -382,7 +383,8 @@ lemma integrable_qfbBackwardResidual_sq_quenched {U : Rect}
     Integrable (fun z => (qfbBackwardResidual U V a start T z) ^ 2)
       (independentQuenchedLaw a.1 start) := by
   exact (residual_sq_quenched a.1 start (B := B) hT (qfbBackwardResidual U V a start T)
-    ((measurable_qfbBackwardResidual V hV start hT).comp (measurable_prodMk_left (x := a)))
+    (Measurable.of_uncurry_left (x := a) (f := fun x => qfbBackwardResidual U V x start T)
+      (measurable_qfbBackwardResidual V hV start hT))
     (qfbBackwardResidual_sq_le_majorant V hB a start hT)).1
 
 /-- The backward coarse second-moment bound has exactly the same Poisson
@@ -397,7 +399,8 @@ lemma integral_qfbBackwardResidual_sq_quenched_le {U : Rect}
       2 * B ^ 2 + 32 * B ^ 2 * T ^ 2 + 2 * B ^ 2 *
         ((2 * T) ^ 4 + 6 * (2 * T) ^ 3 + 7 * (2 * T) ^ 2 + 2 * T) := by
   exact (residual_sq_quenched a.1 start (B := B) hT (qfbBackwardResidual U V a start T)
-    ((measurable_qfbBackwardResidual V hV start hT).comp (measurable_prodMk_left (x := a)))
+    (Measurable.of_uncurry_left (x := a) (f := fun x => qfbBackwardResidual U V x start T)
+      (measurable_qfbBackwardResidual V hV start hT))
     (qfbBackwardResidual_sq_le_majorant V hB a start hT)).2
 
 private lemma integrable_sq_of_uniform_quenched_bound {U : Rect}

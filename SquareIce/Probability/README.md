@@ -33,7 +33,10 @@ independently of the jump chain. In [Poisson/](Poisson/) we prove
 that the number of jumps by time $t$ has the [Poisson law](Poisson/RateTwoFixedTime.lean)
 of mean $2t$ for $t\ge 0$. We compute its first two moments in
 [PoissonClock.lean](PoissonClock.lean) and construct the càdlàg paths in
-[Trajectories/](Trajectories/).
+[Trajectories/](Trajectories/). We prove [strong measurability](Trajectories/ClockSubordinatedContinuousDrift.lean)
+for paths with continuous drift, including paths with a jump at the right
+endpoint. For the [rescaled walk](Trajectories/ArrivalMeasurability.lean)
+we set the drift to zero.
 
 At a fixed time we distinguish the completed holding intervals from the
 interval containing that time. In [Stopping/](Stopping/) we identify the
@@ -64,16 +67,19 @@ For [Step 3](../../paper/main.tex#L4276) we [verify the hypotheses](../Analysis/
 of the [planar martingale functional central limit theorem](Whitt/README.md).
 Using the [first exit from a ball](Stopping/RawWalkFirstExit.lean), we
 [remove the corrector](../Analysis/InvariancePrinciple/CorrectorRemoval.lean)
-as in [Step 4](../../paper/main.tex#L4287). In [J1/](J1/) we average over
-the environment. We then prove [convergence on the half-line](../Analysis/InvariancePrinciple/InfiniteLimit.lean).
+as in [Step 4](../../paper/main.tex#L4287). In [CorrectorRemoval.lean](J1/CorrectorRemoval.lean)
+we compare the probabilities of a closed set and its closed neighbourhood
+to transfer convergence in distribution. In [J1/](J1/) we average over the environment. We then prove [convergence on the half-line](../Analysis/InvariancePrinciple/InfiniteLimit.lean).
 For Theorem 1.1 and Corollary 1.2 see [PlanarLocalLimit.lean](../Analysis/PlanarLocalLimit.lean)
 and the [checks in tests/Main.lean](../../tests/Main.lean).
 
 The [scalar path theorem](Whitt/Scalar/Path.lean), the [finite-grid stopping
 estimates](FiniteGrid/) and [axis interchange for the walk](Walk/Transpose.lean)
-are separate results. In [CompensatedProduct.lean](FiniteGrid/CompensatedProduct.lean) we prove the
-product identity for two martingales on a finite grid. Taking the same martingale
-twice, we recover the [square identity](FiniteGrid/CompensatedSquare.lean).
+are separate results. In [CompensatedProduct.lean](FiniteGrid/CompensatedProduct.lean)
+we prove the product identity for two martingales on a finite grid and
+specialise it to a single martingale for the square identity. We bound
+[stopped increments](FiniteGrid/LenglartStoppedIncrement.lean) on one
+interval and on a finite union of intervals.
 For Theorem 1.1 we import the
 [planar proof](Whitt/Planar/Path.lean) through
 [MartingaleFCLT.lean](../Analysis/Martingale/MartingaleFCLT.lean).

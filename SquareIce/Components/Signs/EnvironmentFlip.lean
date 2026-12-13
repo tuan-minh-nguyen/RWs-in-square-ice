@@ -101,8 +101,7 @@ theorem environmentComponentFlip_environmentComponentFlip (ω : Environment)
       _ = componentFlip (componentFlip (normalizedHeight ω) seed hC) seed hC' z :=
         componentFlip_congr hC₁ hC' (normalizedHeight_environmentComponentFlip ω hseed hC) z
       _ = normalizedHeight ω z :=
-        componentFlip_componentFlip (normalizedHeight_zero ω)
-          (normalizedHeight_oneLipschitz ω) hseed hC hC' z
+        componentFlip_componentFlip hseed hC hC' z
   apply Environment.ext
   · funext x
     have hd := (normalizedHeight_rep (environmentComponentFlip ω' hseed hC₁) x).1

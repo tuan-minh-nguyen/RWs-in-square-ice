@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SquareIce.Probability.Current.ForwardResidualOccupation
 
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
 
 /-!
 # Annealed normalization of the forward qfb occupation
@@ -302,7 +301,8 @@ theorem integral_qfbForwardResidual_sq_annealed
             ∂independentQuenchedLaw a.1 start ∂jointLaw D U := by
         apply integral_congr_ae
         filter_upwards with a
-        exact integral_qfbForwardResidual_sq_eq_occupation V hB a start hs
+        simpa only [show (s : ℝ) = T from rfl] using
+          integral_qfbForwardResidual_sq_eq_occupation V hB a start hs
       _ = ∫ q : (Environment × GridOffset U) × QuenchedSpace,
           qfbCurrentOccupation U (qfbForwardBracketDensity U V) q.1 start T q.2
             ∂tiledAugmentedQuenchedLaw D U start := by

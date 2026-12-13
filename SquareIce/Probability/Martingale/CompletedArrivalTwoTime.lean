@@ -75,33 +75,15 @@ def stoppedAbsVariation (f : ℕ → Ω → E) (τ : Ω → WithTop ℕ) : Ω �
 variable {f : ℕ → Ω → E} {ℱ : Filtration ℕ m0} {τ : Ω → WithTop ℕ}
   [SigmaFiniteFiltration μ ℱ]
 
-omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
-/-- The integrated stopped increments are summable under the same uniform
-conditional increment and tail hypotheses as optional stopping. -/
-theorem summable_integral_norm_stoppedIncrement
+omit [SigmaFiniteFiltration μ ℱ] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
+theorem integrable_stoppedAbsVariation
     (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
     {C : ℝ} (_hC : 0 ≤ C)
     (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
       (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
     (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
-    Summable fun k => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ := by
-  apply Summable.of_nonneg_of_le
-    (g := fun k : ℕ => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ)
-    (f := fun k : ℕ => C * μ.real {ω | (k : WithTop ℕ) < τ ω})
-  · intro k
-    exact integral_nonneg fun ω => norm_nonneg _
-  · exact integral_norm_stoppedIncrement_le hf hτ hcond
-  · exact htail.mul_left C
-
-omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
-theorem integrable_stoppedAbsVariation
-    (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
-    {C : ℝ} (hC : 0 ≤ C)
-    (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
-      (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
-    (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
     Integrable (stoppedAbsVariation (m0 := m0) f τ) μ := by
-  have hnorm := summable_integral_norm_stoppedIncrement hf hτ hC hcond htail
+  have hnorm := summable_integral_norm_stoppedIncrement hτ hcond htail
   have hint (k : ℕ) : Integrable (fun ω => ‖stoppedIncrement f τ k ω‖) μ :=
     (integrable_stoppedIncrement hf hτ k).norm
   have hnorm' : Summable fun k => ∫ ω, ‖(fun x => ‖stoppedIncrement f τ k x‖) ω‖ ∂μ := by
@@ -110,33 +92,24 @@ theorem integrable_stoppedAbsVariation
     integrable_tsum_of_summable_integral_norm' hint hnorm'
   exact (hf.integrable 0).norm.add hsum
 
-omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
+omit [SigmaFiniteFiltration μ ℱ] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
 /-- The summable integrated variation also gives pointwise almost-everywhere
 summability, which is what dominates every bounded truncation. -/
 theorem ae_summable_norm_stoppedIncrement
     (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
-    {C : ℝ} (hC : 0 ≤ C)
+    {C : ℝ} (_hC : 0 ≤ C)
     (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
       (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
     (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
     ∀ᵐ ω ∂μ, Summable fun k => ‖stoppedIncrement f τ k ω‖ := by
-  have hnorm := summable_integral_norm_stoppedIncrement hf hτ hC hcond htail
+  have hnorm := summable_integral_norm_stoppedIncrement hτ hcond htail
   have hint (k : ℕ) := integrable_stoppedIncrement hf hτ k
-  have hlin (k : ℕ) : (∫⁻ ω, ‖stoppedIncrement f τ k ω‖ₑ ∂μ) =
-      ‖∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ‖ₑ := by
-    dsimp [enorm]
-    rw [lintegral_coe_eq_integral _ (hint k).norm, ENNReal.coe_nnreal_eq, coe_nnnorm,
-      Real.norm_of_nonneg (integral_nonneg fun ω => norm_nonneg (stoppedIncrement f τ k ω))]
-    simp only [coe_nnnorm]
-  have htop : (∑' k, ∫⁻ ω, ‖stoppedIncrement f τ k ω‖ₑ ∂μ) ≠ ∞ := by
-    rw [funext hlin]
-    exact ENNReal.tsum_coe_ne_top_iff_summable.2 (NNReal.summable_coe.1 hnorm.abs)
+  have htop := tsum_lintegral_enorm_ne_top_of_summable_integral_norm hint hnorm
   have hm (k : ℕ) : AEMeasurable (fun ω => ‖stoppedIncrement f τ k ω‖ₑ) μ :=
     (hint k).1.enorm
-  have htop' := htop
-  rw [← lintegral_tsum hm] at htop'
+  rw [← lintegral_tsum hm] at htop
   have hnn : ∀ᵐ ω ∂μ, Summable fun k => (‖stoppedIncrement f τ k ω‖₊ : ℝ) := by
-    refine (ae_lt_top' (AEMeasurable.tsum hm) htop').mono ?_
+    refine (ae_lt_top' (AEMeasurable.tsum hm) htop).mono ?_
     intro ω hω
     rw [← ENNReal.tsum_coe_ne_top_iff_summable_coe]
     exact hω.ne
@@ -254,7 +227,7 @@ theorem stoppedValue_ae_eq_condExp_of_le_unbounded
     (stoppedAbsVariation (m0 := m0) f σ) hVσ
     (stoppedAbsVariation (m0 := m0) f τ) hVτ hdomσ hdomτ hstep
   have hσ_int : Integrable (stoppedValue f σ) μ :=
-    integrable_stoppedValue_of_summable_tail hf hσ hσfin hC hcond htailσ
+    integrable_stoppedValue_of_summable_tail hf hσ hσfin hcond htailσ
   have hselfTop : μ[stoppedValue f σ | hσ.measurableSpace] = stoppedValue f σ := by
     apply condExp_of_stronglyMeasurable hσ.measurableSpace_le
     · exact (measurable_stoppedValue hprog hσ).stronglyMeasurable

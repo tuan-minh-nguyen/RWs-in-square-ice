@@ -41,7 +41,7 @@ lemma zeroEvenHeight_oneLipschitz (seed : ℤ × ℤ) (b : Bool) :
     · cases b <;> simp [zeroEvenHeight, hx', hy, hxs]
 
 /-- The normalized one-seed model height. -/
-noncomputable def normalizedZeroEvenHeight (seed : ℤ × ℤ) (hseed : OddFace seed) (b : Bool) :
+noncomputable def normalizedZeroEvenHeight (seed : ℤ × ℤ) (b : Bool) :
     NormalizedHeight :=
   ⟨zeroEvenHeight seed b, zeroEvenHeight_zero seed b, zeroEvenHeight_oneLipschitz seed b⟩
 
@@ -60,27 +60,34 @@ lemma not_oddOpenStep_zeroEvenHeight {seed : ℤ × ℤ} (b : Bool) (v w : ℤ �
   rw [evenSpin_zeroEvenHeight_of_even b hu, evenSpin_zeroEvenHeight_of_even b hz] at hs
   exact hs rfl
 
-lemma complementComponent_zeroEvenHeight {seed : ℤ × ℤ}
-    (hseed : OddFace seed) (b : Bool) :
-    complementComponent (zeroEvenHeight seed b) seed = {seed} := by
+/-- There are no open steps, so each equivalence class is a singleton. -/
+lemma complementComponent_zeroEvenHeight_at (base : ℤ × ℤ) (b : Bool)
+    (rep : ℤ × ℤ) :
+    complementComponent (zeroEvenHeight base b) rep = {rep} := by
   ext v
   constructor
   · intro hv
-    change Relation.EqvGen (OddOpenStep (zeroEvenHeight seed b)) seed v at hv
+    change Relation.EqvGen (OddOpenStep (zeroEvenHeight base b)) rep v at hv
     have aux : ∀ {x y : ℤ × ℤ},
-        Relation.EqvGen (OddOpenStep (zeroEvenHeight seed b)) x y → x = y := by
+        Relation.EqvGen (OddOpenStep (zeroEvenHeight base b)) x y → x = y := by
       intro x y hxy
       induction hxy with
-      | rel x y hxy => exact False.elim (not_oddOpenStep_zeroEvenHeight b x y hxy)
+      | rel x y hxy =>
+          exact False.elim (not_oddOpenStep_zeroEvenHeight (seed := base) b x y hxy)
       | refl x => rfl
       | symm x y _ ih => exact ih.symm
       | trans x y z _ _ ihxy ihyz => exact ihxy.trans ihyz
-    have hs : v = seed := (aux hv).symm
+    have hs : v = rep := (aux hv).symm
     simp [hs]
   · intro hv
-    rw [Set.mem_singleton_iff] at hv
+    have hvr : v = rep := by simpa using hv
     subst v
-    exact seed_mem_complementComponent (zeroEvenHeight seed b) seed
+    exact seed_mem_complementComponent _ _
+
+lemma complementComponent_zeroEvenHeight {seed : ℤ × ℤ}
+    (_hseed : OddFace seed) (b : Bool) :
+    complementComponent (zeroEvenHeight seed b) seed = {seed} :=
+  complementComponent_zeroEvenHeight_at seed b seed
 
 /-- The explicit primitive for a singleton component. -/
 def zeroEvenPotential (seed z : ℤ × ℤ) : ℤ := if z = seed then 1 else 0
@@ -113,18 +120,39 @@ lemma zeroEvenPotential_gradient {seed : ℤ × ℤ} (hseed : OddFace seed) (b :
     · have huC : u ∉ ({seed} : Set (ℤ × ℤ)) := by simpa using hus
       simp [zeroEvenPotential, componentForm, hu', hv, hv_ne, hus, huC]
 
+lemma componentForm_zeroEvenHeight_at (base rep : ℤ × ℤ) (b : Bool) :
+    componentForm 1 (evenSpin (zeroEvenHeight base b)) {rep} =
+      componentForm 1 (evenSpin (zeroEvenHeight rep b)) {rep} := by
+  funext u v
+  by_cases hu : EvenFace u
+  · rw [componentForm_even _ _ _ hu, componentForm_even _ _ _ hu,
+      evenSpin_zeroEvenHeight_of_even b hu,
+      evenSpin_zeroEvenHeight_of_even (seed := rep) b hu]
+  · by_cases hv : EvenFace v
+    · simp only [componentForm, hu, hv, if_true, if_false,
+        evenSpin_zeroEvenHeight_of_even b hv]
+    · simp [componentForm, hu, hv]
+
+/-- Explicit primitives for every component in the zero-even model. -/
+theorem componentPotential_zeroEvenHeight_at (base : ℤ × ℤ) {rep : ℤ × ℤ}
+    (hrep : OddFace rep) (b : Bool)
+    (hC : (complementComponent (zeroEvenHeight base b) rep).Finite) :
+    componentPotential (zeroEvenHeight base b) rep hC = zeroEvenPotential rep := by
+  apply finiteSupported_primitive_unique (componentPotential_gradient _ _ _)
+  · rw [complementComponent_zeroEvenHeight_at base b rep]
+    rw [componentForm_zeroEvenHeight_at base rep b]
+    exact zeroEvenPotential_gradient hrep b
+  · exact componentPotential_finite _ _ _
+  · apply Set.Finite.subset (Set.finite_singleton rep)
+    intro z hz
+    by_contra hzr
+    have hne : z ≠ rep := by simpa using hzr
+    exact hz (by simp [zeroEvenPotential, hne])
+
 lemma componentPotential_zeroEvenHeight {seed : ℤ × ℤ} (hseed : OddFace seed)
     (b : Bool) (hC : (complementComponent (zeroEvenHeight seed b) seed).Finite) :
-    componentPotential (zeroEvenHeight seed b) seed hC = zeroEvenPotential seed := by
-  apply finiteSupported_primitive_unique (componentPotential_gradient _ _ _)
-  · rw [complementComponent_zeroEvenHeight hseed b]
-    exact zeroEvenPotential_gradient hseed b
-  · exact componentPotential_finite _ _ _
-  · apply Set.Finite.subset (Set.finite_singleton seed)
-    intro z hz
-    by_contra hzs
-    have hne : z ≠ seed := by simpa using hzs
-    exact hz (by simp [zeroEvenPotential, hne])
+    componentPotential (zeroEvenHeight seed b) seed hC = zeroEvenPotential seed :=
+  componentPotential_zeroEvenHeight_at seed hseed b hC
 
 lemma componentFlip_zeroEvenHeight {seed : ℤ × ℤ} (hseed : OddFace seed)
     (b : Bool) (hC : (complementComponent (zeroEvenHeight seed b) seed).Finite) :
@@ -146,7 +174,7 @@ lemma componentFlip_zeroEvenHeight {seed : ℤ × ℤ} (hseed : OddFace seed)
 /-- The two-state, one-component actual height ensemble. -/
 noncomputable def zeroEvenEnsemble (seed : ℤ × ℤ) (hseed : OddFace seed) :
     HeightEnsemble (fun _ : Unit => seed) where
-  heights := Finset.univ.image (normalizedZeroEvenHeight seed hseed)
+  heights := Finset.univ.image (normalizedZeroEvenHeight seed)
   oddSeeds _ := hseed
   finiteComponents h hh _ := by
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hh
@@ -157,11 +185,11 @@ noncomputable def zeroEvenEnsemble (seed : ℤ × ℤ) (hseed : OddFace seed) :
     exact False.elim (hij (Subsingleton.elim i j))
   flipClosed h hh _ := by
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hh
-    have hflip : normalizedComponentFlip (normalizedZeroEvenHeight seed hseed b) hseed
+    have hflip : normalizedComponentFlip (normalizedZeroEvenHeight seed b) hseed
         (by
           change (complementComponent (zeroEvenHeight seed b) seed).Finite
           rw [complementComponent_zeroEvenHeight hseed b]
-          exact Set.finite_singleton seed) = normalizedZeroEvenHeight seed hseed (!b) := by
+          exact Set.finite_singleton seed) = normalizedZeroEvenHeight seed (!b) := by
       apply Subtype.ext
       exact componentFlip_zeroEvenHeight hseed b _
     rw [hflip]
@@ -169,19 +197,19 @@ noncomputable def zeroEvenEnsemble (seed : ℤ × ℤ) (hseed : OddFace seed) :
     exact ⟨!b, Finset.mem_univ _, rfl⟩
 
 lemma normalizedZeroEvenHeight_mem (seed : ℤ × ℤ) (hseed : OddFace seed) (b : Bool) :
-    normalizedZeroEvenHeight seed hseed b ∈ (zeroEvenEnsemble seed hseed).heights := by
+    normalizedZeroEvenHeight seed b ∈ (zeroEvenEnsemble seed hseed).heights := by
   apply Finset.mem_image.mpr
   exact ⟨b, Finset.mem_univ _, rfl⟩
 
 /-- The full two-configuration ensemble is nonempty. -/
 noncomputable instance zeroEvenEnsemble_nonempty (seed : ℤ × ℤ) (hseed : OddFace seed) :
     Nonempty (zeroEvenEnsemble seed hseed).Config :=
-  ⟨⟨normalizedZeroEvenHeight seed hseed false, normalizedZeroEvenHeight_mem seed hseed false⟩⟩
+  ⟨⟨normalizedZeroEvenHeight seed false, normalizedZeroEvenHeight_mem seed hseed false⟩⟩
 
 /-- Conditioning on the all-plus selected spins retains the explicit model. -/
 lemma normalizedZeroEvenHeight_mem_condition (seed : ℤ × ℤ) (hseed : OddFace seed)
     (b : Bool) :
-    normalizedZeroEvenHeight seed hseed b ∈
+    normalizedZeroEvenHeight seed b ∈
       ((zeroEvenEnsemble seed hseed).condition (fun _ => 1)).heights := by
   apply Finset.mem_filter.mpr
   refine ⟨normalizedZeroEvenHeight_mem seed hseed b, ?_⟩
@@ -190,7 +218,7 @@ lemma normalizedZeroEvenHeight_mem_condition (seed : ℤ × ℤ) (hseed : OddFac
 
 noncomputable instance zeroEvenCondition_nonempty (seed : ℤ × ℤ) (hseed : OddFace seed) :
     Nonempty ((zeroEvenEnsemble seed hseed).condition (fun _ => 1)).Config :=
-  ⟨⟨normalizedZeroEvenHeight seed hseed false,
+  ⟨⟨normalizedZeroEvenHeight seed false,
     normalizedZeroEvenHeight_mem_condition seed hseed false⟩⟩
 
 /-- The exact model has conditional probability `1/2` for each sign. -/

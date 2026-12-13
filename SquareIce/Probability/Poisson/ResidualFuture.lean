@@ -582,20 +582,20 @@ theorem indepFun_prodMk_right_of_indepFun
 
 /-- The strict prefix and the residual overshoot, measurably extracted from
 the initial vector through the straddling coordinate. -/
-noncomputable def initialPastBlock {Ω : Type*} (T : ℕ → Ω → ℝ) (s : ℝ) (k : ℕ)
+noncomputable def initialPastBlock (s : ℝ) (k : ℕ)
     (v : Fin (k + 1) → ℝ) : (↥(Finset.range k) → ℝ) × ℝ :=
   ((fun i : ↥(Finset.range k) ↦ v ⟨i.1, Nat.lt_succ_of_lt (Finset.mem_range.mp i.2)⟩),
     (∑ i : Fin (k + 1), v i) - s)
 
-lemma measurable_initialPastBlock {Ω : Type*} (T : ℕ → Ω → ℝ) (s : ℝ) (k : ℕ) :
-    Measurable (initialPastBlock T s k) := by
+lemma measurable_initialPastBlock (s : ℝ) (k : ℕ) :
+    Measurable (initialPastBlock s k) := by
   apply Measurable.prodMk
   · exact measurable_pi_lambda _ (fun i ↦ measurable_pi_apply _)
   · exact (Finset.measurable_sum _ (fun i _ ↦ measurable_pi_apply i)).sub measurable_const
 
 lemma initialPastBlock_initialGapVector {Ω : Type*} (T : ℕ → Ω → ℝ)
     (s : ℝ) (k : ℕ) (ω : Ω) :
-    initialPastBlock T s k (initialGapVector T k ω) =
+    initialPastBlock s k (initialGapVector T k ω) =
       (gapPrefix T k ω, overshoot T s k ω) := by
   apply Prod.ext
   · funext i
@@ -649,7 +649,7 @@ theorem indepFun_gapPrefix_overshootTail_cond_straddle
     (indepFun_initialGapVector_futureTail hTm hind k)
     (measurableSet_initialStraddleSet s k) hne
   rw [hpre] at hcond
-  have hpair := hcond.comp (measurable_initialPastBlock T s k) measurable_id
+  have hpair := hcond.comp (measurable_initialPastBlock s k) measurable_id
   have hpair' : IndepFun (fun ω ↦ (gapPrefix T k ω, overshoot T s k ω))
       (fun ω j ↦ futureTail T k j ω) P[|E] := by
     simpa only [Function.comp_def, initialPastBlock_initialGapVector, id_eq] using hpair

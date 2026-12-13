@@ -278,25 +278,15 @@ theorem orbitMean_zeroTrial_qq_le {ι : Type*}
   unfold orbitMean
   linarith
 
-/-- Algebraic consequence of the mean Young family.  The case `b=0` is
-excluded by taking a sufficiently large test scalar; no strict positivity is
-assumed. -/
-theorem one_le_mul_of_nonneg_of_young_family {a b : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hyoung : ∀ t : ℝ, 2 * t ≤ a + t ^ 2 * b) : 1 ≤ a * b := by
-  rcases hb.eq_or_lt with hb0 | hbpos
-  · have ht := hyoung ((a + 1) / 2)
-    rw [← hb0] at ht
-    norm_num at ht
-    linarith
-  · have ht := hyoung (1 / b)
-    have hsq : (1 / b) ^ 2 * b = 1 / b := by
-      field_simp
-    rw [hsq] at ht
-    have ha' : 1 / b ≤ a := by linarith
-    calc
-      1 = (1 / b) * b := by field_simp
-      _ ≤ a * b := mul_le_mul_of_nonneg_right ha' hb
+/-- Testing Young's inequality at $(a+1)/2$ first proves that $b>0$. -/
+theorem one_le_mul_of_young_family {a b : ℝ}
+    (h : ∀ t : ℝ, 2 * t ≤ a + t ^ 2 * b) : 1 ≤ a * b := by
+  have hb : 0 < b := by
+    apply pos_of_mul_pos_right _ (sq_nonneg ((a + 1) / 2))
+    linarith [h ((a + 1) / 2)]
+  have ht := h (1 / b)
+  rw [show (1 / b) ^ 2 * b = 1 / b by field_simp] at ht
+  exact (div_le_iff₀ hb).mp (by linarith)
 
 end
 end SquareIce.CelisoDuality
@@ -438,6 +428,19 @@ theorem orbitMean_young {ι : Type*}
   change inner ℝ (pair e0 (0 : EuclideanSpace ℝ (Fin 2))) (pair e0 0) = 1
   simp
 
+/-- We test the cell inequality on a unit vector and a multiple of the
+same vector in the other factor. -/
+theorem one_le_mul_of_response_young (R : Datum2 → Datum2 → ℝ)
+    (hy : ∀ P Q, 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) Q) ≤
+      R P P + R Q Q)
+    (hs : ∀ (t : ℝ) Q, R (t • Q) (t • Q) = t ^ 2 * R Q Q) :
+    1 ≤ R (pair e0 0) (pair e0 0) * R (pair 0 e0) (pair 0 e0) := by
+  apply one_le_mul_of_young_family
+  intro t
+  have h := hy (pair e0 0) (t • pair 0 e0)
+  rw [hs, map_smul, real_inner_smul_right, inner_purePotential_exchange_pureFlux, mul_one] at h
+  exact h
+
 /-- The two aligned diagonal orbit coefficients have dual product at least
 one.  This derives the celiso defect sign; it is not a premise. -/
 theorem one_le_orbitMean_pp00_mul_qq00 {ι : Type*}
@@ -446,40 +449,13 @@ theorem one_le_orbitMean_pp00_mul_qq00 {ι : Type*}
     (ν : ℝ) (hν : 0 < ν)
     (hint : ∀ P Q : Datum2, OrbitYoungIntegrable μ B σ hN ν hν P Q) :
     1 ≤ ppOrbitMatrix (μ := μ) B σ hN ν hν 0 0 * qqOrbitMatrix (μ := μ) B σ hN ν hν 0 0 := by
-  let P : Datum2 := pair e0 0
-  let Q : Datum2 := pair 0 e0
-  let a := orbitMean μ B σ hN ν hν P P
-  let b := orbitMean μ B σ hN ν hν Q Q
-  have ha : 0 ≤ a := orbitMean_quadratic_nonneg μ B σ hN ν hν P
-  have hb : 0 ≤ b := orbitMean_quadratic_nonneg μ B σ hN ν hν Q
-  have hyoung (t : ℝ) : 2 * t ≤ a + t ^ 2 * b := by
-    have hy := orbitMean_young μ B σ hN ν hν P (t • Q) (hint P (t • Q))
-    have hleft : 2 * inner ℝ P (exchange (EuclideanSpace ℝ (Fin 2)) (t • Q)) = 2 * t := by
-      change 2 * inner ℝ (pair e0 (0 : EuclideanSpace ℝ (Fin 2)))
-        (exchange (EuclideanSpace ℝ (Fin 2)) (t • pair 0 e0)) = 2 * t
-      rw [map_smul, real_inner_smul_right]
-      simp
-    have hscale : orbitMean μ B σ hN ν hν (t • Q) (t • Q) = t ^ 2 * b := by
-      have hlinear_left (D : ActualBandData ι) (R S : Datum2) :
-          phaseCentreResponse μ D σ hN ν hν (t • R) S =
-            t * phaseCentreResponse μ D σ hN ν hν R S := by
-        unfold phaseCentreResponse
-        simp_rw [real_inner_smul_left, integral_const_mul]
-      have hlinear_right (D : ActualBandData ι) (R S : Datum2) :
-          phaseCentreResponse μ D σ hN ν hν R (t • S) =
-            t * phaseCentreResponse μ D σ hN ν hν R S := by
-        unfold phaseCentreResponse
-        simp_rw [map_smul, real_inner_smul_right, integral_const_mul]
-      dsimp only [Q, b]
-      unfold orbitMean
-      rw [hlinear_left B, hlinear_right B,
-        hlinear_left (orbitReflected B σ), hlinear_right (orbitReflected B σ),
-        hlinear_left (orbitTransposed B σ), hlinear_right (orbitTransposed B σ),
-        hlinear_left (orbitQuarterTurned B σ), hlinear_right (orbitQuarterTurned B σ)]
-      ring
-    rw [hleft, hscale] at hy
-    exact hy
-  exact one_le_mul_of_nonneg_of_young_family ha hb hyoung
+  refine CelisoDuality.one_le_mul_of_response_young
+    (orbitMean μ B σ hN ν hν)
+    (fun P Q => orbitMean_young μ B σ hN ν hν P Q (hint P Q)) ?_
+  intro t Q
+  unfold orbitMean phaseCentreResponse
+  simp_rw [real_inner_smul_left, map_smul, real_inner_smul_right, integral_const_mul]
+  ring
 
 /-- The manuscript normalization `d = 2(ab-1)` on the two scalar orbit
 coefficients. -/

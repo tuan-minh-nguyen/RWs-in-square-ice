@@ -1,8 +1,6 @@
 import SquareIce.Probability.Occupation.PhysicalOccupationBracket
 import SquareIce.Probability.Martingale.ContinuousCorrectedNaturalFiltration
 
-set_option maxHeartbeats 3200000
-
 /-!
 # Physical occupation up to a deterministic time
 
@@ -179,15 +177,10 @@ theorem measurable_fixedTimePhysicalBracketOccupation
     (measurable_realizedCount s).comp measurable_fst
   have hpair : Measurable (fun z : Z => (z, ClockBridge.realizedCount z.1 s)) :=
     measurable_id.prodMk hcount
-  have hB : Measurable (fun z : Z => completedJumpCumulativeBracket i F ω start
-      (ClockBridge.realizedCount z.1 s) z) :=
-    (measurable_completedJumpCumulativeBracket_uncurried i F ω start).comp hpair
-  have hD : Measurable (fun z : Z => completedHoldingBracketDefect
-      (realizedJumpClock z.1) i F ω start (ClockBridge.realizedCount z.1 s) z) :=
-    (measurable_realizedHoldingBracketDefect_uncurried i F ω start).comp hpair
-  have hP : Measurable (fun z : Z => physicalJumpBracketDensity i F ω start
-      (ClockBridge.realizedCount z.1 s) z) :=
-    (measurable_physicalJumpBracketDensity_uncurried i F ω start).comp hpair
+  have hB := (measurable_completedJumpCumulativeBracket_uncurried i F ω start).comp hpair
+  have hD := (measurable_realizedHoldingBracketDefect_uncurried i F ω start).comp hpair
+  have hP := (measurable_physicalJumpBracketDensity_uncurried i F ω start).comp hpair
+  simp only [Function.comp_def] at hB hD hP
   have hHoldSum : Measurable (fun z : Z =>
       ∑ k ∈ Finset.range (ClockBridge.realizedCount z.1 s),
         realizedHoldingTime z.1 k) := by
@@ -200,7 +193,7 @@ theorem measurable_fixedTimePhysicalBracketOccupation
       apply Finset.measurable_sum
       intro k _hk
       exact (measurable_realizedHoldingTime k).comp measurable_fst
-    exact hH.comp hpair
+    simpa only [Function.comp_def] using hH.comp hpair
   have hAge : Measurable (fun z : Z => (s : ℝ) -
       ∑ k ∈ Finset.range (ClockBridge.realizedCount z.1 s),
         realizedHoldingTime z.1 k) := measurable_const.sub hHoldSum
@@ -212,7 +205,8 @@ theorem measurable_fixedTimePhysicalBracketOccupation
         realizedHoldingTime z.1 k) *
         physicalJumpBracketDensity i F ω start (ClockBridge.realizedCount z.1 s) z := by
     funext z
-    exact fixedTimePhysicalBracketOccupation_eq_explicit i F ω start s z
+    simpa only [ClockBridge.realizedCount] using
+      fixedTimePhysicalBracketOccupation_eq_explicit i F ω start s z
   rw [heq]
   exact (hB.add hD).add (hAge.mul hP)
 

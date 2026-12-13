@@ -87,11 +87,7 @@ theorem integral_augmentedPhaseCellCoarse_eq_fairCentreResponse
       exact ae_of_all _ (fun σ =>
         (phaseCentreResponse_eq_jointCellQuadratic B D.π σ hN ν hν P P).symm)
 
-lemma nativeAxis_norm_sq (i : Fin 2) :
-    ‖![AEObservableResponse.e0, AEObservableResponse.e1] i‖ ^ 2 = 1 := by
-  fin_cases i <;>
-    simp [EuclideanSpace.norm_eq, AEObservableResponse.e0,
-      AEObservableResponse.e1, Fin.sum_univ_two]
+export AESaturatedFairMeanCell (nativeAxis_norm_sq)
 
 /-- **Matched-axis fair `celener` estimate on the actual normalized cell.**
 The gradient moment uses the zero-boundary potential, its datum subtraction

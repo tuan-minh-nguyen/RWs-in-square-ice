@@ -1,18 +1,15 @@
-import SquareIce.Probability.Trajectories.ArrivalMeasurability
+import SquareIce.Probability.Trajectories.CadlagFiniteJumpTimeChange
+import SquareIce.Probability.Martingale.CorrectedArrivalJumpDictionary
+import Mathlib.MeasureTheory.Function.Piecewise
 import SquareIce.Probability.Trajectories.CadlagContinuousDrift
 
 /-!
 # Strong `J₁` measurability of clock-subordinated paths with continuous drift
 
-The finite-arrival stratification for the realized clock is extended to an
-arbitrary measurable holding sequence and a fixed continuous drift.  This
-covers the continuous compensator between arrivals, including an arrival at
-the right endpoint and the zero-horizon case.  It does not assume second
-countability of the `J₁` path space.
-
-The arrival construction is adapted from the current project's
-`ScaledSquareIceArrivalMeasurability.lean`; the new mathematical input is the
-general holding sequence and the genuine continuous-drift operation.
+We partition the sample space according to the number of arrivals and
+whether the last one occurs at the right endpoint. Every time change
+fixes this endpoint. We first prove measurability for the step path,
+then add the continuous drift.
 -/
 
 open Filter Function MeasureTheory ProbabilityTheory Set Topology

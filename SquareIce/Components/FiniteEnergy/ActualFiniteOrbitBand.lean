@@ -1,17 +1,16 @@
 import SquareIce.Components.CellSymmetry.AEFourfoldMeanCellAssembly
 import SquareIce.Components.Geometry.OddOpenStepCorners
-import SquareIce.Components.FiniteEnergy.FourTorusEnumeration
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 
 /-!
-# A nondegenerate almost-everywhere actual band on a finite torus orbit
+# A component band on the four-by-four torus
 
-One even-face defect on the four-torus gives sixteen translated actual
-zero-winding square-ice environments.  At the marked odd face `(1,0)`, every
-lifted component is finite: four translates have a four-point closed
-component and the other twelve have singleton components.  The law is the
-uniform law on the literal translation orbit, not an independent sign model.
-The strict band `(1/2,1]` retains exactly the twelve singleton cases.
+We translate a height with one defect at $(2,0)$ by a uniform torus vertex.
+At the odd face $(1,0)$ the component is a singleton for twelve translates.
+For the other four translates we exhibit a second face and bound the component
+by a set of four faces. We compute the second moment of the band $(1/2,1]$
+and prove that the orbit is invariant under reflection. Its transpose
+contains an environment outside the orbit.
 -/
 
 open scoped BigOperators ENNReal InnerProductSpace
@@ -22,27 +21,35 @@ namespace SquareIce
 namespace FiniteOrbitExample
 
 open Components ComponentBandBridge ComponentTranslation InfiniteVolume TorusLimit Environment Environment.Torus
-open CrossingFirstMoment.OrbitFiniteEnergy
-open CrossingFirstMoment.OrbitFiniteEnergy.FourData
 
 noncomputable section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 10000
+/-- We assign height $-1$ to every odd face and zero to every even
+face except $(2,0)$, where we assign height $-2$. -/
+def defectValue (v : Vertex 4) : ℤ :=
+  if v = (2, 0) then -2 else if (v.1.val + v.2.val) % 2 = 0 then 0 else -1
 
-/-- The only nonzero defect is `e20 = -2`; every odd value is `-1`. -/
-def defectData : FourData where
-  o10 := -1; o30 := -1; o01 := -1; o21 := -1
-  o03 := -1; o23 := -1; o12 := -1; o32 := -1
-  e00 := 0; e20 := -2; e02 := 0; e22 := 0
-  e11 := 0; e31 := 0; e13 := 0; e33 := 0
+private lemma defectValue_step (v : Vertex 4) :
+    |defectValue v - defectValue (v + vertexMod 4 (1, 0))| = 1 ∧
+    |defectValue v - defectValue (v + vertexMod 4 (0, 1))| = 1 := by
+  fin_cases v <;> decide
 
-lemma defectData_valid : Valid defectData := by
-  apply valid_of_allCenters
-  norm_num [AllCentersValid, centerValid, defectData]
-
-/-- An actual normalized periodic four-torus height. -/
-def defectHeight : TorusHeight 4 := height defectData defectData_valid
+/-- We extend the height to the plane with period four in both directions. -/
+def defectHeight : TorusHeight 4 where
+  val := ⟨fun x => defectValue (vertexMod 4 x), by decide, by
+    intro x y h
+    rcases h with rfl | rfl | rfl | rfl <;> simp only [vertexMod_add]
+    · exact (defectValue_step _).1
+    · rw [abs_sub_comm]
+      exact (defectValue_step _).1
+    · exact (defectValue_step _).2
+    · rw [abs_sub_comm]
+      exact (defectValue_step _).2⟩
+  property x := by
+    have h (n : ℕ) :
+        vertexMod n (x + ((n : ℤ), 0)) = vertexMod n x ∧
+        vertexMod n (x + (0, (n : ℤ))) = vertexMod n x := by simp [vertexMod]
+    exact ⟨congrArg defectValue (h 4).1, congrArg defectValue (h 4).2⟩
 
 /-- The marked odd face. -/
 def seed : Lattice := (1, 0)
@@ -80,8 +87,7 @@ instance (z : Vertex 4) : Decidable (nonSingleton z) := by
   unfold nonSingleton
   infer_instance
 
-/-- A proved closed finite envelope, rather than a truncation of the actual
-component. -/
+/-- A finite set containing the seed and closed under open steps. -/
 def envelope (z : Vertex 4) : Finset Lattice :=
   if z = (0, 0) then {(1, 0), (2, -1), (2, 1), (3, 0)}
   else if z = (1, 1) then {(0, -1), (1, -2), (1, 0), (2, -1)}
@@ -280,12 +286,8 @@ lemma value_eq_zero_of_nonSingleton {z : Vertex 4} (hz : nonSingleton z) :
   have hnot : ¬ actualBand.IsActiveAt () seed (sampleEnv z) := by
     rintro ⟨hC', hp, hlow, hupp⟩
     change dualRadius (normalizedHeight (sampleEnv z)) seed hC' ≤ 2 * (1 / 2 : ℝ) at hupp
-    have hr' : 1 < dualRadius (normalizedHeight (sampleEnv z)) seed hC' := by
-      apply SingletonComponent.one_lt_dualRadius_of_mem_ne odd_seed hC'
-      · rwa [normalizedHeight_sampleEnv]
-      · exact hne
     norm_num at hupp
-    linarith
+    exact hr.not_ge hupp
   have hempty : actualBand.components seed (sampleEnv z) = ∅ := by
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro i hi
@@ -325,16 +327,13 @@ end
 end FiniteOrbitExample
 end SquareIce
 
-set_option maxHeartbeats 800000
 open scoped BigOperators ENNReal InnerProductSpace Matrix
 
 /-!
 ## Reflection on the sixteen translates of the defect height
 
-The single nonzero even defect lies on the vertical reflection axis.  Hence
-reflection fixes the underlying four-torus height and permutes its sixteen
-translates.  The proof below keeps this fact separate from the generic cell
-argument; it is not inferred from finite-volume uniform-square-ice counts.
+The defect lies on the vertical reflection axis. We check that reflection
+fixes the height and permutes its sixteen translates.
 -/
 
 namespace SquareIce.FiniteOrbitExample.AEReflection
@@ -342,8 +341,6 @@ namespace SquareIce.FiniteOrbitExample.AEReflection
 open Components ComponentBandBridge ComponentTranslation InfiniteVolume TorusLimit
 open Environment Environment.Torus CelisoReflection
 open CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response FiniteCell.CelisoCorner
-open CrossingFirstMoment.OrbitFiniteEnergy
-open CrossingFirstMoment.OrbitFiniteEnergy.FourData
 open MeasureTheory ProbabilityTheory
 open SquareIce.CelisoReflection.AEObservableResponse
 
@@ -353,34 +350,20 @@ noncomputable section
 relations. -/
 lemma environment_eq_of_normalizedHeight_eq {ω η : Environment}
     (h : normalizedHeight ω = normalizedHeight η) : ω = η := by
-  apply Environment.ext
-  · funext x
-    have hω := (normalizedHeight_rep ω x).1
-    have hη := (normalizedHeight_rep η x).1
-    calc
-      ω.omega1 x = normalizedHeight ω x - normalizedHeight ω (x - (0, 1)) := hω
-      _ = normalizedHeight η x - normalizedHeight η (x - (0, 1)) := by rw [h]
-      _ = η.omega1 x := hη.symm
-  · funext x
-    have hω := (normalizedHeight_rep ω x).2
-    have hη := (normalizedHeight_rep η x).2
-    calc
-      ω.omega2 x = normalizedHeight ω (x - (1, 0)) - normalizedHeight ω x := hω
-      _ = normalizedHeight η (x - (1, 0)) - normalizedHeight η x := by rw [h]
-      _ = η.omega2 x := hη.symm
+  exact environmentHeightEquiv.injective (Subtype.ext h)
 
 /-- The defect at `(2,0)` is fixed by reflection modulo four. -/
-lemma defectData_value_reflect (z : Vertex 4) :
-    defectData.value (reflectVertex 4 z) = defectData.value z := by
+lemma defectValue_reflect (z : Vertex 4) :
+    defectValue (reflectVertex 4 z) = defectValue z := by
   fin_cases z <;> decide +kernel
 
 /-- The full periodic defect height is fixed by one-axis reflection. -/
 lemma defectHeight_reflectPoint (x : Lattice) :
     defectHeight.1.1 (reflectPoint x) = defectHeight.1.1 x := by
-  change defectData.value (vertexMod 4 (reflectPoint x)) =
-    defectData.value (vertexMod 4 x)
+  change defectValue (vertexMod 4 (reflectPoint x)) =
+    defectValue (vertexMod 4 x)
   rw [vertexMod_reflectPoint]
-  exact defectData_value_reflect _
+  exact defectValue_reflect _
 
 /-- Reflection permutes the translated normalized heights, including the
 normalization subtraction. -/
@@ -492,7 +475,6 @@ open InfiniteVolume _root_.SquareIce.CelisoTranspose.ComponentBandBridge Compone
 open InfiniteVolume.StationaryCellTrial
 open CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
 open CelisoReflection GridReflection FiniteCell.CelisoCorner
-open CrossingFirstMoment.OrbitFiniteEnergy CrossingFirstMoment.OrbitFiniteEnergy.FourData
 open Environment.Torus
 open SquareIce.CelisoReflection.AEObservableResponse
 open SquareIce.CelisoTranspose.BandResponse

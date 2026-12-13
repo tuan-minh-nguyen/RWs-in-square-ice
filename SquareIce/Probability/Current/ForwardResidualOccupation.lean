@@ -387,7 +387,6 @@ theorem integrable_qfbHoldingBracketDefectProcess_firstArrivalAfter {U : Rect}
     (martingale_qfbHoldingBracketDefectProcess V hB a start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae a.1 start s)
-    (qfbHoldingBracketDefectL1Bound_nonneg V B a start)
     (setIntegral_norm_qfbHoldingBracketDefectProcess_step_le V hB a start)
     (summable_tail_firstArrivalAfter a.1 start s)
 
@@ -403,7 +402,6 @@ theorem integral_qfbHoldingBracketDefectProcess_firstArrivalAfter {U : Rect}
     (martingale_qfbHoldingBracketDefectProcess V hB a start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae a.1 start s)
-    (qfbHoldingBracketDefectL1Bound_nonneg V B a start)
     (setIntegral_norm_qfbHoldingBracketDefectProcess_step_le V hB a start)
     (summable_tail_firstArrivalAfter a.1 start s)]
   simp [qfbHoldingBracketDefectProcess]

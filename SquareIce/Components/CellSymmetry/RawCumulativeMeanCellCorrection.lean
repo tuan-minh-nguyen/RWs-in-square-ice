@@ -342,43 +342,13 @@ theorem one_le_centreResponse_fixedPhase_pp00_mul_qq00
     SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ) hN ν hν
       (FiniteCell.pair 0 CelisoTranspose.SquareOrbit.e0)
       (FiniteCell.pair 0 CelisoTranspose.SquareOrbit.e0) := by
-  let P : Datum2 := FiniteCell.pair CelisoTranspose.SquareOrbit.e0 0
-  let Q : Datum2 := FiniteCell.pair 0 CelisoTranspose.SquareOrbit.e0
-  let a := SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ) hN ν hν P P
-  let b := SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ) hN ν hν Q Q
-  have ha : 0 ≤ a := centreResponse_fixedPhase_quadratic_nonneg G σ μ hN ν hν P
-  have hb : 0 ≤ b := centreResponse_fixedPhase_quadratic_nonneg G σ μ hN ν hν Q
-  have hyoung (t : ℝ) : 2 * t ≤ a + t ^ 2 * b := by
-    have hy := centreResponse_fixedPhase_young G σ (μ := μ) hN ν hν P (t • Q)
-    have hleft : 2 * inner ℝ P (FiniteCell.exchange (EuclideanSpace ℝ (Fin 2)) (t • Q)) = 2 * t := by
-      change 2 * inner ℝ (FiniteCell.pair CelisoTranspose.SquareOrbit.e0
-        (0 : EuclideanSpace ℝ (Fin 2)))
-        (FiniteCell.exchange (EuclideanSpace ℝ (Fin 2))
-          (t • FiniteCell.pair 0 CelisoTranspose.SquareOrbit.e0)) = 2 * t
-      rw [map_smul, real_inner_smul_right]
-      simp
-    have hscale : SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ)
-        hN ν hν (t • Q) (t • Q) = t ^ 2 * b := by
-      have hlinear_left (R S : Datum2) :
-          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ)
-            hN ν hν (t • R) S = t *
-          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ)
-            hN ν hν R S := by
-        unfold SquareIce.CelisoReflection.AEObservableResponse.centreResponse
-        simp_rw [real_inner_smul_left, integral_const_mul]
-      have hlinear_right (R S : Datum2) :
-          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ)
-            hN ν hν R (t • S) = t *
-          SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ)
-            hN ν hν R S := by
-        unfold SquareIce.CelisoReflection.AEObservableResponse.centreResponse
-        simp_rw [map_smul, real_inner_smul_right, integral_const_mul]
-      dsimp only [Q, b]
-      rw [hlinear_left, hlinear_right]
-      ring
-    rw [hleft, hscale] at hy
-    exact hy
-  exact CelisoDuality.one_le_mul_of_nonneg_of_young_family ha hb hyoung
+  refine CelisoDuality.one_le_mul_of_response_young
+    (SquareIce.CelisoReflection.AEObservableResponse.centreResponse μ (fixedPhaseObservable G σ) hN ν hν)
+    (centreResponse_fixedPhase_young G σ (μ := μ) hN ν hν) ?_
+  intro t Q
+  unfold SquareIce.CelisoReflection.AEObservableResponse.centreResponse
+  simp_rw [real_inner_smul_left, map_smul, real_inner_smul_right, integral_const_mul]
+  ring
 
 /-- Strict positivity of the pure-flux response follows from duality, not from
 nonvanishing of the random field. -/

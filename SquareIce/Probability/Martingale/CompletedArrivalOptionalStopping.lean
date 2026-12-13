@@ -57,9 +57,7 @@ lemma stoppedValue_eq_initial_add_tsum_stoppedIncrement_of_eq
   simp only [stoppedValue, hn]
   change f n ω = f 0 ω + ∑ k ∈ Finset.range n, (f (k + 1) - f k) ω
   simp only [Pi.sub_apply]
-  have htele := Finset.sum_range_sub (fun k : ℕ => f k ω) n
-  rw [show (∑ x ∈ Finset.range n, (f (x + 1) ω - f x ω)) = f n ω - f 0 ω from htele]
-  abel
+  rw [Finset.sum_range_sub (fun k : ℕ => f k ω), add_sub_cancel]
 
 variable {Ω E : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -74,6 +72,7 @@ lemma measurableSet_stopped_gt (hτ : IsStoppingTime ℱ τ) (k : ℕ) :
   rw [hset]
   exact (hτ k).compl
 
+omit [SigmaFiniteFiltration μ ℱ] in
 lemma integrable_stoppedIncrement (hf : Martingale f ℱ μ)
     (hτ : IsStoppingTime ℱ τ) (k : ℕ) :
     Integrable (stoppedIncrement f τ k) μ := by
@@ -89,8 +88,8 @@ lemma integral_stoppedIncrement (hf : Martingale f ℱ μ)
   rw [integral_sub (hf.integrable (k + 1)).integrableOn (hf.integrable k).integrableOn]
   rw [hf.setIntegral_eq (Nat.le_succ k) hA, sub_self]
 
-lemma integral_norm_stoppedIncrement_le {C : ℝ}
-    (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
+omit [NormedSpace ℝ E] [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
+lemma integral_norm_stoppedIncrement_le {C : ℝ} (hτ : IsStoppingTime ℱ τ)
     (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
       (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
     (k : ℕ) :
@@ -105,20 +104,37 @@ lemma integral_norm_stoppedIncrement_le {C : ℝ}
   rw [heq, integral_indicator (ℱ.le k _ hA)]
   exact hcond k _ hA
 
+omit [NormedSpace ℝ E] [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
+/-- For summability we only need the estimate on the events $\{τ>k\}$. -/
+theorem summable_integral_norm_stoppedIncrement
+    (hτ : IsStoppingTime ℱ τ) {C : ℝ}
+    (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
+      (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
+    (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
+    Summable fun k => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ :=
+  Summable.of_nonneg_of_le (fun _ => integral_nonneg fun _ => norm_nonneg _)
+    (integral_norm_stoppedIncrement_le hτ hcond) (htail.mul_left C)
+
+omit [NormedSpace ℝ E] [CompleteSpace E] in
+lemma tsum_lintegral_enorm_ne_top_of_summable_integral_norm
+    {G : ℕ → Ω → E} (hG_int : ∀ k, Integrable (G k) μ)
+    (hG_sum : Summable fun k => ∫ ω, ‖G k ω‖ ∂μ) :
+    (∑' k, ∫⁻ ω, ‖G k ω‖ₑ ∂μ) ≠ ∞ := by
+  have hlin (k : ℕ) : (∫⁻ ω, ‖G k ω‖ₑ ∂μ) = ‖∫ ω, ‖G k ω‖ ∂μ‖ₑ := by
+    dsimp [enorm]
+    rw [lintegral_coe_eq_integral _ (hG_int k).norm, ENNReal.coe_nnreal_eq, coe_nnnorm,
+      Real.norm_of_nonneg (integral_nonneg fun ω => norm_nonneg (G k ω))]
+    simp only [coe_nnnorm]
+  rw [funext hlin]
+  exact ENNReal.tsum_coe_ne_top_iff_summable.2 (NNReal.summable_coe.1 hG_sum.abs)
+
+omit [NormedSpace ℝ E] in
 /-- A pointwise infinite sum is integrable when all summands are integrable
 and their integrated norms are summable. -/
 lemma integrable_tsum_of_summable_integral_norm'
     {G : ℕ → Ω → E} (hG_int : ∀ k, Integrable (G k) μ)
     (hG_sum : Summable fun k => ∫ ω, ‖G k ω‖ ∂μ) :
     Integrable (fun ω => ∑' k, G k ω) μ := by
-  have hlin (k : ℕ) : (∫⁻ ω, ‖G k ω‖ₑ ∂μ) = ‖∫ ω, ‖G k ω‖ ∂μ‖ₑ := by
-    dsimp [enorm]
-    rw [lintegral_coe_eq_integral _ (hG_int k).norm, ENNReal.coe_nnreal_eq, coe_nnnorm,
-      Real.norm_of_nonneg (integral_nonneg fun ω => norm_nonneg (G k ω))]
-    simp only [coe_nnnorm]
-  have htop : (∑' k, ∫⁻ ω, ‖G k ω‖ₑ ∂μ) ≠ ∞ := by
-    rw [funext hlin]
-    exact ENNReal.tsum_coe_ne_top_iff_summable.2 (NNReal.summable_coe.1 hG_sum.abs)
   refine ⟨AEStronglyMeasurable.tsum (fun k => (hG_int k).1), ?_⟩
   rw [hasFiniteIntegral_iff_enorm]
   calc
@@ -127,33 +143,28 @@ lemma integrable_tsum_of_summable_integral_norm'
       intro ω
       exact enorm_tsum_le_tsum_enorm
     _ = ∑' k, ∫⁻ ω, ‖G k ω‖ₑ ∂μ := lintegral_tsum (fun k => (hG_int k).1.enorm)
-    _ < ∞ := lt_top_iff_ne_top.mpr htop
+    _ < ∞ := lt_top_iff_ne_top.mpr
+      (tsum_lintegral_enorm_ne_top_of_summable_integral_norm hG_int hG_sum)
 
-/-- **Unbounded optional stopping with absolute stopped variation.**  The
-second hypothesis is precisely the uniform conditional `L¹` increment bound:
-it must hold after restriction to every `ℱ k`-measurable set, not merely on
-`Set.univ`. -/
+omit [NormedSpace ℝ E] [CompleteSpace E] in
+lemma stoppedValue_ae_eq_initial_add_tsum (f : ℕ → Ω → E) (hfin : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) :
+    stoppedValue f τ =ᵐ[μ] fun ω => f 0 ω + ∑' k, stoppedIncrement f τ k ω := by
+  filter_upwards [hfin] with ω hω
+  lift τ ω to ℕ using hω with n hn
+  exact stoppedValue_eq_initial_add_tsum_stoppedIncrement_of_eq hn.symm
+
+omit [SigmaFiniteFiltration μ ℱ] in
+/-- Integrability at a stopping time with summable tail under a uniform
+conditional bound on the first absolute moment of each increment. -/
 theorem integrable_stoppedValue_of_summable_tail
     (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
-    (hfin : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) {C : ℝ} (hC : 0 ≤ C)
+    (hfin : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) {C : ℝ}
     (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
       (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
     (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
     Integrable (stoppedValue f τ) μ := by
-  have hstop : stoppedValue f τ =ᵐ[μ]
-      fun ω => f 0 ω + ∑' k, stoppedIncrement f τ k ω := by
-    filter_upwards [hfin] with ω hω
-    lift τ ω to ℕ using hω with n hn
-    exact stoppedValue_eq_initial_add_tsum_stoppedIncrement_of_eq hn.symm
-  have hnorm : Summable fun k => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ := by
-    apply Summable.of_nonneg_of_le
-      (g := fun k : ℕ => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ)
-      (f := fun k : ℕ => C * μ.real {ω | (k : WithTop ℕ) < τ ω})
-    · intro k
-      exact integral_nonneg fun ω => norm_nonneg _
-    · intro k
-      exact integral_norm_stoppedIncrement_le hf hτ hcond k
-    · exact htail.mul_left C
+  have hstop := stoppedValue_ae_eq_initial_add_tsum f hfin
+  have hnorm := summable_integral_norm_stoppedIncrement hτ hcond htail
   have hsum : Integrable (fun ω => ∑' k, stoppedIncrement f τ k ω) μ :=
     integrable_tsum_of_summable_integral_norm'
       (integrable_stoppedIncrement hf hτ) hnorm
@@ -163,25 +174,13 @@ theorem integrable_stoppedValue_of_summable_tail
 absolute stopped-variation hypotheses. -/
 theorem integral_stoppedValue_of_summable_tail
     (hf : Martingale f ℱ μ) (hτ : IsStoppingTime ℱ τ)
-    (hfin : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) {C : ℝ} (hC : 0 ≤ C)
+    (hfin : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) {C : ℝ}
     (hcond : ∀ (k : ℕ) (A : Set Ω), MeasurableSet[ℱ k] A →
       (∫ ω in A, ‖f (k + 1) ω - f k ω‖ ∂μ) ≤ C * μ.real A)
     (htail : Summable fun k : ℕ => μ.real {ω | (k : WithTop ℕ) < τ ω}) :
     ∫ ω, stoppedValue f τ ω ∂μ = ∫ ω, f 0 ω ∂μ := by
-  have hstop : stoppedValue f τ =ᵐ[μ]
-      fun ω => f 0 ω + ∑' k, stoppedIncrement f τ k ω := by
-    filter_upwards [hfin] with ω hω
-    lift τ ω to ℕ using hω with n hn
-    exact stoppedValue_eq_initial_add_tsum_stoppedIncrement_of_eq hn.symm
-  have hnorm : Summable fun k => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ := by
-    apply Summable.of_nonneg_of_le
-      (g := fun k : ℕ => ∫ ω, ‖stoppedIncrement f τ k ω‖ ∂μ)
-      (f := fun k : ℕ => C * μ.real {ω | (k : WithTop ℕ) < τ ω})
-    · intro k
-      exact integral_nonneg fun ω => norm_nonneg _
-    · intro k
-      exact integral_norm_stoppedIncrement_le hf hτ hcond k
-    · exact htail.mul_left C
+  have hstop := stoppedValue_ae_eq_initial_add_tsum f hfin
+  have hnorm := summable_integral_norm_stoppedIncrement hτ hcond htail
   have hint : ∀ k, Integrable (stoppedIncrement f τ k) μ :=
     integrable_stoppedIncrement hf hτ
   have hsum : Integrable (fun ω => ∑' k, stoppedIncrement f τ k ω) μ :=
@@ -797,13 +796,12 @@ theorem integrable_completedJumpRawProcess_firstArrivalAfter
     (i : Axis) (F : BoundedObservable) (ω : Environment) (start : Lattice) (s : ℝ≥0) :
     Integrable (stoppedValue (completedJumpRawProcess i F ω start)
       (firstArrivalAfter (s : ℝ))) (dynkinQuenchedClockSkeletonLaw ω start) := by
-  apply integrable_stoppedValue_of_summable_tail
+  exact integrable_stoppedValue_of_summable_tail
     (martingale_completedJumpRawProcess i F ω start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae ω start s)
-    (completedJumpConditionalBound_nonneg F ω)
-  · exact setIntegral_norm_completedJumpIncrement_le i F ω start
-  · exact summable_tail_firstArrivalAfter ω start s
+    (setIntegral_norm_completedJumpIncrement_le i F ω start)
+    (summable_tail_firstArrivalAfter ω start s)
 
 /-- **Completed-arrival optional stopping, expectation.**  Unlike the previous
 fixed completed-time theorem, the endpoint here is the genuinely unbounded
@@ -817,7 +815,6 @@ theorem integral_completedJumpRawProcess_firstArrivalAfter
     (martingale_completedJumpRawProcess i F ω start)
     (isStoppingTime_firstArrivalAfter s.coe_nonneg)
     (firstArrivalAfter_ne_top_ae ω start s)
-    (completedJumpConditionalBound_nonneg F ω)
     (setIntegral_norm_completedJumpIncrement_le i F ω start)
     (summable_tail_firstArrivalAfter ω start s)
   rw [h]
