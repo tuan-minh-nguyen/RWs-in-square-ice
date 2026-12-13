@@ -1,4 +1,5 @@
 import SquareIce.DKKLM.Circuit.IntermediateLevelSeparation
+import SquareIce.DKKLM.Circuit.CircuitChain
 import SquareIce.TorusLimit.PartialCircuitBlocking
 import SquareIce.Components.Annuli.ActualContinuousCircuitDefect
 
@@ -265,13 +266,14 @@ theorem interior_subset_of_enclosedOddComponent_dualCycle
     (isPreconnected_boundedComplementInterior _ (agreementCircuitPolygon_isSimple D))
     hoff hsD hsC hq
 
-/-- The selected positive circuit encloses every other marked circuit
+/-- The selected circuit of the prescribed sign encloses every other marked circuit
 around the seed whose exterior contains the initial sites of the exploration. -/
 theorem exteriorCircuit_some
     {A : Lattice → Lattice → Prop} (hAsymm : Std.Symm A)
-    {h : Lattice → ℤ} (hA : ∀ ⦃u z⦄, A u z → AgreementDiagonal h u z ∧ evenSpin h u = 1)
+    {h : Lattice → ℤ} {k : ℤ}
+    (hA : ∀ ⦃u z⦄, A u z → AgreementDiagonal h u z ∧ evenSpin h u = k)
     {V : Set Lattice} (hfin : V.Finite) {seed : Lattice} (hseed : seed ∈ enclosedOddFaces A V) :
-    ∃ (γ : List Lattice) (C : SignedAgreementCircuit h 1 γ),
+    ∃ (γ : List Lattice) (C : SignedAgreementCircuit h k γ),
       exteriorCircuit? A V seed = some γ ∧
       Pick.toReal seed ∈ boundedComplementInterior (agreementCircuitPolygon C) ∧
       (∀ ⦃u z⦄, CircuitDiagonal h γ u z → A u z) ∧
@@ -298,8 +300,8 @@ theorem exteriorCircuit_some
   have hcut {u z} (he : (dualBoundaryGraph F).Adj u z) : A u z :=
     marked_of_dualBoundaryAdj_enclosedOddComponent hAsymm
       (fun {_ _} ha => ⟨(hA ha).1.1, (hA ha).1.2.1⟩) hseed he
-  have hroot : evenSpin h p.root = 1 := (hA (hcut (p.walk.adj_snd p.isCycle.not_nil))).2
-  have C : SignedAgreementCircuit h 1 p.walk.support := by
+  have hroot : evenSpin h p.root = k := (hA (hcut (p.walk.adj_snd p.isCycle.not_nil))).2
+  have C : SignedAgreementCircuit h k p.walk.support := by
     rw [← hroot]
     exact signedAgreementCircuit_support_of_agreementDualCycle p.isCycle (fun he => (hA (hcut he)).1)
   have hsC := p.surrounds C seed Relation.ReflTransGen.refl
@@ -458,6 +460,75 @@ private lemma annulusSeed_spec (x : ℝ × ℝ) :
     OddFace (annulusSeed x) ∧ dist (Pick.toReal (annulusSeed x)) x ≤ 1 := by
   obtain ⟨hodd, hdist⟩ := Classical.choose_spec (exists_oddFace_mem_closedOddDiamond x)
   exact ⟨hodd, (dist_comm _ _).trans_le ((dist_le_l1Dist _ _).trans hdist)⟩
+
+/-- Same-sign local circuits give a circuit around the centre if their inner
+squares cover a one-step band separating the centre from the exterior. -/
+theorem exists_signedAgreementCircuit_of_annulus_cover
+    {ι : Type*} {h : Lattice → ℤ} {k : ℤ}
+    {x : ℝ × ℝ} {r R b a : ℝ} (hr : 1 ≤ r) (hb : 1 ≤ b) (hbR : b ≤ R)
+    (ha : 0 ≤ a) (y : ι → ℝ × ℝ)
+    (hcircuits : ∀ i, ∃ (γ : List Lattice) (C : SignedAgreementCircuit h k γ),
+      (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus (y i) a (2 * a) ∧
+        y i ∈ boundedComplementInterior (agreementCircuitPolygon C))
+    (hAnn : ∀ i, realSquareAnnulus (y i) a (2 * a) ⊆ realSquareAnnulus x r R)
+    (hcover : ∀ z : Lattice, b - 1 < dist (Pick.toReal z) x →
+      dist (Pick.toReal z) x ≤ b → ∃ i, Pick.toReal z ∈ Metric.closedBall (y i) a) :
+    ∃ (γ : List Lattice) (C : SignedAgreementCircuit h k γ),
+      (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R ∧
+        x ∈ boundedComplementInterior (agreementCircuitPolygon C) := by
+  let A (u v : Lattice) : Prop := AgreementDiagonal h u v ∧ evenSpin h u = k ∧
+    segment ℝ (Pick.toReal u) (Pick.toReal v) ⊆ realSquareAnnulus x r R
+  let V := outerSquareFaces x R
+  have hsymm : Std.Symm A := by
+    constructor
+    rintro u v ⟨he, hu, hseg⟩
+    exact ⟨agreementDiagonal_symm he, he.2.2.symm.trans hu, by rwa [segment_symm]⟩
+  have hblocked {v : Lattice} (hlo : b - 1 < dist (Pick.toReal v) x)
+      (hhi : dist (Pick.toReal v) x ≤ b) : v ∉ exteriorOddReachable A V := by
+    rintro ⟨w, hw, p⟩
+    obtain ⟨i, hi⟩ := hcover v hlo hhi
+    obtain ⟨δ, C, hC, hy⟩ := hcircuits i
+    have hv := DKKLMCircuitChain.closedBall_subset_interior C ha hC hy hi
+    have hmark {u z} (he : CircuitDiagonal h δ u z) : A u z := by
+      have hu : u ∈ δ := he.2.elim
+        (fun e => Consecutive.left_mem (show Consecutive δ u z from e))
+        (fun e => Consecutive.right_mem (show Consecutive δ z u from e))
+      exact ⟨he.1, (List.forall_iff_forall_mem.mp C.path.1 u hu).2,
+        (segment_subset_boundary_of_circuitDiagonal C he).trans (hC.trans (hAnn i))⟩
+    have hw₀ : (agreementCircuitPolygon C).winding (Pick.toReal w) = 0 := by
+      apply winding_zero_of_outside_outerSquare _ hw
+      intro z hz
+      simpa only [Metric.mem_closedBall, Prod.dist_eq, Real.dist_eq] using
+        (hAnn i (hC hz)).2
+    exact ((mem_boundedComplementInterior_iff_winding _ (agreementCircuitPolygon_isSimple C)
+      _).mp hv).2 ((winding_eq_of_exteriorOddWalk (A := A) C (fun ⦃u z⦄ he => hmark (u := u) (z := z) he) p).symm.trans hw₀)
+  have hout {v : Lattice} (hv : v ∈ exteriorOddReachable A V) :
+      b < dist (Pick.toReal v) x := by
+    obtain ⟨w, hw, p⟩ := hv
+    induction p with
+    | refl =>
+      exact hbR.trans_lt (lt_of_not_ge hw)
+    | @tail u v p he ih =>
+      by_contra! hv
+      have hd := dist_toReal_unitDiagonal he.1.1
+      have htri := dist_triangle (Pick.toReal u) (Pick.toReal v) x
+      exact hblocked (by linarith) hv ⟨w, hw, p.tail he⟩
+  have hseed : annulusSeed x ∈ enclosedOddFaces A V :=
+    ⟨(annulusSeed_spec x).1, fun H => (not_lt_of_ge ((annulusSeed_spec x).2.trans hb)) (hout H)⟩
+  obtain ⟨γ, C, _, hs, hmarked, _⟩ :=
+    exteriorCircuit_some hsymm (fun {_ _} ha => ⟨ha.1, ha.2.1⟩)
+      (finite_outerSquareFaces x R) hseed
+  have hbound : (agreementCircuitPolygon C).boundary ⊆ realSquareAnnulus x r R := by
+    intro z hz
+    obtain ⟨i, hi, hz⟩ := exists_original_edge_of_mem_agreementCircuitPolygon_boundary C hz
+    have he := SquareIce.PartialCircuitBlocking.consecutive_getElem hi
+    exact (hmarked ⟨Consecutive.rel C.path.2 he, Or.inl he⟩).2.2 hz
+  refine ⟨γ, C, hbound, ?_⟩
+  refine interior_of_mem_preconnected (convex_closedBall x 1).isPreconnected
+    (fun z hz hzB => ?_) (annulusSeed_spec x).2 hs (Metric.mem_closedBall_self zero_le_one)
+  have hdist := (hbound hzB).1
+  rw [Metric.mem_closedBall, Prod.dist_eq, Real.dist_eq, Real.dist_eq] at hz
+  exact (not_lt_of_ge (hz.trans hr)) hdist
 
 /-- The positive circuit selected from the real annulus. -/
 noncomputable def annulusExteriorCircuit? (h : Lattice → ℤ) (x : ℝ × ℝ)

@@ -59,6 +59,21 @@ entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)
 [identify the limiting spin law](Plane/SpinLimit.lean#L84-L97). By finite
 energy we prove [crossing bounds for bounded widths](Plane/BoundedWidthCrossing.lean#L201-L211)
 and [circuit bounds for bounded radii](Plane/BoundedRadiusArms.lean#L176-L185).
-The constants depend on the cutoffs. In a [separate proof of the anchored
-tails](Annulus/TailFromCircuits.lean#L144-L167) we assume exterior crossing
-and circuit estimates above those cutoffs.
+The constants depend on the cutoffs.
+
+Using the finite E8 association inequality, we prove positive association
+for clopen events increasing in spins of one sign after fixing a finite
+pattern of even spins. [Plane association](Plane/EvenSpinAssociation.lean)
+
+Using the exterior-conditional single-circuit estimate of
+[DKKLM, Corollary 16.6](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault6),
+we combine same-sign local circuits in an annulus of radii $r$ and $5r/4$.
+Using two such annuli, we bound the probability of a nested pair with
+opposite signs between the two arm boundaries at $R=2r$.
+[Same-sign circuits](Annulus/AnnularGluing.lean) · [Opposite signs](Annulus/CircuitTail.lean)
+
+Using this estimate, the exterior-conditional rectangle tail above a fixed
+width and finite energy at bounded scales, we derive both unpinned estimates
+in the form required by the main proofs. The large-width conditional crossing
+estimate and the scale-uniform conditional single-circuit estimate for large doubled
+annuli enter as hypotheses. [Reduction](Annulus/TailFromCircuits.lean#L298)

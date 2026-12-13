@@ -128,9 +128,63 @@ private theorem annulusEvenFaces_zero_subset (x : ℝ × ℝ) {r R : ℝ} (h : r
   rw [mem_annulusEvenFaces] at hz ⊢
   exact ⟨hz.1, hz.2.1, hz.2.2.trans h⟩
 
-/-- A single-circuit lower bound of `δ` under each exterior observation
-gives a zero-count event of mass at least `δ ^ 2` times the exterior
-mass on annuli with outer radius eight times the inner radius. -/
+/-- Earlier exterior conditioning remains valid when revealing the outer
+circuit before applying the lower bound in the inner band. -/
+theorem measure_one_le_signedK_of_separated_circuit_bounds
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (x : ℝ × ℝ)
+    {r R a b c d δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (ha : r + 1 ≤ a) (hgap : b < c) (hd : d < R - 1)
+    (hinner : ∀ F : Set PlaneSpinState,
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 b)] F →
+      ENNReal.ofReal δ * μ F ≤ μ (F ∩ planeAnnularCircuitEvent x a b (-1)))
+    (houter : ∀ F : Set PlaneSpinState,
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 d)] F →
+      ENNReal.ofReal δ * μ F ≤ μ (F ∩ planeAnnularCircuitEvent x c d 1))
+    (hbR : b ≤ R) (hshift : r + 1 ≤ R - 1) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E) :
+    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+      ENNReal.ofReal (1 - δ ^ 2) * μ E := by
+  let I := planeAnnularCircuitEvent x a b (-1)
+  let O := planeAnnularCircuitEvent x c d 1
+  have hEo := annulusExteriorSigma_antitone
+    (annulusEvenFaces_zero_subset x (show d ≤ R by linarith)) E hE
+  have hEi := annulusExteriorSigma_antitone (annulusEvenFaces_zero_subset x hbR) E hE
+  have hO : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 b)] O := by
+    apply measurableSet_planeAnnularCircuitEvent_of_disjoint
+    rw [Finset.disjoint_left]
+    intro z hzO hzI
+    rw [mem_annulusEvenFaces] at hzO hzI
+    exact (not_lt_of_ge (hzO.2.1.trans hzI.2.2)) hgap
+  have ho := houter E hEo
+  have hi := hinner (E ∩ O) (hEi.inter hO)
+  have hmass : ENNReal.ofReal (δ ^ 2) * μ E ≤ μ (E ∩ (O ∩ I)) := by
+    rw [ENNReal.ofReal_pow hδ.le, pow_two, mul_assoc, ← inter_assoc]
+    exact (mul_le_mul_right ho _).trans hi
+  have hmass' : δ ^ 2 * μ.real E ≤ μ.real (E ∩ (O ∩ I)) := by
+    have h := ENNReal.toReal_mono (measure_ne_top μ _) hmass
+    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg δ)] at h
+  have hsub : E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)} ⊆
+      E \ (O ∩ I) := by
+    rintro ω ⟨hω, hk⟩
+    refine ⟨hω, ?_⟩
+    rintro ⟨⟨γ, C, hC, hxC⟩, ⟨η, D, hD, hxD⟩⟩
+    have hzero := continuousSignedK_eq_zero_of_separated_circuits hshift ha hgap hd C D hC hD hxC hxD
+    change 1 ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1) at hk
+    rw [hzero] at hk
+    omega
+  have hmeas : MeasurableSet (O ∩ I) :=
+    (measurableSet_planeAnnularCircuitEvent _ _ _ _).inter
+      (measurableSet_planeAnnularCircuitEvent _ _ _ _)
+  have hpart := measureReal_inter_add_sdiff (μ := μ) (s := E) hmeas
+  have hreal : μ.real (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω)
+      x r R hshift 1 (-1)}) ≤ (1 - δ ^ 2) * μ.real E := by
+    linarith [measureReal_mono (μ := μ) hsub]
+  have hconv := ENNReal.ofReal_le_ofReal hreal
+  have hδ_sq : δ ^ 2 < 1 := pow_lt_one₀ hδ.le hδ₁ (by decide)
+  rwa [ofReal_measureReal, ENNReal.ofReal_mul (sub_nonneg.mpr hδ_sq.le), ofReal_measureReal] at hconv
+
+
+/-- Two disjoint doubled subannuli fit inside the annulus of ratio eight. -/
 theorem measure_one_le_signedK_of_single_circuit_bounds
     (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (x : ℝ × ℝ) {r δ : ℝ}
     (hr : 4 ≤ r) (hδ : 0 < δ) (hδ₁ : δ < 1)
@@ -142,49 +196,29 @@ theorem measure_one_le_signedK_of_single_circuit_bounds
     (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (8 * r))] E) :
     μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1)}) ≤
       ENNReal.ofReal (1 - δ ^ 2) * μ E := by
-  let a := r + 1
-  let b := 3 * r
-  let I := planeAnnularCircuitEvent x a (2 * a) (-1)
-  let O := planeAnnularCircuitEvent x b (2 * b) 1
-  have hEo : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * b))] E :=
-    annulusExteriorSigma_antitone (annulusEvenFaces_zero_subset x (by dsimp [b]; linarith)) E hE
-  have hEi : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E :=
-    annulusExteriorSigma_antitone (annulusEvenFaces_zero_subset x (by dsimp [a]; linarith)) E hE
-  have hab : 2 * a < b := by dsimp [a, b]; linarith
-  have hO : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] O := by
-    apply measurableSet_planeAnnularCircuitEvent_of_disjoint
-    rw [Finset.disjoint_left]
-    intro z hzO hzI
-    rw [mem_annulusEvenFaces] at hzO hzI
-    exact (not_lt_of_ge (hzO.2.1.trans hzI.2.2)) hab
-  have ho := hcircuits b (by dsimp [b]; linarith) 1 (Or.inl rfl) E hEo
-  have hi := hcircuits a (by dsimp [a]; linarith) (-1) (Or.inr rfl) (E ∩ O) (hEi.inter hO)
-  have hmass : ENNReal.ofReal (δ ^ 2) * μ E ≤ μ (E ∩ (O ∩ I)) := by
-    rw [ENNReal.ofReal_pow hδ.le, pow_two, mul_assoc, ← inter_assoc]
-    exact (mul_le_mul_right ho _).trans hi
-  have hmass' : δ ^ 2 * μ.real E ≤ μ.real (E ∩ (O ∩ I)) := by
-    have h := ENNReal.toReal_mono (measure_ne_top μ _) hmass
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg δ)] at h
-  have hsub : E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1)} ⊆
-      E \ (O ∩ I) := by
-    rintro ω ⟨hω, hk⟩
-    refine ⟨hω, ?_⟩
-    rintro ⟨⟨γ, C, hC, hxC⟩, ⟨η, D, hD, hxD⟩⟩
-    have hzero := continuousSignedK_eq_zero_of_separated_circuits hshift le_rfl hab
-      (show 2 * b < 8 * r - 1 by dsimp [b]; linarith) C D hC hD hxC hxD
-    change 1 ≤ continuousSignedK (planeHeight ω) x r (8 * r) hshift 1 (-1) at hk
-    rw [hzero] at hk
-    omega
-  have hmeas : MeasurableSet (O ∩ I) :=
-    (measurableSet_planeAnnularCircuitEvent _ _ _ _).inter
-      (measurableSet_planeAnnularCircuitEvent _ _ _ _)
-  have hpart := measureReal_inter_add_sdiff (μ := μ) (s := E) hmeas
-  have hreal : μ.real (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω)
-      x r (8 * r) hshift 1 (-1)}) ≤ (1 - δ ^ 2) * μ.real E := by
-    linarith [measureReal_mono (μ := μ) hsub]
-  have hconv := ENNReal.ofReal_le_ofReal hreal
-  have hδ_sq : δ ^ 2 < 1 := pow_lt_one₀ hδ.le hδ₁ (by decide)
-  rwa [ofReal_measureReal, ENNReal.ofReal_mul (sub_nonneg.mpr hδ_sq.le), ofReal_measureReal] at hconv
+  exact measure_one_le_signedK_of_separated_circuit_bounds μ x hδ hδ₁
+    (a := r + 1) (b := 2 * (r + 1)) (c := 3 * r) (d := 2 * (3 * r))
+    le_rfl (by linarith) (by linarith) (hcircuits _ (by linarith) _ (Or.inr rfl))
+    (hcircuits _ (by linarith) _ (Or.inl rfl)) (by linarith) hshift hE
+
+/-- Two annuli of ratio five quarters fit between the two arm boundaries
+of a doubled annulus once the inner radius is at least sixteen. -/
+theorem measure_one_le_signedK_of_thin_circuit_bounds
+    (μ : Measure PlaneSpinState) [IsFiniteMeasure μ] (x : ℝ × ℝ) {r δ : ℝ}
+    (hr : 16 ≤ r) (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcircuits : ∀ a : ℝ, r ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ F : Set PlaneSpinState,
+      MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (5 / 4 * a))] F →
+      ENNReal.ofReal δ * μ F ≤ μ (F ∩ planeAnnularCircuitEvent x a (5 / 4 * a) κ))
+    (hshift : r + 1 ≤ 2 * r - 1) {E : Set PlaneSpinState}
+    (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E) :
+    μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift 1 (-1)}) ≤
+      ENNReal.ofReal (1 - δ ^ 2) * μ E := by
+  exact measure_one_le_signedK_of_separated_circuit_bounds μ x hδ hδ₁
+    (a := 9 / 8 * r) (b := 5 / 4 * (9 / 8 * r))
+    (c := 3 / 2 * r) (d := 5 / 4 * (3 / 2 * r))
+    (by linarith) (by linarith) (by linarith) (hcircuits _ (by linarith) _ (Or.inr rfl))
+    (hcircuits _ (by linarith) _ (Or.inl rfl)) (by linarith) hshift hE
 
 /-- Uniform single-circuit estimates on doubled annuli suffice for a
 power-law bound on the first signed threshold at large ratios. -/

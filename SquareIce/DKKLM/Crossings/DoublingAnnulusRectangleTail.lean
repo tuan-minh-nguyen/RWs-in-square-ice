@@ -236,6 +236,46 @@ theorem exists_doubling_geometric_tail_of_crossings_and_threshold_one
 
 open UnpinnedDKKLM Client
 
+/-- A uniform buffered lattice tail implies the log-linear bound on
+the unpinned spin law, for the same initial sign and with prefactor one. -/
+theorem exists_unpinned_real_crossing_tail_of_buffered_bound
+    (π : ProbabilityMeasure Environment) {q : ℝ} (hq : 0 < q) (hq₁ : q < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw π : Measure PlaneSpinState)
+          (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+            ENNReal.ofReal q ^ k * (planeSpinLaw π : Measure PlaneSpinState) E) :
+    ∃ p ∈ Ioo (0 : ℝ) 1, ∀ (d : Fin 4) (a b w ℓ : ℝ),
+      2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w → ∀ k : ℕ,
+        (planeSpinLaw π : Measure PlaneSpinState)
+          {ω | 2 * k ≤ realOrderedCrossingCount (planeHeight ω) d a b w ℓ} ≤
+            ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ k) := by
+  let p := 1 - q
+  have hp : 0 < p := sub_pos.mpr hq₁
+  have hp₁ : p < 1 := sub_lt_self _ hq
+  refine ⟨p, ⟨hp, hp₁⟩, ?_⟩
+  intro d a b w ℓ hw hwℓ hℓ k
+  let v := rectangleComparisonCenter d a b w
+  let n := ⌊w⌋₊
+  have hn : 0 < n := Nat.succ_le_iff.mp (by
+    simpa only [Nat.floor_one] using Nat.floor_mono (show 1 ≤ w by linarith) : 1 ≤ n)
+  have hpρ : p ^ (ℓ / w) ≤ p := by
+    have hρ : 1 ≤ ℓ / w := (one_le_div (by linarith)).mpr hwℓ
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp hp₁.le hρ
+  have hq' : q ≤ 1 - p ^ (ℓ / w) := by dsimp [p] at hpρ ⊢; linarith
+  calc
+    _ ≤ (planeSpinLaw π : Measure PlaneSpinState)
+        {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)} := by
+      apply measure_mono
+      intro ω hω
+      exact hasOrderedCrossings_of_realRectangle (by linarith) hℓ
+        ((le_realOrderedCrossingCount_iff (planeHeight ω) d (by linarith) hℓ k).mp hω)
+    _ ≤ ENNReal.ofReal q ^ k := by
+      simpa only [univ_inter, measure_univ, mul_one] using hcross v n d k hn univ MeasurableSet.univ
+    _ ≤ ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ k) := by
+      rw [← ENNReal.ofReal_pow hq.le]
+      exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ hq.le hq' _)
+
 /-- The buffered lattice estimate gives the claimed tail in a real
 rectangle on the arrow marginal. The two source signs account for the
 factor of two. -/

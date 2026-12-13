@@ -188,7 +188,8 @@ theorem inv_pow_mul_le_e8Plane_planePatternCell
   rw [← hcard, pow_add, mul_inv_rev, mul_assoc]
   exact h
 
-private lemma eventually_vertexMod_injOn (D : Finset Lattice) :
+/-- A fixed finite set embeds in every sufficiently large even torus. -/
+lemma eventually_vertexMod_injOn (D : Finset Lattice) :
     ∀ᶠ k : ℕ in atTop, Set.InjOn (vertexMod (2 * (k + 1))) (↑D : Set Lattice) := by
   have hevent : ∀ᶠ k : ℕ in atTop, ∀ x ∈ D, ∀ y ∈ D,
       x ≠ y → vertexMod (2 * (k + 1)) x ≠ vertexMod (2 * (k + 1)) y := by

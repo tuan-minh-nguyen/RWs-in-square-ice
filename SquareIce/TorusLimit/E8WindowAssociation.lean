@@ -118,6 +118,56 @@ private theorem e8PMF_reveal_projected_mass [Nonempty (ZeroWindingEnvironment L)
   change p.toOuterMeasure (e8SignedEvent A ∩ T) / p.toOuterMeasure T = _
   rw [heq, hd]
 
+/-- The raw E8 law has positive association of decreasing signed events
+after an exact finite reveal, written without dividing by the reveal mass. -/
+theorem e8PMF_reveal_decreasing_association [Nonempty (ZeroWindingEnvironment L)]
+    (hL : Even L) (c : ℝ≥0) (hc : 1 ≤ c) (R : EvenSpinReveal L)
+    {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B) :
+    let μ := (e8PMF L c hc).toMeasure
+    let P := toSpinState ⁻¹' R.event
+    μ.real (P ∩ e8SignedEvent A) * μ.real (P ∩ e8SignedEvent B) ≤
+      μ.real P * μ.real (P ∩ (e8SignedEvent A ∩ e8SignedEvent B)) := by
+  let p := e8PMF L c hc
+  let μ := p.toMeasure
+  let P := toSpinState ⁻¹' R.event
+  change μ.real (P ∩ e8SignedEvent A) * μ.real (P ∩ e8SignedEvent B) ≤
+    μ.real P * μ.real (P ∩ (e8SignedEvent A ∩ e8SignedEvent B))
+  have hm (S : Set (State L)) : μ.real S = (p.toOuterMeasure S).toReal := by
+    rw [Measure.real, PMF.toMeasure_apply_eq_toOuterMeasure_apply _ (Set.toFinite S).measurableSet]
+  by_cases hP : 0 < μ.real P
+  · have hpos : 0 < p.toOuterMeasure P := by
+      rw [hm] at hP
+      exact ENNReal.toReal_pos_iff.mp hP |>.1
+    obtain ⟨a, ha, has⟩ : ∃ a ∈ P, a ∈ p.support := by
+      by_contra! h
+      exact hpos.ne' ((PMF.toOuterMeasure_apply_eq_zero_iff p P).mpr
+        (Set.disjoint_left.mpr fun x hs hp => h x hp hs))
+    have h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support :=
+      ⟨toSpinState a, ha, (PMF.mem_support_map_iff toSpinState p (toSpinState a)).mpr ⟨a, has, rfl⟩⟩
+    have hR : ∀ a ∈ p.support, a ∈ P ↔ toSpinState a ∈ R.event := fun _ _ => Iff.rfl
+    have hassoc := projected_decreasing_event_comparison hL c hc R h hA hB
+    dsimp only at hassoc
+    rw [← Set.preimage_inter, e8PMF_reveal_projected_mass c hc R h hR,
+      e8PMF_reveal_projected_mass c hc R h hR, e8PMF_reveal_projected_mass c hc R h hR] at hassoc
+    change p.toOuterMeasure (P ∩ e8SignedEvent A) / p.toOuterMeasure P *
+        (p.toOuterMeasure (P ∩ e8SignedEvent B) / p.toOuterMeasure P) ≤
+      p.toOuterMeasure (P ∩ e8SignedEvent (A ∩ B)) / p.toOuterMeasure P at hassoc
+    have hfinite : p.toOuterMeasure (P ∩ e8SignedEvent (A ∩ B)) / p.toOuterMeasure P ≠ ∞ :=
+      ENNReal.div_ne_top (pmf_mass_ne_top _ _) hpos.ne'
+    have hreal := ENNReal.toReal_mono hfinite hassoc
+    simp only [ENNReal.toReal_mul, ENNReal.toReal_div, ← hm] at hreal
+    rw [show e8SignedEvent (A ∩ B) = e8SignedEvent A ∩ e8SignedEvent B by rfl,
+      div_mul_div_comm] at hreal
+    have hmul := (div_le_div_iff₀ (mul_pos hP hP) hP).mp hreal
+    apply le_of_mul_le_mul_right _ hP
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using hmul
+  · have hzero : μ.real P = 0 := le_antisymm (le_of_not_gt hP) measureReal_nonneg
+    have hzeroA : μ.real (P ∩ e8SignedEvent A) = 0 := le_antisymm
+      ((measureReal_mono Set.inter_subset_left).trans_eq hzero) measureReal_nonneg
+    simp [hzero, hzeroA]
+
 /-- The E8 association comparison with a connected open reveal and the
 literal both-zero-winding event. -/
 theorem e8PMF_openBoundary_zeroWinding_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]

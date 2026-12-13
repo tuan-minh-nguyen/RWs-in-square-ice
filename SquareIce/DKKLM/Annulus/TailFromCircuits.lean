@@ -1,3 +1,4 @@
+import SquareIce.DKKLM.Annulus.AnnularGluing
 import SquareIce.DKKLM.Crossings.DoublingAnnulusRectangleTail
 import SquareIce.DKKLM.Plane.BoundedRadiusArms
 
@@ -141,6 +142,68 @@ theorem exists_actualContinuousK_quadratic_tail_of_crossings_and_single_circuits
       exact ENNReal.ofReal_le_ofReal (by linarith)
 
 
+private theorem exists_buffered_crossing_tail_of_large_widths
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (W : ℕ) {q : ℝ} (hq : 0 < q) (hq₁ : q < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), W < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+            ENNReal.ofReal q ^ k * (planeSpinLaw H.law : Measure PlaneSpinState) E) :
+    ∃ q' : ℝ, 0 < q' ∧ q' < 1 ∧
+      ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), 0 < n →
+        ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+              ENNReal.ofReal q' ^ k * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
+  let P := planeSpinLaw H.law
+  have hP : Tendsto (e8Sequence ∘ id) atTop (𝓝 P) := by
+    simpa only [Function.comp_id] using tendsto_e8Sequence_planeSpinLaw H U
+  obtain ⟨p, hp, hp₁, hfiniteCross⟩ := exists_exterior_boundedWidth_crossing_tail tendsto_id hP W
+  let q' := max p q
+  refine ⟨q', hq.trans_le (le_max_right _ _), max_lt_iff.mpr ⟨hp₁, hq₁⟩, ?_⟩
+  intro v n d k _ E hE
+  by_cases hn : n ≤ W
+  · have hE' := annulusExteriorSigma_antitone (crossingEvenFaces_subset_bufferedCrossingEvenFaces v n d) E hE
+    obtain ⟨B, hB, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hE'
+    have hf := ENNReal.ofReal_le_ofReal (hfiniteCross v n d 1 k hn B hB)
+    rw [ofReal_measureReal, ENNReal.ofReal_mul (pow_nonneg hp.le _),
+      ENNReal.ofReal_pow hp.le, ofReal_measureReal] at hf
+    refine hf.trans ?_
+    gcongr
+    exact le_max_left _ _
+  · refine (hcross v n d k (lt_of_not_ge hn) E hE).trans ?_
+    gcongr
+    exact le_max_right _ _
+
+private theorem exists_doubling_circuit_bound_of_large_radii
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (N : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcircuits : ∀ (x : ℝ × ℝ) (a : ℝ), 4 ≤ a → (N : ℝ) < a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
+        ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
+          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ)) :
+    ∃ δ' : ℝ, 0 < δ' ∧ δ' < 1 ∧
+      ∀ (x : ℝ × ℝ) (a : ℝ), 4 ≤ a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+        ∀ (E : Set PlaneSpinState),
+          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
+          ENNReal.ofReal δ' * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
+            (planeSpinLaw H.law : Measure PlaneSpinState)
+              (E ∩ planeAnnularCircuitEvent x a (2 * a) κ) := by
+  let P := planeSpinLaw H.law
+  have hP : Tendsto (e8Sequence ∘ id) atTop (𝓝 P) := by
+    simpa only [Function.comp_id] using tendsto_e8Sequence_planeSpinLaw H U
+  let ε := ((32 : ℝ) ^ (4 * N + 3) ^ 2)⁻¹
+  let δ' := min δ ε
+  refine ⟨δ', lt_min hδ (by dsimp [ε]; positivity), (min_le_left _ _).trans_lt hδ₁, ?_⟩
+  intro x a ha κ hκ E hE
+  by_cases haN : a ≤ N
+  · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_right _ _)) _).trans
+      (measure_planeAnnularCircuitEvent_lower_of_bounded_radius tendsto_id hP x ha N haN κ hκ hE)
+  · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_left _ _)) _).trans
+      (hcircuits x a ha (lt_of_not_ge haN) κ hκ E hE)
+
 /-- Both conclusions of the manuscript crossing and arm proposition
 follow from the exterior rectangle and single-circuit estimates above
 fixed cutoffs. Finite energy supplies the two bounded ranges. -/
@@ -165,47 +228,115 @@ theorem exists_rectangularLimit_crossing_and_arm_tails_of_large_scale_estimates
       (∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R → ∀ (hshift : r + 1 ≤ R - 1) (k : ℕ),
         (H.law : Measure Environment) {ω | k ≤ actualContinuousK ω x r R hshift} ≤
           2 * ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2))) := by
-  let P := planeSpinLaw H.law
-  let μ : Measure PlaneSpinState := P
-  have hP : Tendsto (e8Sequence ∘ id) atTop (𝓝 P) := by
-    simpa only [Function.comp_id] using tendsto_e8Sequence_planeSpinLaw H U
-  obtain ⟨p, hp, hp₁, hfiniteCross⟩ := exists_exterior_boundedWidth_crossing_tail tendsto_id hP W
-  let q' := max p q
-  let ε := ((32 : ℝ) ^ (4 * N + 3) ^ 2)⁻¹
-  let δ' := min δ ε
-  have hq' : 0 < q' := hq.trans_le (le_max_right _ _)
-  have hq'₁ : q' < 1 := max_lt_iff.mpr ⟨hp₁, hq₁⟩
-  have hδ' : 0 < δ' := lt_min hδ (by dsimp [ε]; positivity)
-  have hδ'₁ : δ' < 1 := (min_le_left _ _).trans_lt hδ₁
-  have hcross' (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ) (_hn : 0 < n)
-      (E : Set PlaneSpinState) (hE : MeasurableSet[
-        annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E) :
-      μ (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
-        ENNReal.ofReal q' ^ k * μ E := by
-    by_cases hn : n ≤ W
-    · have hE' := annulusExteriorSigma_antitone (crossingEvenFaces_subset_bufferedCrossingEvenFaces v n d) E hE
-      obtain ⟨B, hB, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hE'
-      have hf := ENNReal.ofReal_le_ofReal (hfiniteCross v n d 1 k hn B hB)
-      rw [ofReal_measureReal, ENNReal.ofReal_mul (pow_nonneg hp.le _),
-        ENNReal.ofReal_pow hp.le, ofReal_measureReal] at hf
-      refine hf.trans ?_
-      gcongr
-      exact le_max_left _ _
-    · refine (hcross v n d k (lt_of_not_ge hn) E hE).trans ?_
-      gcongr
-      exact le_max_right _ _
-  have hcirc' (x : ℝ × ℝ) (a : ℝ) (ha : 4 ≤ a) (κ : ℤ) (hκ : κ = 1 ∨ κ = -1)
-      (E : Set PlaneSpinState) (hE :
-        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E) :
-      ENNReal.ofReal δ' * μ E ≤ μ (E ∩ planeAnnularCircuitEvent x a (2 * a) κ) := by
-    by_cases haN : a ≤ N
-    · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_right _ _)) _).trans
-        (measure_planeAnnularCircuitEvent_lower_of_bounded_radius tendsto_id hP x ha N haN κ hκ hE)
-    · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_left _ _)) _).trans
-        (hcircuits x a ha (lt_of_not_ge haN) κ hκ E hE)
+  obtain ⟨q', hq', hq'₁, hcross'⟩ :=
+    exists_buffered_crossing_tail_of_large_widths H U W hq hq₁ hcross
+  obtain ⟨δ', hδ', hδ'₁, hcirc'⟩ := exists_doubling_circuit_bound_of_large_radii H U N hδ hδ₁ hcircuits
   obtain ⟨β, hβ, ht⟩ := exists_actualContinuousK_quadratic_tail_of_crossings_and_single_circuits
     H.law hq' hq'₁ hδ' hδ'₁ hcross' hcirc'
   exact ⟨q', β, hq', hq'₁, hβ, fun d a b w ℓ hw hℓ k =>
     measure_realOrderedCrossingCount_le_of_buffered_crossing_tail H.law hcross' d hw hℓ k, ht⟩
+
+
+/-- The conditional quadratic tail on the plane spin law follows from the
+large-width buffered crossings and the large-radius thin-annulus circuits.
+Finite energy supplies both bounded ranges. -/
+theorem exists_rectangularLimit_conditional_quadratic_tail_of_thin_circuits
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (W N : ℕ) {q δ : ℝ} (hq : 0 < q) (hq₁ : q < 1) (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), W < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+            ENNReal.ofReal q ^ k * (planeSpinLaw H.law : Measure PlaneSpinState) E)
+    (hcircuits : ∀ (x : ℝ × ℝ) (a : ℝ), (N : ℝ) < a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (5 / 4 * a))] E →
+        ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ planeAnnularCircuitEvent x a (5 / 4 * a) κ)) :
+    ∃ β : ℝ, 0 < β ∧
+      ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+        ∀ (hshift : r + 1 ≤ R - 1) (k : ℕ) (E : Set PlaneSpinState),
+          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+            ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2)) * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
+  let P := planeSpinLaw H.law
+  let μ : Measure PlaneSpinState := P
+  let M := max N 16
+  have hP : Tendsto (e8Sequence ∘ id) atTop (𝓝 P) := by
+    simpa only [Function.comp_id] using tendsto_e8Sequence_planeSpinLaw H U
+  obtain ⟨q', hq', hq'₁, hcross'⟩ :=
+    exists_buffered_crossing_tail_of_large_widths H U W hq hq₁ hcross
+  obtain ⟨p, hp, hp₁, hfinite⟩ := exists_exterior_boundedRadius_signedK_tail tendsto_id hP M
+  let ρ := max p (1 - δ ^ 2)
+  have hρ : 0 < ρ := hp.trans_le (le_max_left _ _)
+  have hρ₁ : ρ < 1 := max_lt_iff.mpr ⟨hp₁, sub_lt_self _ (sq_pos_of_pos hδ)⟩
+  have hone (x : ℝ × ℝ) (r : ℝ) (hr : 4 ≤ r) (hshift : r + 1 ≤ 2 * r - 1)
+      (E : Set PlaneSpinState)
+      (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E) :
+      μ (E ∩ {ω | 1 ≤ continuousSignedK (planeHeight ω) x r (2 * r) hshift 1 (-1)}) ≤
+        ENNReal.ofReal ρ * μ E := by
+    by_cases hrM : r ≤ M
+    · have h := hfinite x r hr hrM hshift 1 E hE
+      rw [pow_one] at h
+      exact h.trans (mul_le_mul_left (ENNReal.ofReal_le_ofReal (le_max_left p (1 - δ ^ 2))) _)
+    · have hNr : (N : ℝ) < r :=
+        (show (N : ℝ) ≤ M by exact_mod_cast le_max_left N 16).trans_lt (lt_of_not_ge hrM)
+      have hr16 : (16 : ℝ) ≤ r :=
+        (show (16 : ℝ) ≤ M by exact_mod_cast le_max_right N 16).trans (le_of_not_ge hrM)
+      exact (measure_one_le_signedK_of_thin_circuit_bounds μ x hr16 hδ hδ₁
+        (fun a ha => hcircuits x a (hNr.trans_le ha)) hshift hE).trans
+        (mul_le_mul_left (ENNReal.ofReal_le_ofReal (le_max_right p (1 - δ ^ 2))) _)
+  obtain ⟨c, hc, hc₁, hgeom⟩ :=
+    exists_doubling_geometric_tail_of_crossings_and_threshold_one μ 1 (-1) hq' hq'₁ hρ hρ₁ hcross' hone
+  exact exists_continuousSignedK_quadratic_tail_of_doubling μ 1 (-1) hc hc₁ hgeom
+
+/-- The two bounds on the unpinned law follow from the buffered rectangle
+estimate at large widths and the exterior-conditional estimate for single
+circuits on doubled annuli. Finite energy covers the bounded scales. -/
+theorem exists_rectangularLimit_unpinned_tails_of_doubling_circuits
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (W N : ℕ) {q δ : ℝ} (hq : 0 < q) (hq₁ : q < 1) (hδ : 0 < δ) (hδ₁ : δ < 1)
+    (hcross : ∀ (v : Lattice) (n : ℕ) (d : Fin 4) (k : ℕ), W < n →
+      ∀ (E : Set PlaneSpinState), MeasurableSet[annulusExteriorSigma (bufferedCrossingEvenFaces v n d)] E →
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          (E ∩ {ω | HasOrderedCrossings (planeHeight ω) v n d 1 (2 * k)}) ≤
+            ENNReal.ofReal q ^ k * (planeSpinLaw H.law : Measure PlaneSpinState) E)
+    (hcircuits : ∀ (x : ℝ × ℝ) (a : ℝ), 4 ≤ a → (N : ℝ) < a → ∀ κ : ℤ, (κ = 1 ∨ κ = -1) →
+      ∀ (E : Set PlaneSpinState),
+        MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E →
+        ENNReal.ofReal δ * (planeSpinLaw H.law : Measure PlaneSpinState) E ≤
+          (planeSpinLaw H.law : Measure PlaneSpinState) (E ∩ planeAnnularCircuitEvent x a (2 * a) κ)) :
+    ∃ p β : ℝ, p ∈ Ioo (0 : ℝ) 1 ∧ 0 < β ∧
+      (∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w → ∀ k : ℕ,
+        (planeSpinLaw H.law : Measure PlaneSpinState)
+          {ω | 2 * k ≤ realOrderedCrossingCount (planeHeight ω) d a b w ℓ} ≤
+            ENNReal.ofReal ((1 - p ^ (ℓ / w)) ^ k)) ∧
+      ∀ (x : ℝ × ℝ) (r R : ℝ), 4 ≤ r → 2 * r ≤ R →
+        ∀ (hshift : r + 1 ≤ R - 1) (k : ℕ) (E : Set PlaneSpinState),
+          MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 R)] E →
+          (planeSpinLaw H.law : Measure PlaneSpinState)
+            (E ∩ {ω | k ≤ continuousSignedK (planeHeight ω) x r R hshift 1 (-1)}) ≤
+            ENNReal.ofReal ((r / R) ^ (β * (k : ℝ) ^ 2)) * (planeSpinLaw H.law : Measure PlaneSpinState) E := by
+  let μ : Measure PlaneSpinState := planeSpinLaw H.law
+  obtain ⟨δ', hδ', hδ'₁, hcirc'⟩ := exists_doubling_circuit_bound_of_large_radii H U N hδ hδ₁ hcircuits
+  have hcircuitsReal (x : ℝ × ℝ) (a : ℝ) (ha : 4 ≤ a) (κ : ℤ) (hκ : κ = 1 ∨ κ = -1)
+      (E : Set PlaneSpinState) (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * a))] E) :
+      δ' * μ.real E ≤ μ.real (E ∩ planeAnnularCircuitEvent x a (2 * a) κ) := by
+    have h := ENNReal.toReal_mono (measure_ne_top μ _) (hcirc' x a ha κ hκ E hE)
+    simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal hδ'.le, measureReal_def] using h
+  have hthin (x : ℝ × ℝ) (a : ℝ) (ha : (128 : ℝ) < a) (κ : ℤ) (hκ : κ = 1 ∨ κ = -1)
+      (E : Set PlaneSpinState) (hE : MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (5 / 4 * a))] E) :
+      ENNReal.ofReal (δ' ^ (260 : ℕ)) * μ E ≤ μ (E ∩ planeAnnularCircuitEvent x a (5 / 4 * a) κ) := by
+    have h := measure_planeAnnularCircuitEvent_lower_of_doubling H U hδ' hδ'₁.le
+      hcircuitsReal x ha.le κ hκ hE
+    have h' := ENNReal.ofReal_le_ofReal h
+    rwa [ENNReal.ofReal_mul (pow_nonneg hδ'.le _), ofReal_measureReal, ofReal_measureReal] at h'
+  obtain ⟨β, hβ, harm⟩ := exists_rectangularLimit_conditional_quadratic_tail_of_thin_circuits H U W 128 hq hq₁
+    (pow_pos hδ' 260) (pow_lt_one₀ hδ'.le hδ'₁ (by decide : 260 ≠ 0)) hcross hthin
+  obtain ⟨q', hq', hq'₁, hcross'⟩ := exists_buffered_crossing_tail_of_large_widths H U W hq hq₁ hcross
+  obtain ⟨p, hp, hpCross⟩ := exists_unpinned_real_crossing_tail_of_buffered_bound H.law hq' hq'₁ hcross'
+  exact ⟨p, β, hp, hβ, hpCross, harm⟩
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior
