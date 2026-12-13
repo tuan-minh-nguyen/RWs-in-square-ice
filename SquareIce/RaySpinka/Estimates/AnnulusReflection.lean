@@ -307,4 +307,139 @@ theorem probability_miss_le [Fintype (Height01 E)] [Nonempty (Height01 E)] (q u 
   exact div_le_div_of_nonneg_right (by exact_mod_cast
     ((Set.ncard_le_ncard h).trans (Set.ncard_union_le _ _))) (by positivity)
 
+private def staysSmall (q u n : ℕ) : Set (Height01 E) :=
+  {x | ∃ D L, AnnulusPath q u x (fun K => |K| ≤ 2) n D L}
+
+private theorem reflect_small_step
+    (p : AnnulusPath q u x (fun K => |K| ≤ 2) n D L) (hL : L ≠ 0)
+    (s : Next x D L J K) (hK : |K| ≤ 2) :
+    ∃ y, AnnulusPath q u y (fun K => |K| ≤ 2) n D L ∧
+      y ∉ staysSmall q u (n + 1) ∧ Mirror x y D L := by
+  obtain ⟨_, he, hg, hl, _⟩ := p.spec (y := x)
+  have heK := s.even
+  have hstep := s.jump
+  rw [Int.even_iff] at he heK
+  rw [abs_le] at hl hK
+  rw [abs_eq (by norm_num : (0 : ℤ) ≤ 2)] at hstep
+  have hKzero : K = 0 := by omega
+  obtain ⟨y, hm, ha⟩ := reflected hg
+  have hy := (p.spec (y := y)).2.2.2.2 ha
+  refine ⟨y, hy, ?_, hm⟩
+  rintro ⟨F, H, ht⟩
+  cases ht with
+  | succ t u _ hH =>
+    obtain ⟨rfl, rfl⟩ := hy.unique t
+    have hlevel := ((s.mirror hm).unique u).2
+    rw [abs_le] at hH
+    omega
+
+/-- Among two successive steps staying in the interval $[-2,2]$ one
+starts at a nonzero level. Reflection there takes the walk out of the interval. -/
+private theorem staysSmall_half [Fintype (Height01 E)] :
+    2 * (staysSmall (E := E) q u (n + 2)).ncard ≤ (staysSmall (E := E) q u n).ncard := by
+  let A : Set (Height01 E) := staysSmall q u (n + 2)
+  let B : Set (Height01 E) := staysSmall q u n
+  let C : Set (Height01 E) := staysSmall q u (n + 1)
+  have hAC : A ⊆ C := by
+    rintro x ⟨J, K, p⟩
+    cases p with | succ p _ _ _ => exact ⟨_, _, p⟩
+  have hCB : C ⊆ B := by
+    rintro x ⟨J, K, p⟩
+    cases p with | succ p _ _ _ => exact ⟨_, _, p⟩
+  have himage (x : A) : ∃ y : ↥(B \ A), ∃ D L,
+      Mirror x.1 y.1 D L ∧
+      ((y.1 ∈ C ∧ AnnulusPath q u y.1 (fun K => |K| ≤ 2) (n + 1) D L) ∨
+        (y.1 ∉ C ∧ AnnulusPath q u y.1 (fun K => |K| ≤ 2) n D L)) := by
+    obtain ⟨J, K, p⟩ := x.2
+    cases p with
+    | @succ _ F _ H _ p s _ hK =>
+      by_cases hH : H = 0
+      · cases p with
+        | @succ _ G _ H' _ p s' _ hHsmall =>
+          have hj := s'.jump
+          have hn : H' ≠ 0 := by
+            intro he
+            rw [hH, he, sub_zero, abs_zero] at hj
+            omega
+          obtain ⟨y, hy, hyC, hm⟩ := reflect_small_step p hn s' hHsmall
+          exact ⟨⟨y, ⟨⟨_, _, hy⟩, fun h => hyC (hAC h)⟩⟩, _, _, hm, Or.inr ⟨hyC, hy⟩⟩
+      · obtain ⟨y, hy, hyA, hm⟩ := reflect_small_step p hH s hK
+        exact ⟨⟨y, ⟨hCB ⟨_, _, hy⟩, hyA⟩⟩, _, _, hm, Or.inl ⟨⟨_, _, hy⟩, hy⟩⟩
+  choose f hf using himage
+  have hi : Function.Injective f := by
+    intro x z hz
+    obtain ⟨D, L, hm, hp⟩ := hf x
+    obtain ⟨F, H, hn, hq⟩ := hf z
+    rw [hz] at hm hp
+    have heq : D = F ∧ L = H := by
+      rcases hp with ⟨hp, hs⟩ | ⟨hp, hs⟩ <;> rcases hq with ⟨hq, ht⟩ | ⟨hq, ht⟩
+      · exact hs.unique ht
+      · exact (hq hp).elim
+      · exact (hp hq).elim
+      · exact hs.unique ht
+    obtain ⟨rfl, rfl⟩ := heq
+    apply Subtype.ext
+    apply Subtype.ext
+    funext v
+    have he := (hm v.1).symm.trans (hn v.1)
+    rw [extendHeight, dif_pos v.2, extendHeight, dif_pos v.2] at he
+    by_cases hv : v.1 ∈ D
+    · rw [if_pos hv, if_pos hv] at he
+      exact sub_right_injective he
+    · rwa [if_neg hv, if_neg hv] at he
+  have hcard : A.ncard ≤ (B \ A).ncard := Nat.card_le_card_of_injective f hi
+  change 2 * A.ncard ≤ B.ncard
+  have := Set.ncard_sdiff_add_ncard_of_subset (hAC.trans hCB)
+  omega
+
+private theorem staysSmall_le [Fintype (Height01 E)] [Nonempty (Height01 E)] (m : ℕ) :
+    probability (PMF.uniformOfFintype (Height01 E)) (staysSmall q u (2 * m)) ≤
+      1 / (2 ^ m : ℝ) := by
+  induction m with
+  | zero => simpa using probability_le_one (PMF.uniformOfFintype (Height01 E)) (staysSmall q u 0)
+  | succ m ih =>
+    rw [Nat.mul_succ, pow_succ, ← div_div, le_div_iff₀ (by norm_num)]
+    refine le_trans ?_ ih
+    rw [prob_card, prob_card, div_mul_eq_mul_div, mul_comm]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast (staysSmall_half (E := E)
+      (q := q) (u := u) (n := 2 * m))) (by positivity)
+
+/-- Using the number of essential boundaries, we bound the probability that
+every surrounding boundary has height in $[-2,2]$. -/
+theorem probability_no_large_boundary_le [Fintype (Height01 E)] [Nonempty (Height01 E)]
+    (q u m : ℕ) :
+    probability (PMF.uniformOfFintype (Height01 E)) {x |
+      ¬ ∃ D L, Admissible E 0 (fun v => extendHeight E x v = L) D ∧
+        vertexBox 0 (2 ^ q) ⊆ D ∧ 4 ≤ |L|} ≤
+      probability (PMF.uniformOfFintype (Height01 E)) {x | ¬ InAnnulus q u (2 * m + 1) x} +
+        1 / (2 ^ m : ℝ) := by
+  let A : Set (Height01 E) := {x | ¬ InAnnulus q u (2 * m + 1) x}
+  have hsub : {x : Height01 E |
+      ¬ ∃ D L, Admissible E 0 (fun v => extendHeight E x v = L) D ∧
+        vertexBox 0 (2 ^ q) ⊆ D ∧ 4 ≤ |L|} ⊆ A ∪ staysSmall q u (2 * m) := by
+    rintro x hx
+    by_cases hA : x ∈ A
+    · exact Or.inl hA
+    obtain ⟨D, L, p⟩ := not_not.mp hA
+    have hsmall {j : ℕ} {J : Finset Lattice} {K : ℤ}
+        (s : AnnulusPath q u x (fun _ => True) j J K)
+        (hJ : vertexBox 0 (2 ^ q) ⊆ J) : |K| ≤ 2 := by
+      obtain ⟨_, he, hg, _, _⟩ := s.spec (y := x)
+      have hn : ¬ 4 ≤ |K| := fun h => hx ⟨J, K, hg, hJ, h⟩
+      have hlt := abs_lt.mp (lt_of_not_ge hn)
+      rw [Int.even_iff] at he
+      rw [abs_le]
+      omega
+    have hpath {j : ℕ} {J : Finset Lattice} {K : ℤ}
+        (s : AnnulusPath q u x (fun _ => True) j J K) :
+        AnnulusPath q u x (fun K => |K| ≤ 2) j J K := by
+      induction s with
+      | first s hJ _ => exact .first s hJ (hsmall (.first s hJ trivial) hJ)
+      | succ p s hJ _ ih => exact .succ ih s hJ (hsmall (.succ p s hJ trivial) hJ)
+    exact Or.inr ⟨D, L, hpath p⟩
+  refine le_trans ?_ (add_le_add le_rfl (staysSmall_le (E := E) (q := q) (u := u) m))
+  rw [prob_card, prob_card, prob_card, ← add_div]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast
+    ((Set.ncard_le_ncard hsub).trans (Set.ncard_union_le _ _))) (by positivity)
+
 end SquareIce.RaySpinka.SelectedZero

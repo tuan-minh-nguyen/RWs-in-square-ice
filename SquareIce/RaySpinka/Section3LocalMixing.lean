@@ -42,7 +42,7 @@ private theorem exists_centered_couplings_of_RaySpinka
       Filter.atTop (𝓝 (shiftedColoringLaw ⟨D.π, inferInstance⟩)))
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) :
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration (largeSourceDomain t n) t N C₀ C c b)) :
     ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ (a : Lattice) (r t : ℝ), 1 ≤ r → 2 * r ≤ t →
       Nonempty (ProperInteriorExteriorCoupling (shiftedColoringLaw ⟨D.π, inferInstance⟩)
         (outsideColorCube a (⌊t⌋₊ - 1)) (observationColorSupport a ⌊r⌋₊)
@@ -132,7 +132,7 @@ theorem exists_conditional_covariance_of_RaySpinka
       Filter.atTop (𝓝 (shiftedColoringLaw ⟨D.π, inferInstance⟩)))
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) : ConditionalLocalMixing D := by
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration (largeSourceDomain t n) t N C₀ C c b)) : ConditionalLocalMixing D := by
   unfold ConditionalLocalMixing
   obtain ⟨α, A, hα, hA, hcouple⟩ := exists_centered_couplings_of_RaySpinka
     D hlim hC₀ hC hc hb hb₁ hexplore

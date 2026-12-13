@@ -57,13 +57,13 @@ private theorem conditional_success {a : Lattice} {N C₀ : ℕ} {b : ℝ}
 /-- We enumerate the same joint law for both estimates. At an even time
 before success we test the success bound only when the current domain
 contains a dyadic box of radius at least `C₀`. -/
-theorem RepeatedLaw.conditional_exploration {t n C₀ : ℕ} {C c b : ℝ} {a : Lattice}
-    [Fintype (Height01 (largeSourceDomain t n))] [Nonempty (Height01 (largeSourceDomain t n))]
+theorem RepeatedLaw.conditional_exploration {D : Finset Lattice} {t C₀ : ℕ} {C c b : ℝ} {a : Lattice}
+    [Fintype (Height01 D)] [Nonempty (Height01 D)]
     [Fintype (Height01 (smallSourceDomain t))] [Nonempty (Height01 (smallSourceDomain t))]
     {hE : FiniteSimplyConnected (smallSourceDomain t)} {ha : a ∉ smallSourceDomain t}
-    (q : RepeatedLaw (largeSourceDomain t n) (smallSourceDomain t) hE ha 0)
-    (hED : smallSourceDomain t ⊆ largeSourceDomain t n) (hC : 0 ≤ C) (hb : 0 ≤ b) :
-    let w := fun z : Height01 (largeSourceDomain t n) × Height01 (smallSourceDomain t) =>
+    (q : RepeatedLaw D (smallSourceDomain t) hE ha 0)
+    (hED : smallSourceDomain t ⊆ D) (hC : 0 ≤ C) (hb : 0 ≤ b) :
+    let w := fun z : Height01 D × Height01 (smallSourceDomain t) =>
       stage 0 hE ha z.1 z.2
     (∀ i u : ℕ, ∀ B : Set (ℕ → Stage a), (∀ x y, (∀ j ≤ i, x j = y j) → x ∈ B → y ∈ B) →
       (q.law.map w).toOuterMeasure (B ∩ {v | 2 * u + 1 ≤
@@ -73,7 +73,7 @@ theorem RepeatedLaw.conditional_exploration {t n C₀ : ℕ} {C c b : ℝ} {a : 
       (∀ v ∈ B, ¬ (v i).met ∧ DyadicScaleGate 0 C₀ 1 (v i).domain) →
       ENNReal.ofReal b * (q.law.map w).toOuterMeasure B ≤
         (q.law.map w).toOuterMeasure (B ∩ {v | (v (i + 2)).met})) →
-    ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b) := by
+    ∃ N, Nonempty (RaySpinkaExploration D t N C₀ C c b) := by
   intro w hloss hsucc
   obtain ⟨N, p, f, hp, hf⟩ := enumerate q.law
   have hmap : p.map (w ∘ f) = q.law.map w := by rw [← PMF.map_comp, hp]

@@ -1,15 +1,14 @@
 # Local mixing of proper three-colourings
 
 We prove [Proposition 3.12](../../paper/main.tex#L1503) from the conditional
-arm estimate of DKKLM, translation invariance of the diamond limit,
-uniqueness of the stationary colouring law of maximal entropy and the
-rectangular torus limit. We [construct one coupling satisfying both
-conditional estimates](Section3ColoringLimit.lean#L123) in the finite
+arm estimate of DKKLM, uniqueness of the stationary colouring law of
+maximal entropy and the rectangular torus limit. We [construct one
+coupling satisfying both conditional estimates](Section3ColoringLimit.lean#L126) in the finite
 exploration of Ray and Spinka,
 [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028v1),
 [§4.2](https://arxiv.org/html/2004.00028v1#S4.SS2).
 The [manuscript check](../../tests/Manuscript.lean#L70) covers
-[the local mixing proof](Section3ColoringLimit.lean#L139). We also check the
+[the local mixing proof](Section3ColoringLimit.lean#L153). We also check the
 [loop estimates and the exploration](../../tests/Main.lean#L8-L13) used in
 [Theorem 1.1 and Corollary 1.2](../Analysis/PlanarLocalLimit.lean#L29-L43).
 
@@ -229,11 +228,13 @@ $$
 
 See Ray–Spinka, [(4.7)](https://arxiv.org/html/2004.00028v1#S4.E7)
 and the argument following [(4.8)](https://arxiv.org/html/2004.00028v1#S4.E8).
-Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L157),
-we prove the [power bound for disagreement on a box](CitedLocalMixing.lean#L105)
-and [weak convergence on diamonds](Limit/DiamondLimit.lean#L216).
-Assuming [translation invariance](Section3ColoringLimit.lean#L32-L36),
-we prove [maximal entropy](Limit/DiamondMass.lean#L187-L221).
+Using the estimates on this [same finite coupling](Coupling/DiamondSearch.lean#L156),
+we prove the [power bound for disagreement on a box](CitedLocalMixing.lean#L106)
+and [weak convergence on diamonds](Limit/DiamondLimit.lean#L240).
+For odd translations, we compare the uniform interior of an even
+colour-zero boundary in the translated domain with the centred diamond law.
+Using [translation invariance](Section3ColoringLimit.lean#L141), we prove
+[maximal entropy](Limit/DiamondMass.lean#L187-L221).
 Using [uniqueness](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35),
 we [identify the limiting colouring law](Section3ColoringLimit.lean#L40)
 and deduce local mixing for the rectangular torus limit.

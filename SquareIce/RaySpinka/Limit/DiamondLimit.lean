@@ -1,5 +1,5 @@
-import SquareIce.RaySpinka.CitedLocalMixing
-import SquareIce.RaySpinka.Limit.ProperLimitIdentification
+import SquareIce.RaySpinka.Coupling.DiamondSearch
+import SquareIce.RaySpinka.Limit.ProtectedHistoryTranslation
 
 /-! # The limit of uniform proper three-colourings on diamonds
 
@@ -18,6 +18,10 @@ namespace SquareIce.RaySpinka.ProtectedIteration.SourceProcess
 
 open SquareIce InfiniteVolume TorusLimit.M7
 open FiniteHeight FiniteNativeLawBridge WholeInteriorLimit ProperLimitIdentification
+open FiniteAlternating (FiniteSimplyConnected)
+open EvenDomainPadding (EvenBoundary)
+open ProtectedHistoryTranslation
+open NativeColoringCoupling (properColoringEmbedding)
 
 namespace HistoryLimit
 
@@ -124,8 +128,28 @@ theorem rawCylinder_dist_le_history
       rw [← hagree]
       exact hω
 
+private theorem rawCylinder_dist_le_exploration
+    {D : Finset Lattice} {t N C₀ : ℕ} {C c b : ℝ}
+    (P : RaySpinkaExploration D t N C₀ C c b) (I : Finset Lattice)
+    (A : Set (I → ZMod 3)) {r : ℕ} (hI : (I : Set Lattice) ⊆ vertexBox 0 r) :
+    dist ((rawLargeLaw D : Measure (Lattice → ZMod 3)).real (cylinder I A))
+        ((rawLargeLaw (smallSourceDomain t) : Measure (Lattice → ZMod 3)).real (cylinder I A)) ≤
+      P.law.toMeasure.real {ω |
+        (extendColor D (P.large ω), extendColor (smallSourceDomain t) (P.small ω)) ∈
+          interiorDisagreement (vertexBox 0 r)} := by
+  let _ : MeasurableSpace (Coloring (squareLatticeModel D 0 1)) := ⊤
+  let _ : MeasurableSingletonClass (Coloring (squareLatticeModel D 0 1)) := ⟨fun _ => trivial⟩
+  let _ : MeasurableSpace (Coloring (squareLatticeModel (smallSourceDomain t) 0 1)) := ⊤
+  let _ : MeasurableSingletonClass (Coloring (squareLatticeModel (smallSourceDomain t) 0 1)) :=
+    ⟨fun _ => trivial⟩
+  refine (rawCylinder_dist_le_history D _ P.law P.large P.small
+    P.large_marginal P.small_marginal I A).trans (measureReal_mono ?_)
+  intro ω hω
+  obtain ⟨z, hz, hne⟩ := mem_interiorDisagreement_iff.mp hω
+  exact mem_interiorDisagreement_iff.mpr ⟨z, hI hz, hne⟩
+
 /-- We enclose any finite set in a box of positive radius. -/
-private lemma exists_positive_vertexBox_cover (v : Lattice) (I : Finset Lattice) :
+lemma exists_positive_vertexBox_cover (v : Lattice) (I : Finset Lattice) :
     ∃ ρ : ℕ, 0 < ρ ∧ (I : Set Lattice) ⊆ vertexBox v ρ := by
   classical
   let R : ℕ := I.sup fun z => (z.1 - v.1).natAbs + (z.2 - v.2).natAbs
@@ -216,7 +240,7 @@ boundary colour zero from the finite exploration estimates. -/
 theorem exists_diamond_limit
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) :
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration (largeSourceDomain t n) t N C₀ C c b)) :
     ∃ μ : ProbabilityMeasure ProperColoring,
       Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ) := by
   obtain ⟨α, A, hα, _, hbound⟩ := exists_diamond_disagreement_bound hC₀ hC hc hb hb₁
@@ -229,16 +253,125 @@ theorem exists_diamond_limit
   have he : largeSourceDomain 0 n = largeSourceDomain t (n - t) := by
     simp only [largeSourceDomain, Nat.zero_add, Nat.add_sub_of_le hn]
   rw [he]
-  let _ : MeasurableSpace (Coloring (squareLatticeModel (largeSourceDomain t (n - t)) 0 1)) := ⊤
-  let _ : MeasurableSingletonClass (Coloring (squareLatticeModel (largeSourceDomain t (n - t)) 0 1)) :=
-    ⟨fun _ => trivial⟩
-  let _ : MeasurableSpace (Coloring (squareLatticeModel (smallSourceDomain t) 0 1)) := ⊤
-  let _ : MeasurableSingletonClass (Coloring (squareLatticeModel (smallSourceDomain t) 0 1)) :=
-    ⟨fun _ => trivial⟩
-  refine (rawCylinder_dist_le_history _ _ P.law P.large P.small
-    P.large_marginal P.small_marginal I F).trans (le_trans (measureReal_mono ?_) (hbound hr htr P))
-  intro ω hω
-  obtain ⟨z, hz, hne⟩ := mem_interiorDisagreement_iff.mp hω
-  exact mem_interiorDisagreement_iff.mpr ⟨z, hI hz, hne⟩
+  exact (rawCylinder_dist_le_exploration P I F hI).trans (hbound hr htr P)
+
+/-- We compare every finite even domain containing the smaller diamond with
+the weak limit on centred diamonds. -/
+theorem exists_evenDomain_cylinder_bound
+    {μ : ProbabilityMeasure ProperColoring}
+    (hμ : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
+    (hb : 0 < b) (hb₁ : b < 1)
+    (hexplore : ∀ (t : ℕ) (D : Finset Lattice), FiniteSimplyConnected D → EvenBoundary D →
+      smallSourceDomain t ⊆ D → ∃ N, Nonempty (RaySpinkaExploration D t N C₀ C c b)) :
+    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧
+      ∀ (I : Finset Lattice) (F : Set (I → ZMod 3)) {r t : ℕ}, 1 ≤ r →
+        (I : Set Lattice) ⊆ vertexBox 0 r → 128 * (C₀ * r) ≤ t →
+        ∀ (D : Finset Lattice), FiniteSimplyConnected D → EvenBoundary D →
+          smallSourceDomain t ⊆ D →
+          dist ((rawLargeLaw D : Measure (Lattice → ZMod 3)).real (cylinder I F))
+            ((μ.map measurable_subtype_coe.aemeasurable : Measure (Lattice → ZMod 3)).real
+              (cylinder I F)) ≤ A * ((r : ℝ) / t) ^ α := by
+  obtain ⟨α, A, hα, hA, hbound⟩ := exists_diamond_disagreement_bound hC₀ hC hc hb hb₁
+  refine ⟨α, 2 * A, hα, by positivity, ?_⟩
+  intro I F r t hr hI ht D hD heD hinc
+  have hfinite (E : Finset Lattice) (hE : FiniteSimplyConnected E) (heE : EvenBoundary E)
+      (hsub : smallSourceDomain t ⊆ E) :
+      dist ((rawLargeLaw E : Measure (Lattice → ZMod 3)).real (cylinder I F))
+        ((rawLargeLaw (smallSourceDomain t) : Measure (Lattice → ZMod 3)).real (cylinder I F)) ≤
+        A * ((r : ℝ) / t) ^ α := by
+    obtain ⟨N, ⟨P⟩⟩ := hexplore t E hE heE hsub
+    exact (rawCylinder_dist_le_exploration P I F hI).trans (hbound hr ht P)
+  have hμraw : Tendsto (fun n => rawLargeLaw (largeSourceDomain 0 n)) atTop
+      (𝓝 (μ.map measurable_subtype_coe.aemeasurable)) :=
+    ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hμ continuous_subtype_val
+  have hμdist := le_of_tendsto
+    ((tendsto_real_cylinder_of_tendsto hμraw F).dist tendsto_const_nhds) (b := A * ((r : ℝ) / t) ^ α)
+    (by
+      filter_upwards [eventually_ge_atTop t] with n hn
+      have he : largeSourceDomain 0 n = largeSourceDomain t (n - t) := by
+        simp only [largeSourceDomain, Nat.zero_add, Nat.add_sub_of_le hn]
+      rw [he]
+      exact hfinite _ (TwoSearchCoupling.diamond_simplyConnected _)
+        (TwoSearchCoupling.diamond_even _) (smallSourceDomain_strictly_inside t (n - t)).1)
+  exact (dist_triangle_right _ _ _).trans (by
+    simpa only [two_mul, add_mul] using add_le_add (hfinite D hD heD hinc) hμdist)
+
+/-- If the translated finite laws approach the diamond limit on each
+fixed cylinder, the translation preserves the proper-colouring limit. -/
+theorem measurePreserving_of_translated_diamond_cylinders
+    {μ : ProbabilityMeasure ProperColoring}
+    (hμ : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    (z : Lattice)
+    (hclose : ∀ (I : Finset Lattice) (F : Set (I → ZMod 3)) (ε : ℝ), 0 < ε →
+      ∀ᶠ n in atTop,
+        dist ((((extendedColoringProbability (largeSourceDomain 0 n)).map
+            (measurable_nativeColorTranslate z).aemeasurable).map
+            measurable_subtype_coe.aemeasurable : Measure (Lattice → ZMod 3)).real (cylinder I F))
+          ((μ.map measurable_subtype_coe.aemeasurable : Measure (Lattice → ZMod 3)).real
+            (cylinder I F)) ≤ ε) :
+    MeasurePreserving (nativeColorTranslate z) (μ : Measure ProperColoring) μ := by
+  have htrans := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hμ
+    (continuous_nativeColorTranslate z)
+  have hraw := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ htrans
+    continuous_subtype_val
+  refine ⟨measurable_nativeColorTranslate z, properColoringEmbedding.map_injective ?_⟩
+  change ((μ.map (measurable_nativeColorTranslate z).aemeasurable).map
+      measurable_subtype_coe.aemeasurable : Measure (Lattice → ZMod 3)) =
+    (μ.map measurable_subtype_coe.aemeasurable : Measure (Lattice → ZMod 3))
+  refine MeasureTheory.ext_of_generate_finite (measurableCylinders (fun _ : Lattice => ZMod 3))
+    generateFrom_measurableCylinders.symm isPiSystem_measurableCylinders ?_ (by simp only [measure_univ])
+  intro S hS
+  obtain ⟨I, F, _, rfl⟩ := (mem_measurableCylinders _).mp hS
+  apply (measureReal_eq_measureReal_iff).mp
+  apply dist_le_zero.mp
+  by_contra! hd
+  have hle := le_of_tendsto ((tendsto_real_cylinder_of_tendsto hraw F).dist tendsto_const_nhds)
+    (hclose I F _ (half_pos hd))
+  linarith only [hle, hd]
+
+/-- The centred diamond limit is invariant under parity-preserving translations.
+We compare the two sequences through the same smaller diamond. -/
+theorem measurePreserving_evenTranslate_diamond_limit
+    {μ : ProbabilityMeasure ProperColoring}
+    (hμ : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 μ))
+    {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
+    (hb : 0 < b) (hb₁ : b < 1)
+    (hexplore : ∀ (t : ℕ) (D : Finset Lattice), FiniteSimplyConnected D → EvenBoundary D →
+      smallSourceDomain t ⊆ D → ∃ N, Nonempty (RaySpinkaExploration D t N C₀ C c b))
+    (z : Lattice) (hz : EvenVertex z) :
+    MeasurePreserving (nativeColorTranslate z) (μ : Measure ProperColoring) μ := by
+  have hfinite (n : ℕ) :
+      (extendedColoringProbability (largeSourceDomain 0 n)).map
+          (measurable_nativeColorTranslate z).aemeasurable =
+        extendedColoringProbability (translateDomain z (largeSourceDomain 0 n)) := by
+    rw [extendedColoringProbability_map_nativeColorTranslate,
+      ← extendedAlternatingColoringProbability_zero_one]
+    have hi : translatedEvenColor z 0 1 = 0 := by simp [translatedEvenColor, alternatingColor, hz]
+    have heast : ¬ EvenVertex (east z) := fun h => (evenVertex_east_iff z).mp h hz
+    have hj : translatedOddColor z 0 1 = 1 := by simp [translatedOddColor, alternatingColor, heast]
+    congr 1
+  have heven (n : ℕ) : EvenBoundary (translateDomain z (largeSourceDomain 0 n)) := by
+    intro v hv
+    have hv' := (mem_internalBoundary_translateDomain z _ v.2).mpr hv
+    have hD : EvenBoundary (largeSourceDomain 0 n) := by
+      simpa only [largeSourceDomain, Nat.zero_add] using (TwoSearchCoupling.diamond_even (n + 2))
+    have he : EvenVertex (v.1 + z) := hD _ hv'
+    simp only [EvenVertex, Int.even_iff, Prod.fst_add, Prod.snd_add] at he hz ⊢
+    omega
+  obtain ⟨α, A, hα, _, hbound⟩ :=
+    exists_evenDomain_cylinder_bound hμ hC₀ hC hc hb hb₁ hexplore
+  apply measurePreserving_of_translated_diamond_cylinders hμ z
+  intro I F ε hε
+  obtain ⟨r, hr, hI⟩ := exists_positive_vertexBox_cover 0 I
+  obtain ⟨t, ht, hrate⟩ := ((eventually_ge_atTop (128 * (C₀ * r))).and
+    ((tendsto_protectedRate (P := A) hα r).eventually (gt_mem_nhds hε))).exists
+  filter_upwards [(Finset.eventually_all (smallSourceDomain t)).2
+    (fun v _ => largeSourceDomain_exhausts 0 (v + z))] with n hn
+  rw [hfinite n]
+  refine (hbound I F hr hI ht _
+    (FiniteGeometry.finiteSimplyConnected_translateDomain z _
+      (TwoSearchCoupling.diamond_simplyConnected _))
+    (heven n) (fun v hv => (mem_translateDomain z _ v).mpr (hn v hv))).trans hrate.le
 
 end SquareIce.RaySpinka.ProtectedIteration.SourceProcess

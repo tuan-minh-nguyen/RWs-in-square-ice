@@ -67,7 +67,9 @@ def normalizedObservedExteriorEquiv (hED : E ⊆ D) (hE : EvenBoundary E)
       {g : ObservedHeight S b // revealExterior E S b g = revealExterior E S b h} :=
   (exteriorFibreEquiv hED hE h.1 H hH).trans (observedExteriorEquiv S b h hS).symm
 
-private theorem map_posterior_of_equiv {X A Y Z : Type*}
+/-- We express the image of a uniform posterior using an equivalence with
+the observed fibre. -/
+theorem map_posterior_of_equiv {X A Y Z : Type*}
     [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y]
     (f : X → A) (x : X) (g : X → Z) (e : Y ≃ {z // f z = f x}) :
     (uniformPosterior f (f x)).map g =

@@ -24,8 +24,8 @@ noncomputable section
 
 /-- We record both conditional bounds for one law. We prove the two
 fields together in `exists_exploration_of_level_loops`. -/
-structure RaySpinkaExploration (t n N C₀ : ℕ) (C c b : ℝ)
-    extends ExplorationLaw (largeSourceDomain t n) (smallSourceDomain t) N where
+structure RaySpinkaExploration (D : Finset Lattice) (t N C₀ : ℕ) (C c b : ℝ)
+    extends ExplorationLaw D (smallSourceDomain t) N where
   loss_bound : ∀ i, ∀ᵐ ω ∂(law.toMeasure.trim (history.le i)), ∀ u : ℕ,
     (condExpKernel law.toMeasure (history i) ω).real
       {ω' | 2 * u + 1 ≤ sourceLoss 0 retained i ω'} ≤ C * Real.exp (-c * u)
@@ -35,13 +35,14 @@ structure RaySpinkaExploration (t n N C₀ : ℕ) (C c b : ℝ)
       {ω' | protectedTau success (2 * (j + 1)) ω' ≤ 2 * (j + 1)}
 
 private theorem RaySpinkaExploration.box_disagreement_le
-    {t n N C₀ : ℕ} {C c b θ ε : ℝ} (P : RaySpinkaExploration t n N C₀ C c b)
+    {D : Finset Lattice} {t N C₀ : ℕ} {C c b θ ε : ℝ}
+    (P : RaySpinkaExploration D t N C₀ C c b)
     {r : ℕ} (hr : 1 ≤ r) (ht : 128 * (C₀ * r) ≤ t) (hC₀ : 1 ≤ C₀)
     (hC : 1 ≤ C) (hc : 0 < c) (hθ : 0 < θ) (hθc : θ < c / 4)
     (hb : 0 < b) (hb₁ : b < 1) (hε : 0 < ε)
     (hεM : ε * Real.log (1 + (2 * C * Real.exp c) * θ / (c / 4 - θ)) ≤ θ / 2) :
     P.law.toMeasure.real {ω |
-      (extendColor (largeSourceDomain t n) (P.large ω),
+      (extendColor D (P.large ω),
         extendColor (smallSourceDomain t) (P.small ω)) ∈
         interiorDisagreement (vertexBox 0 r)} ≤
       protectedPowerConstant θ b ε (Real.log (128 * (C₀ : ℝ)) / Real.log 2) *
@@ -100,15 +101,15 @@ private theorem RaySpinkaExploration.box_disagreement_le
     obtain ⟨s, hs, hD⟩ := dyadicScaleGate_some.mp hg
     exact dyadicScaleGate_some.mpr ⟨s, (Nat.mul_le_mul_left C₀ hr).trans hs, hD⟩
 
-/-- A common power bound on the probability of disagreement on a box
-for all pairs of diamonds. The constants do not depend on their radii. -/
+/-- We bound the probability of disagreement on a box with constants
+uniform over the larger domain and the radius of the smaller diamond. -/
 theorem exists_diamond_disagreement_bound
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1) :
-    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ {t n N r : ℕ}, 1 ≤ r → 128 * (C₀ * r) ≤ t →
-      ∀ P : RaySpinkaExploration t n N C₀ C c b,
+    ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ {D : Finset Lattice} {t N r : ℕ}, 1 ≤ r → 128 * (C₀ * r) ≤ t →
+      ∀ P : RaySpinkaExploration D t N C₀ C c b,
         P.law.toMeasure.real {ω |
-          (extendColor (largeSourceDomain t n) (P.large ω),
+          (extendColor D (P.large ω),
             extendColor (smallSourceDomain t) (P.small ω)) ∈
             interiorDisagreement (vertexBox 0 r)} ≤ A * ((r : ℝ) / t) ^ α := by
   let θ := c / 8
@@ -126,7 +127,7 @@ theorem exists_diamond_disagreement_bound
   let A := protectedPowerConstant θ b ε K
   refine ⟨protectedPowerAlpha θ b ε, A, protectedPowerAlpha_pos hθ hb hb₁ hε,
     by unfold A protectedPowerConstant; positivity, ?_⟩
-  intro t n N r hr ht P
+  intro D t N r hr ht P
   exact P.box_disagreement_le hr ht hC₀ hC hc hθ hθc hb hb₁ hε hεM
 
 /-- For large scale ratios we use the actual finite diamonds, then resample
@@ -136,7 +137,7 @@ theorem exists_properColoringCoupling_of_RaySpinka
     (hlim : Tendsto (fun n => extendedColoringProbability (largeSourceDomain 0 n)) atTop (𝓝 ν))
     {C₀ : ℕ} {C c b : ℝ} (hC₀ : 1 ≤ C₀) (hC : 1 ≤ C) (hc : 0 < c)
     (hb : 0 < b) (hb₁ : b < 1)
-    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration t n N C₀ C c b)) :
+    (hexplore : ∀ t n, 16 ≤ t → ∃ N, Nonempty (RaySpinkaExploration (largeSourceDomain t n) t N C₀ C c b)) :
     ∃ α A : ℝ, 0 < α ∧ 0 < A ∧ ∀ r t : ℕ, 1 ≤ r → 128 * (C₀ * r) ≤ t →
       Nonempty (ProperInteriorExteriorCoupling ν
         (Set.univ \ (↑(vertexBox 0 t) : Set Lattice)) (vertexBox 0 r)

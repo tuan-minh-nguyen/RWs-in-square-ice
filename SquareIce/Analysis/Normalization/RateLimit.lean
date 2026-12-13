@@ -36,7 +36,6 @@ namespace SquareIce.FiniteCell.ShortInterval
 variable
     (H : RectangularTorusLimitInput)
     (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    (hstat : DiamondLimitStationary)
     {p β : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hβ : 0 < β)
     (hcross : ∀ (d : Fin 4) (a b w ℓ : ℝ), 2 ≤ w → w ≤ ℓ → ℓ ≤ 48 * w →
       ∀ m : ℕ, (planeSpinLaw H.law : Measure PlaneSpinState)
@@ -50,7 +49,7 @@ variable
         ENNReal.ofReal ((r / R) ^ (β * (m : ℝ) ^ 2)) *
           (planeSpinLaw H.law : Measure PlaneSpinState) E)
 
-include U hstat hp hβ hcross harm
+include U hp hβ hcross harm
 
 /-- The four inputs to the planar comparisons hold for the same rectangular limit. -/
 theorem rectangular_section_six_inputs :
@@ -73,7 +72,7 @@ theorem rectangular_section_six_inputs :
   have hS := ComponentBandBridge.RealPlanarRadiusCutoff.coherentSigns_of_evenTorusLimit
     (D := D) H.evenTorus_tendsto
   let P := OppositeCircuitBound.of_unpinned (D := D) hδ hcircuit
-  have hmix := conditionalLocalMixing_of_arm_bound H U hstat hβ harm
+  have hmix := conditionalLocalMixing_of_arm_bound H U hβ harm
   exact ⟨plane, rfl, ⟨S⟩, hS, ⟨P⟩, hmix⟩
 
 /-- We derive the balanced limit, conditional sign law, local mixing and
@@ -83,7 +82,7 @@ theorem exists_rectangular_rate_one :
     ∃ x : ℕ, 1 ≤ x ∧ ∃ C C₀ a : ℝ, 1 ≤ C ∧ 1 ≤ C₀ ∧ 0 < a ∧
       PlanarRateOne D x C C₀ a := by
   intro D
-  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U hstat
+  obtain ⟨plane, he, ⟨S⟩, hS, ⟨P⟩, hmix⟩ := rectangular_section_six_inputs H U
     hp hβ hcross harm
   rw [show D = plane.model from he.symm]
   exact exists_planar_rate_one plane S hS P hmix
