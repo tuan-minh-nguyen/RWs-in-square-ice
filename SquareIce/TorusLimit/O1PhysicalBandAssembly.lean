@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.O1PhysicalNestingAlternation
-import SquareIce.Components.ActualSameScaleCrossingBridge
+import SquareIce.Components.Crossings.ActualSameScaleCrossingBridge
 
 /-!
 # Finite bands of nested components

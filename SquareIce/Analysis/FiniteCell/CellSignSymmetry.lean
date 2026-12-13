@@ -1,4 +1,4 @@
-import SquareIce.Components.ActualCelisoSymmetry
+import SquareIce.Components.CellSymmetry.ActualCelisoSymmetry
 
 /-!
 # Exact stream-sign symmetry of the finite-cell coarse matrix

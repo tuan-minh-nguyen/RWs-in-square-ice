@@ -2,8 +2,7 @@ import SquareIce.Probability.Whitt.Scalar.Endpoint
 import SquareIce.Probability.Whitt.Scalar.Approximation
 import SquareIce.Probability.Whitt.FunctionalCLT
 import SquareIce.Probability.Whitt.Brownian.Existence
-import SquareIce.Probability.QuenchedJ1BoundedLaw
-import SquareIce.Probability.QuenchedJ1StrongCorrectorRemoval
+import SquareIce.Probability.J1.StrongCorrectorRemoval
 
 /-! # The real martingale functional central limit theorem
 

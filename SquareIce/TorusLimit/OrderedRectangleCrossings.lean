@@ -1,4 +1,4 @@
-import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.Components.Crossings.OrderedRectangleCrossings
 import SquareIce.TorusLimit.TorusHeightRepresentatives
 
 /-!

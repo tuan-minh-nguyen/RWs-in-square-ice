@@ -1,6 +1,6 @@
 import SquareIce.DKKLM.Plane.SpinLimit
 import SquareIce.TorusLimit.SignedCircuitEvents
-import SquareIce.Components.O1SpinFlipSourceInput
+import SquareIce.Components.Annuli.SpinFlipSourceInput
 import SquareIce.RaySpinka.Limit.LimitCoupling
 
 set_option autoImplicit false

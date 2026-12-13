@@ -7,7 +7,7 @@ moments.  No decay premise is introduced.  The estimates proved here are
 polynomial in the logarithmic cutoff; they are not unweighted smallness.
 -/
 import SquareIce.InfiniteVolume.NativeAbsoluteBandJointMoments
-import SquareIce.Components.ActualNormalizedHigherBandMoments
+import SquareIce.Components.Moments.ActualNormalizedHigherBandMoments
 
 set_option maxHeartbeats 800000
 set_option autoImplicit false

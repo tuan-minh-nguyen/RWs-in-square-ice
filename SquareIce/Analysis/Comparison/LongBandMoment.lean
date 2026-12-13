@@ -2,7 +2,7 @@ import SquareIce.Analysis.Circuits.CircuitProbability
 import SquareIce.Analysis.Circuits.CircuitMoment
 import SquareIce.Analysis.Comparison.LongTransverseEnergy
 import SquareIce.Analysis.Comparison.CellScaleIteration
-import SquareIce.Components.PlanarRadiusBandMoments
+import SquareIce.Components.Radius.PlanarRadiusBandMoments
 
 /-! # Logarithmic second moment of a planar radius interval -/
 

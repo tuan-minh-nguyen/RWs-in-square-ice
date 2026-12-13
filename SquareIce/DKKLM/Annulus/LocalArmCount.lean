@@ -1,5 +1,5 @@
 import SquareIce.DKKLM.Annulus.HitInterval
-import SquareIce.Components.ContinuousArmHighThresholdTransfer
+import SquareIce.Components.Annuli.ContinuousArmHighThresholdTransfer
 
 set_option autoImplicit false
 set_option warningAsError true

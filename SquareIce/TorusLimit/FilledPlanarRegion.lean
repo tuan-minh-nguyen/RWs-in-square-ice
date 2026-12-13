@@ -1,4 +1,4 @@
-import SquareIce.Components.ContinuousSquareAnnulusPolygon
+import SquareIce.Components.Annuli.ContinuousSquareAnnulusPolygon
 import SquareIce.InfiniteVolume.Basic
 
 /-! # Filled bounded subsets of the plane -/

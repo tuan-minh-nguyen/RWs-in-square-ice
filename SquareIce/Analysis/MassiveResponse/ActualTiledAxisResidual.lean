@@ -1,4 +1,4 @@
-import SquareIce.Probability.ActualTiledCorrectorQequ
+import SquareIce.Probability.Corrector.Qequ
 import SquareIce.InfiniteVolume.ProjectedTrialEnergy
 
 /-!

@@ -1,4 +1,4 @@
-import SquareIce.Components.RealRadiusCutoff
+import SquareIce.Components.Radius.RealRadiusCutoff
 import SquareIce.Analysis.HeightSpectrum.CumulativeNonperiodicSpectral
 
 /-!

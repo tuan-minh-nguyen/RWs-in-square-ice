@@ -1,7 +1,7 @@
 import SquareIce.Analysis.InvariancePrinciple.UniformApproximation
 import SquareIce.Analysis.Martingale.CompensatedPath
 import SquareIce.Analysis.InvariancePrinciple.QipTransfer
-import SquareIce.Probability.QuenchedJ1StrongCorrectorRemoval
+import SquareIce.Probability.J1.StrongCorrectorRemoval
 
 /-! # Passage from the compensated walk to Theorem 1.1 -/
 

@@ -1,5 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.AugmentedCutoffSpectral
-import SquareIce.Components.ComponentNormalizedSaturatedBand
+import SquareIce.Components.Bands.ComponentNormalizedSaturatedBand
 
 /-!
 # The one-copy cumulative cutoff on the actual augmented action

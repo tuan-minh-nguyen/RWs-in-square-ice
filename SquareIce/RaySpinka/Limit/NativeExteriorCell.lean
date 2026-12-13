@@ -1,6 +1,6 @@
 import SquareIce.RaySpinka.Limit.NativeColoringLocalDetermination
 import SquareIce.RaySpinka.Coupling.AdaptiveExteriorConditional
-import SquareIce.Components.ActualSeparatedSignMoments
+import SquareIce.Components.Moments.ActualSeparatedSignMoments
 
 /-!
 # Conditional exterior factorization of a native cumulative cell

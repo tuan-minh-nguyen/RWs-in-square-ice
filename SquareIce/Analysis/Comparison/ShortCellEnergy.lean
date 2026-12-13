@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Comparison.ShortCellAveraging
-import SquareIce.Components.RadiusBandSignResampling
+import SquareIce.Components.Signs.RadiusBandSignResampling
 
 /-! # Expected energies and second moments in the short comparison -/
 

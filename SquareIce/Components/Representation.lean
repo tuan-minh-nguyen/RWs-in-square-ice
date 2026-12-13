@@ -1,4 +1,4 @@
-import SquareIce.Components.ExteriorPaths
+import SquareIce.Components.Geometry.ExteriorPaths
 
 /-!
 # Conditional deterministic component representation

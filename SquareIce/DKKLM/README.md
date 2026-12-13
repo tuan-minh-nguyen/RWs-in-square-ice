@@ -27,7 +27,7 @@ space as the conditioning event in [Lemma 19.1](https://arxiv.org/html/2603.0626
 The width parameter in [(278)](https://arxiv.org/html/2603.06268v1#S16.E278), p. 65, is $w/2$.
 
 **Alternating arms.** As in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334),
-p. 78, we define [the count](../Components/ActualContinuousCircuitDefect.lean#L102-L105)
+p. 78, we define [the count](../Components/Annuli/ActualContinuousCircuitDefect.lean#L77-L80)
 $K_{R,r,x}$ as the maximum of the alternating arm count between radii $r+1$
 and $R-1$ about $x$ and the indicator that there is no pair of nested circuits
 with a positive outer circuit and a negative inner circuit between radii $r$ and $R$. For $r\ge4$, $R\ge2r$ and

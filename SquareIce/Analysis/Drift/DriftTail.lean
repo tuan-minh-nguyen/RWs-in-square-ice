@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Drift.DriftHeight
-import SquareIce.Components.RealPlanarRadiusMoments
+import SquareIce.Components.Radius.RealPlanarRadiusMoments
 
 /-! # Oscillation of the whole omitted height in Lemma 6.14 -/
 

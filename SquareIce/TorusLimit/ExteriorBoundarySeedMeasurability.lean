@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.ExteriorBoundarySeed
-import SquareIce.Components.AlmostEverywhereActualBand
+import SquareIce.Components.Bands.AlmostEverywhereActualBand
 
 /-! # Finite-record exterior-interface certificates
 

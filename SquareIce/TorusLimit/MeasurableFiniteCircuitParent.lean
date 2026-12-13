@@ -1,4 +1,4 @@
-import SquareIce.Components.FiniteParentExternalBoundary
+import SquareIce.Components.Geometry.FiniteParentExternalBoundary
 import SquareIce.TorusLimit.PlanarBoundary.Reachability
 
 /-!

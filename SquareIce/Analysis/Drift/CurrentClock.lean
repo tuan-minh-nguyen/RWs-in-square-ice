@@ -1,4 +1,4 @@
-import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
+import SquareIce.Probability.Current.ForwardJumpCompensation
 
 /-! # Passage from the compensated current to the jump times -/
 

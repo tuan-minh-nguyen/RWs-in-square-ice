@@ -2,9 +2,9 @@ import SquareIce.DKKLM.Plane.OddBranches
 import SquareIce.TorusLimit.RectangularLimitColoringParityInvariant
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentification
 import SquareIce.TorusLimit.OddFaceInPlanarComponent
-import SquareIce.Components.BoxedComponentFlip
-import SquareIce.Components.FullPlaneCoherentSignLaw
-import SquareIce.Components.NativeJointComponentDLR
+import SquareIce.Components.Geometry.BoxedComponentFlip
+import SquareIce.Components.Signs.FullPlaneCoherentSignLaw
+import SquareIce.Components.Signs.NativeJointComponentDLR
 
 set_option autoImplicit false
 

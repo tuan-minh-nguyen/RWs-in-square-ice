@@ -1,4 +1,4 @@
-import SquareIce.Probability.PositiveRetainedTwoSearch
+import SquareIce.RaySpinka.Exploration.PositiveRetainedTwoSearch
 
 set_option warningAsError true
 

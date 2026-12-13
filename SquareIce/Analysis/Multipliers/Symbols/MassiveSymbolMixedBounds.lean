@@ -10,7 +10,7 @@ square, away from the origin.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

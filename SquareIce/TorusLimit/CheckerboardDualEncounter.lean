@@ -1,5 +1,5 @@
-import SquareIce.Components.ConnectedSeparatorMeasurability
-import SquareIce.Components.InfiniteExteriorComponents
+import SquareIce.Components.Geometry.ConnectedSeparatorMeasurability
+import SquareIce.Components.Geometry.InfiniteExteriorComponents
 import SquareIce.TorusLimit.CheckerboardDualOverwrite
 
 /-! # A connected separator obtained by changing even spins -/

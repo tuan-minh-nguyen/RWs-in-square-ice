@@ -1,6 +1,6 @@
 import SquareIce.DKKLM.Plane.SpinLaw
-import SquareIce.Components.ActualContinuousCircuitDefect
-import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.Components.Annuli.ActualContinuousCircuitDefect
+import SquareIce.Components.Crossings.OrderedRectangleCrossings
 
 /-! Proposition 3.4 on the square-ice arrow law, using the full-plane,
 unconditional specializations of DKKLM Lemma 19.1 and Theorem 19.7

@@ -1,4 +1,4 @@
-import SquareIce.Components.AgreementComponents
+import SquareIce.Components.Geometry.AgreementComponents
 import PicksTheorem.Defs
 
 /-! # Geometry of intersecting even and odd diagonals -/

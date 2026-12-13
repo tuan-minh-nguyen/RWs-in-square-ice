@@ -1,5 +1,5 @@
 import SquareIce.InfiniteVolume.DirichletEnergy
-import SquareIce.Probability.FullPlaneStationaryResponse
+import SquareIce.Probability.Walk.StationaryResponse
 
 /-!
 # Massive corrector on the full-plane square-ice environment

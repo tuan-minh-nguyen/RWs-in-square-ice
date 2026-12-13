@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Normalization.RateComparison
 import SquareIce.Analysis.Circuits.UnpinnedCircuit
-import SquareIce.Components.EvenTorusPlanarRadiusIndependence
+import SquareIce.Components.Radius.EvenTorusPlanarRadiusIndependence
 import SquareIce.RaySpinka.Section3ColoringLimit
 import SquareIce.Probability.Section3ComponentEstimates
 

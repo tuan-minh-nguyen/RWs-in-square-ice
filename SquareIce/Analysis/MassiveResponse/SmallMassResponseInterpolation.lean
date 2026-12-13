@@ -22,7 +22,7 @@ Source correspondence and inspection notes (not imported code):
   The proof below is an original Lean 4.33.1 formalization of the square-ice
   interpolation step, not an adaptation of upstream proof text.
 -/
-import SquareIce.Probability.FullPlaneTauberianAssembly
+import SquareIce.Probability.Walk.TauberianAssembly
 
 open scoped BigOperators Topology
 open Filter Set

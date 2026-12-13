@@ -1,4 +1,4 @@
-import SquareIce.Probability.QuadFullCellRecombination
+import SquareIce.RaySpinka.Limit.QuadFullCellRecombination
 
 set_option warningAsError true
 set_option autoImplicit false

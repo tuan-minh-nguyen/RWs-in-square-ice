@@ -11,7 +11,7 @@ it does not assert or use coordinate symmetry of `b₁ A₂`.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

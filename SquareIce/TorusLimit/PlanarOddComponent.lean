@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.AgreementPlanarGeometry
-import SquareIce.Components.OddOpenStepCorners
-import SquareIce.Components.BoundedOddComponent
+import SquareIce.Components.Geometry.OddOpenStepCorners
+import SquareIce.Components.Geometry.BoundedOddComponent
 import SquareIce.TorusLimit.DualBoundaryCycle
 
 set_option warningAsError true

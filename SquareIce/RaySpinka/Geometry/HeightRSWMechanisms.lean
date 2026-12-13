@@ -1,6 +1,6 @@
 import SquareIce.RaySpinka.Finite.FiniteHeight
 import SquareIce.TorusLimit.ZeroWindingWeakLimit
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 /-!
 # Crossing/sign mechanisms for the DCHLRR height RSW argument

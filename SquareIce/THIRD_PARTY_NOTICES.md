@@ -146,7 +146,7 @@ No foreign compiled artifacts or toolchain dependencies were added.
 
 # Additional Wave 78 source-level adaptation
 
-The arrival-time arguments in `Probability/CorrectedArrivalJumpDictionary.lean`
+The arrival-time arguments in `Probability/Martingale/CorrectedArrivalJumpDictionary.lean`
 were developed after consulting `LevyStochCalc/Poisson/JumpTimes.lean` from
 <https://github.com/cgarryZA/LevyStochCalc>, immutable commit
 `59d2f3a8da3b6bb807e595b26721177099622dc3`, source SHA-256
@@ -281,7 +281,7 @@ source family or advertised as proved.
 - Source: `PaperLib/Probability/StatisticalMechanics/GibbsExistence.lean`,
   lines 73–81, declaration
   `ProbabilityTheory.isClopen_finset_pi_of_discrete`.
-- Adapted into `Probability/ExternalFiniteCoordinateClopen.lean` with the
+- Adapted into `Probability/Estimates/ExternalFiniteCoordinateClopen.lean` with the
   declaration statement and proof verbatim; only the standalone namespace,
   section and reduced current-Mathlib import were reconstructed.
   `ExternalFiniteCoordinateClopenClient.lean` is a new local weak-limit

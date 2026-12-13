@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Comparison.LongMeanReplacement
-import SquareIce.Components.PlanarRadiusConditionalCentering
+import SquareIce.Components.Radius.PlanarRadiusConditionalCentering
 
 /-! # Comparing old cell energies across a lower interval of radii -/
 

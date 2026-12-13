@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Circuits.TwoCircuitLocalizationClosed
-import SquareIce.Components.ActualNormalizedSourceEnergy
+import SquareIce.Components.Moments.ActualNormalizedSourceEnergy
 
 /-! # Second moments supplied by opposite signed circuits -/
 

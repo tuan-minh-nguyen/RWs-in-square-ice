@@ -1,6 +1,6 @@
 import SquareIce.DKKLM.Plane.EvenSpinFiniteEnergy
 import SquareIce.DKKLM.Spin.E8ArrowLimitClient
-import SquareIce.Components.ActualOrderedCrossingStatistics
+import SquareIce.Components.Crossings.ActualOrderedCrossingStatistics
 import Mathlib.Algebra.Order.Ring.Pow
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import SquareIce.Components.AEChangingCellResidualAreaGluing
+import SquareIce.Components.Residuals.AreaGluing
 
 /-! # Representing the checkerboard phase and an odd grid by a single offset -/
 

@@ -1,6 +1,6 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativePhysicalCovarianceRange
-import SquareIce.Components.ActualNormalizedHigherBandMoments
-import SquareIce.Components.CoherentE3Consumer
+import SquareIce.Components.Moments.ActualNormalizedHigherBandMoments
+import SquareIce.Components.Signs.CoherentE3Consumer
 
 /-!
 # O2: coherent physical-component moment and covariance transport
@@ -207,117 +207,8 @@ theorem coherent_integral_originalEvenMoment_add_two_le
         (AEActualBandData.dyadicBand D hfinite (j + 2)) x ω) ^ (2 * p) ∂D.π) ≤
       (ComponentSigns.oddDF p : ℝ) *
         ∫ ω, (sourceDyadicEnergy (normalizedHeight ω) x (j + 1)) ^ p ∂D.π := by
-  classical
-  let n := j + 2
-  let B := AEActualBandData.dyadicBand D hfinite n
-  let s := commonDyadicCylinder D hfinite n n x x
-  let C := (s.card : ℝ) * (2 * |dyadicScale n|)
-  let K := C ^ (2 * p)
-  let F : ∀ {ω : Environment} (h : GoodSeeds s ω),
-      (physicalComponents s h → Bool) → ℝ := fun {ω} h =>
-    fun ε => conditionalNormalizedBand (dyadicScale n) s h x ε ^ (2 * p)
-  have hC : 0 ≤ C := by dsimp only [C]; positivity
-  have hbound : ∀ {ω : Environment} (h : GoodSeeds s ω) ε, |F h ε| ≤ K := by
-    intro ω h ε
-    dsimp only [F, K]
-    rw [abs_of_nonneg (Even.pow_nonneg ⟨p, by omega⟩ _)]
-    simpa only [BandMoments.abs_pow_two_mul, C] using pow_le_pow_left₀ (abs_nonneg _)
-      (E3PhysicalComponentSignInput.abs_conditionalNormalizedBand_le
-        (dyadicScale n) s h x ε) (2 * p)
-  have hleft (ω : Environment) (hgood : GoodSeeds s ω) :
-      (if h : GoodSeeds s ω then F h (actualComponentSigns h) else 0) =
-        (AEActualBandData.normalizedValue B x ω) ^ (2 * p) := by
-    rw [dif_pos hgood]
-    dsimp only [F, B, s]
-    rw [conditionalNormalizedBand_actual_eq_normalizedValue_left
-      D hfinite n n x x hgood]
-  have hleft_ae : (fun ω => if h : GoodSeeds s ω then
-      F h (actualComponentSigns h) else 0) =ᵐ[D.π]
-      fun ω => (AEActualBandData.normalizedValue B x ω) ^ (2 * p) := by
-    filter_upwards [ae_goodSeeds D hfinite s] with ω hgood
-    exact hleft ω hgood
-  have hprod : Integrable (fun ω =>
-      (AEActualBandData.normalizedValue B x ω) ^ (2 * p)) D.π := by
-    apply Integrable.of_bound
-      ((AEActualBandData.measurable_normalizedValue B x).pow_const
-        (2 * p)).aestronglyMeasurable (B.sameScaleValueBound ^ (2 * p))
-    filter_upwards [] with ω
-    rw [Real.norm_eq_abs, abs_of_nonneg (Even.pow_nonneg ⟨p, by omega⟩ _)]
-    simpa only [BandMoments.abs_pow_two_mul] using pow_le_pow_left₀ (abs_nonneg _)
-      (AEActualBandData.abs_normalizedValue_le_sameScaleValueBound B x ω) (2 * p)
-  have hint : Integrable (fun ω => if h : GoodSeeds s ω then
-      F h (actualComponentSigns h) else 0) D.π := hprod.congr hleft_ae.symm
-  have hcoherent : SelectedFieldCoherent F := by
-    intro ω ζ hω hζ hgeom ε
-    dsimp only [F]
-    exact congrArg (fun v : ℝ => v ^ (2 * p))
-      (selectedFieldCoherent_conditionalNormalizedBand (dyadicScale n) s x
-        hω hζ hgeom ε)
-  let G : SelectedSignObservable s K := ⟨F, hbound, hcoherent⟩
-  have hfair := S.fair_sign_observable s K G Set.univ
-    MeasurableSet.univ (by simpa only [Measure.restrict_univ] using hint)
-  rw [Measure.restrict_univ] at hfair
-  change (∫ ω, if h : GoodSeeds s ω then F h (actualComponentSigns h) else 0 ∂D.π) =
-    ∫ ω, if h : GoodSeeds s ω then (𝔼 ε : physicalComponents s h → Bool, F h ε) else 0 ∂D.π at hfair
-  have hsource := ae_physicalSameScaleMoment_add_two_eq_sourceDyadicEnergy_succ
-    D hfinite j x
-  have hright_le (ω : Environment) :
-      (if h : GoodSeeds s ω then (𝔼 ε : physicalComponents s h → Bool,
-        F h ε) else 0) ≤
-      (ComponentSigns.oddDF p : ℝ) *
-        (physicalSameScaleMoment D hfinite n x x ω) ^ p := by
-    by_cases hgood : GoodSeeds s ω
-    · rw [dif_pos hgood, physicalSameScaleMoment_of_good D hfinite n x x hgood]
-      exact expect_conditionalNormalizedBand_pow_two_mul_le
-        (dyadicScale n) s hgood x p
-    · rw [dif_neg hgood]
-      unfold physicalSameScaleMoment
-      dsimp only [s] at hgood ⊢
-      rw [dif_neg hgood]
-      positivity
-  have hright_nonneg (ω : Environment) : 0 ≤
-      (if h : GoodSeeds s ω then (𝔼 ε : physicalComponents s h → Bool,
-        F h ε) else 0) := by
-    by_cases hgood : GoodSeeds s ω
-    · rw [dif_pos hgood]
-      exact Finset.expect_nonneg (fun ε _ => Even.pow_nonneg ⟨p, by omega⟩ _)
-    · rw [dif_neg hgood]
-  have hright_int : Integrable (fun ω => (ComponentSigns.oddDF p : ℝ) *
-      (physicalSameScaleMoment D hfinite n x x ω) ^ p) D.π := by
-    apply Integrable.congr
-      ((integrable_sourceDyadicEnergy_pow D E hcross x (j + 1) p).const_mul
-        (ComponentSigns.oddDF p : ℝ))
-    filter_upwards [hsource] with ω hω
-    change (ComponentSigns.oddDF p : ℝ) *
-      (sourceDyadicEnergy (normalizedHeight ω) x (j + 1)) ^ p = _
-    dsimp only [n]
-    rw [hω]
-  have hmoment : (∫ ω, (AEActualBandData.normalizedValue B x ω) ^ (2 * p) ∂D.π) =
-      ∫ ω, (if h : GoodSeeds s ω then (𝔼 ε : physicalComponents s h → Bool,
-        F h ε) else 0) ∂D.π := by
-    calc
-      _ = ∫ ω, (if h : GoodSeeds s ω then
-          F h (actualComponentSigns h) else 0) ∂D.π := integral_congr_ae hleft_ae.symm
-      _ = _ := hfair
-  have hzero : 0 ≤ ∫ ω, (AEActualBandData.normalizedValue B x ω) ^ (2 * p) ∂D.π :=
-    integral_nonneg (fun ω => Even.pow_nonneg ⟨p, by omega⟩ _)
-  refine ⟨hzero, ?_⟩
-  rw [hmoment]
-  calc
-    _ ≤ ∫ ω, (ComponentSigns.oddDF p : ℝ) *
-        (physicalSameScaleMoment D hfinite n x x ω) ^ p ∂D.π :=
-      integral_mono_of_nonneg (ae_of_all _ hright_nonneg) hright_int
-        (ae_of_all _ hright_le)
-    _ = (ComponentSigns.oddDF p : ℝ) *
-        ∫ ω, (physicalSameScaleMoment D hfinite n x x ω) ^ p ∂D.π :=
-      integral_const_mul _ _
-    _ = (ComponentSigns.oddDF p : ℝ) *
-        ∫ ω, (sourceDyadicEnergy (normalizedHeight ω) x (j + 1)) ^ p ∂D.π := by
-      congr 1
-      apply integral_congr_ae
-      filter_upwards [hsource] with ω hω
-      rw [hω]
-
+  exact integral_originalEvenMoment_add_two_le_of_integrable D S hfinite p j x
+    (integrable_sourceDyadicEnergy_pow D E hcross x (j + 1) p)
 
 /-- The E5 source-energy moment bound becomes a uniform bound on every actual
 positive native band moment, with the explicit Khintchine factor. -/

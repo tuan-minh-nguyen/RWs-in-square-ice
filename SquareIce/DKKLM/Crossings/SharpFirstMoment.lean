@@ -1,4 +1,4 @@
-import SquareIce.Components.ActualOrderedCrossingStatistics
+import SquareIce.Components.Crossings.ActualOrderedCrossingStatistics
 
 set_option warningAsError true
 

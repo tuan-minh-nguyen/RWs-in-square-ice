@@ -1,4 +1,4 @@
-import SquareIce.Probability.SeparatedAnnulusGrid
+import SquareIce.Probability.Estimates.SeparatedAnnulusGrid
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions

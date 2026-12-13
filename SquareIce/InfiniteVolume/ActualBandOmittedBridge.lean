@@ -1,6 +1,6 @@
 import SquareIce.InfiniteVolume.JointCelmass2Comparison
-import SquareIce.Components.BoundedActualBand
-import SquareIce.Components.BandMoments
+import SquareIce.Components.Bands.BoundedActualBand
+import SquareIce.Components.Moments.BandMoments
 
 /-!
 # A literal actual-component band inside the omitted stream

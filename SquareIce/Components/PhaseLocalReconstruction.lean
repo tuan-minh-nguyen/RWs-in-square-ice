@@ -1,8 +1,5 @@
-import SquareIce.Components.ActualLocalReconstruction
-import SquareIce.Components.O1ExactCrossingSourceTransfer
-import SquareIce.Components.PhaseSwitchedActualBand
-import SquareIce.InfiniteVolume.PhaseConditioning
-import SquareIce.TorusLimit.ActualComponentPotentialValues
+import SquareIce.Components.Locality.ActualLocalReconstruction
+import SquareIce.Components.Crossings.ExactCrossingSourceTransfer
 
 /-!
 # Local reconstruction with a checkerboard phase

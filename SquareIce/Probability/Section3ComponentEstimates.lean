@@ -1,6 +1,6 @@
 import SquareIce.Probability.Section3CrossingArmTails
 import SquareIce.DKKLM.Plane.SpinFlip
-import SquareIce.Components.O1SpinFlipSourceInput
+import SquareIce.Components.Annuli.SpinFlipSourceInput
 
 /-! We use the same DKKLM estimates of Proposition 3.4 for the component
 radius, count, cutoff moments, and local reconstruction. -/

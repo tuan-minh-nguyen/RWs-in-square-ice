@@ -1,4 +1,4 @@
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 /-!
 # The two modulo-eight sign fields

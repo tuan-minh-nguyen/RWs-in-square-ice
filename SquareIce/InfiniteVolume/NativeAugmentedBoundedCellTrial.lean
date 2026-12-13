@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.InfiniteVolume.NativePhaseAugmentedBoundedBridge
 import SquareIce.InfiniteVolume.NativeSuccessorCellCorrector
-import SquareIce.Probability.NormalizedDyadicChangingCellIntegration
 import SquareIce.InfiniteVolume.NativeTiledTrialU4
 
 /-!

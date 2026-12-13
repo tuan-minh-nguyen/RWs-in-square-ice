@@ -14,9 +14,9 @@ we define the generator. We compute its symmetric and skew parts in
 In [DirichletEnergy.lean](DirichletEnergy.lean) we prove that the resolvent
 exists at every positive mass and apply the [Green–Kubo formula](GreenKubo.lean).
 We use the same inverse in [ActualMassiveResponse.lean](ActualMassiveResponse.lean)
-and in the [Laplace transform of the walk](../Probability/FullPlaneLaplaceResolvent.lean).
+and in the [Laplace transform of the walk](../Probability/Walk/LaplaceResolvent.lean).
 For the interchange of the two axes along a path, see
-[FullPlaneTranspose.lean](../Probability/FullPlaneTranspose.lean).
+[FullPlaneTranspose.lean](../Probability/Walk/Transpose.lean).
 
 ## The checkerboard phase and the stream
 

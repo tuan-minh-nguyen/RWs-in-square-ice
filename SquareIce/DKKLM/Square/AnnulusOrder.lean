@@ -1,4 +1,4 @@
-import SquareIce.Components.ContinuousArmLocalSupport
+import SquareIce.Components.Annuli.ContinuousArmLocalSupport
 import SquareIce.DKKLM.Crossings.CylinderPathOrder
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Instances.AddCircle.Real

@@ -12,7 +12,7 @@ in `y`, exactly as for the first family.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

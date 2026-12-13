@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Drift.CurrentClock
-import SquareIce.Probability.BoundedFreedmanExponential
+import SquareIce.Probability.Martingale.BoundedFreedmanExponential
 
 /-! # Exponential estimate over one holding interval -/
 

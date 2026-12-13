@@ -1,6 +1,6 @@
-import SquareIce.Probability.ActualTiledCorrectorQjump
-import SquareIce.Probability.IndependentClockSkeleton
-import SquareIce.Probability.FullPlaneCovarianceMoments
+import SquareIce.Probability.Corrector.Qjump
+import SquareIce.Probability.Walk.IndependentClockSkeleton
+import SquareIce.Probability.Walk.CovarianceMoments
 import Mathlib.Probability.BrownianMotion.Basic
 
 /-!

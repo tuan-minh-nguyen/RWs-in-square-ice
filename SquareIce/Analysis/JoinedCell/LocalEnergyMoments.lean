@@ -1,6 +1,6 @@
 import SquareIce.Analysis.FiniteCell.CellMeanZeroPoincare
 import SquareIce.Analysis.JoinedCell.Qjoin
-import SquareIce.Components.NativeMeanCellDuality
+import SquareIce.Components.CellSymmetry.NativeMeanCellDuality
 
 /-!
 # Local cell energy and potential bounds

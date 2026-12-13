@@ -7,7 +7,7 @@ Khintchine estimate applies without assigning independent signs to odd-face
 marks or factoring the joint geometry law.
 -/
 import SquareIce.InfiniteVolume.NativeAbsoluteBandResponseRate
-import SquareIce.Components.ActualNormalizedArbitraryBandMoments
+import SquareIce.Components.Moments.ActualNormalizedArbitraryBandMoments
 
 set_option maxHeartbeats 800000
 set_option autoImplicit false

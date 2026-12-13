@@ -1,5 +1,5 @@
 import SquareIce.RaySpinka.Finite.EvenDomainPadding
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 set_option warningAsError true
 set_option maxHeartbeats 1600000

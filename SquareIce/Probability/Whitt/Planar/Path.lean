@@ -2,7 +2,7 @@ import SquareIce.Probability.Whitt.Planar.Approximation
 import SquareIce.Probability.Whitt.Planar.Sampling
 import SquareIce.Probability.Whitt.Planar.Scaling
 import SquareIce.Probability.Whitt.Scalar.Endpoint
-import SquareIce.Probability.QuenchedJ1StrongCorrectorRemoval
+import SquareIce.Probability.J1.StrongCorrectorRemoval
 
 /-! # Joint convergence on a bounded time interval
 

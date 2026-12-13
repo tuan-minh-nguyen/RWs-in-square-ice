@@ -156,3 +156,15 @@ and deduce local mixing for the rectangular torus limit.
 See Ray–Spinka, [§1](https://arxiv.org/html/2004.00028v1#S1.p5),
 [Proposition 2.2](https://arxiv.org/html/2004.00028v1#S2.Thmthm2)
 and the [paragraph after Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.p4).
+
+## Related finite-volume arguments
+
+For resampling after an adaptive exploration, see
+[AdaptiveDomainMarkov.lean](Exploration/AdaptiveDomainMarkov.lean) and
+[GenuineStoppingExploration.lean](Exploration/GenuineStoppingExploration.lean).
+In [DiamondInteriorDLR.lean](Limit/DiamondInteriorDLR.lean) we study the
+conditional law inside a finite set. We also study a separate entropy
+comparison using [four reflected configurations](Limit/QuadMaxEntropy.lean).
+We compute the [finite marginals](Limit/ActualQuadFiniteMarginal.lean),
+[average over translations inside a cell](Coupling/DeepCellPhaseAveraging.lean)
+and [combine the four marginals](Limit/QuadFullCellRecombination.lean).

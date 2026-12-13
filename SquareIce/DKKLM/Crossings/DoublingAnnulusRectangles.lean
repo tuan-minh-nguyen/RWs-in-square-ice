@@ -1,5 +1,5 @@
 import Mathlib.Combinatorics.Pigeonhole
-import SquareIce.Components.ContinuousArmHighThresholdTransfer
+import SquareIce.Components.Annuli.ContinuousArmHighThresholdTransfer
 import Mathlib.Order.Interval.Finset.Fin
 import SquareIce.DKKLM.Annulus.AlternatingSubpaths
 import SquareIce.DKKLM.Crossings.ContinuousSignedRectangle

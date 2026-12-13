@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.DualBoundaryCycle
-import SquareIce.Components.BoundedOddComponent
+import SquareIce.Components.Geometry.BoundedOddComponent
 import SquareIce.TorusLimit.SourceJordanArm
 
 /-! # Ordered signed circuits from finite dual-interface cycles

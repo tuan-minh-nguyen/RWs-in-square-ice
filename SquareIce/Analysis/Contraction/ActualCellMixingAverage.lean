@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Contraction.CellMixingAverage
-import SquareIce.Components.O3LocalDependence
+import SquareIce.Components.Locality.LocalDependence
 
 /-! # Centred averages and local dependence of cumulative cell observables
 

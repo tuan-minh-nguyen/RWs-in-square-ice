@@ -1,4 +1,4 @@
-import SquareIce.Components.O1FirstDefect
+import SquareIce.Components.Annuli.FirstDefect
 import SquareIce.Analysis.HeightSpectrum.CumulativeNonperiodicQhcomp
 import Mathlib.Data.Nat.Log
 

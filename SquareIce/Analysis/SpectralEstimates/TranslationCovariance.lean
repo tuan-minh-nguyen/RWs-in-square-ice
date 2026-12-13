@@ -1,6 +1,6 @@
 import SquareIce.Analysis.SpectralEstimates.FrequencyLattice
 import SquareIce.Analysis.SpectralEstimates.SpectralExistence
-import SquareIce.Components.DualFill
+import SquareIce.Components.Geometry.DualFill
 import SquareIce.InfiniteVolume.PhaseSectorBridge
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 

@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Occupation.DiscreteEighthMoment
 import SquareIce.Analysis.Occupation.DyadicPathMaximum
-import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
+import SquareIce.Probability.Current.ForwardResidualAnnealed
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!

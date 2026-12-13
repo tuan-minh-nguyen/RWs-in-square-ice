@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Occupation.ForwardCurrentMoments
-import SquareIce.Probability.TiledCorrectorBackwardResidualGateA
+import SquareIce.Probability.Reversal.ResidualGateA
 
 /-!
 # Time reversal and eighth moments of the integrated divergence

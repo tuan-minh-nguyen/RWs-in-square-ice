@@ -1,6 +1,6 @@
 import SquareIce.Analysis.SpectralEstimates.ProjectionErrors
 import SquareIce.Analysis.Comparison.LongTransverseEnergy
-import SquareIce.Components.RealRadiusCutoffMean
+import SquareIce.Components.Radius.RealRadiusCutoffMean
 
 /-! # Stationary projections for the averaged planar stream -/
 

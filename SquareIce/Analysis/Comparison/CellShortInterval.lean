@@ -1,5 +1,5 @@
 import SquareIce.Analysis.FiniteCell.CellPerturbation
-import SquareIce.Probability.Rademacher
+import SquareIce.Probability.Estimates.Rademacher
 
 /-!
 # Deterministic algebra for the short-cutoff comparison

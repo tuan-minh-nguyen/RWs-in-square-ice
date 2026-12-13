@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.BalancedArrowOrientationLaw
-import SquareIce.Components.ActualBandReflection
+import SquareIce.Components.Bands.ActualBandReflection
 
 /-!
 # One full-plane balanced square-ice law from the diagonal E1 input

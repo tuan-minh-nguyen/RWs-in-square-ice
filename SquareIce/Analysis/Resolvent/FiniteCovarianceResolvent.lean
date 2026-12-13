@@ -1,5 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.NonperiodicWalkEnergy
-import SquareIce.Components.Cutoff
+import SquareIce.Components.Radius.Cutoff
 
 /-! # Resolvent energy for a field of finite covariance range -/
 

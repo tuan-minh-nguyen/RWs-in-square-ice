@@ -1,6 +1,6 @@
 import SquareIce.InfiniteVolume.PlanarRadiusMassiveResponse
 import SquareIce.InfiniteVolume.PhaseMassiveStreamLimit
-import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.Components.Radius.RealPlanarRadiusMasking
 
 /-!
 # Strong convergence of the planar-radius stream operators

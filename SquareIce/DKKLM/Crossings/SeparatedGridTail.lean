@@ -1,5 +1,5 @@
-import SquareIce.Probability.SeparatedAnnulusGrid
-import SquareIce.Probability.SeparatedBoxGeometricTails
+import SquareIce.Probability.Estimates.SeparatedAnnulusGrid
+import SquareIce.Probability.Estimates.SeparatedBoxGeometricTails
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.EquivFin
 

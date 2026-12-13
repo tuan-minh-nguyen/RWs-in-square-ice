@@ -1,5 +1,5 @@
-import SquareIce.Components.RadiusCutoffCellLocality
-import SquareIce.Probability.LocalMixing
+import SquareIce.Components.Locality.RadiusCutoffCellLocality
+import SquareIce.RaySpinka.Coupling.LocalMixing
 import Mathlib.MeasureTheory.Function.FactorsThrough
 
 /-! # Spatial covariance of radius-cutoff cell observables -/

@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Occupation.OccupationAverage
-import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
+import SquareIce.Probability.Current.ForwardResidualAnnealed
 
 /-! # Scalar occupation estimates for the stationary walk -/
 

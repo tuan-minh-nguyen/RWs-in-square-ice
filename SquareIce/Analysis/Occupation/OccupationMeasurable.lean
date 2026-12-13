@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Occupation.OccupationEvent
-import SquareIce.Probability.CorrectedArrivalJumpDictionary
+import SquareIce.Probability.Martingale.CorrectedArrivalJumpDictionary
 
 /-! # Measurability of the occupation events in Proposition 6.13 -/
 

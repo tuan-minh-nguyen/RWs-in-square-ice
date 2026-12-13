@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Martingale.RealTimeProjection
-import SquareIce.Probability.TiledCorrectorForwardResidualOccupation
+import SquareIce.Probability.Current.ForwardResidualOccupation
 
 /-! # Quenched martingale for the compensated current in real time -/
 

@@ -1,6 +1,6 @@
 import SquareIce.Analysis.HeightSpectrum.PeriodicPhysicalSpectral
-import SquareIce.Components.SaturatedActualPhaseReconstruction
-import SquareIce.Components.PhysicalCutoffZeroMode
+import SquareIce.Components.Locality.SaturatedActualPhaseReconstruction
+import SquareIce.Components.Radius.PhysicalCutoffZeroMode
 
 /-!
 # Periodic spectral resolution on the checkerboard-augmented physical law

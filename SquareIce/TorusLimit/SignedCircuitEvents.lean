@@ -1,7 +1,7 @@
 import SquareIce.TorusLimit.PolarGeometry
 import SquareIce.DKKLM.Circuit.PolarMarkov
 import SquareIce.TorusLimit.FiniteComponentFlipDLR
-import SquareIce.Components.ZeroEvenCircuit
+import SquareIce.Components.Geometry.ZeroEvenCircuit
 
 open SquareIce Environment.Torus
 

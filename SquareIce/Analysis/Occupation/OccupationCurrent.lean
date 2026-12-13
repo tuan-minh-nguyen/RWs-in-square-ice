@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Occupation.OccupationScalar
-import SquareIce.Probability.TiledCorrectorBackwardGlobalAssembly
+import SquareIce.Probability.Reversal.GlobalAssembly
 
 /-! # Second moment of a divergence along the stationary walk -/
 

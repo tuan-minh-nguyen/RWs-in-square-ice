@@ -1,6 +1,6 @@
 import SquareIce.Analysis.MassiveResponse.PhaseProjectionEnergy
 import SquareIce.Analysis.HeightSpectrum.RealPlanarBandRegularization
-import SquareIce.Components.RealRadiusCutoffCovariance
+import SquareIce.Components.Radius.RealRadiusCutoffCovariance
 
 /-! # Lower bound for the transverse energy of planar radius bands -/
 

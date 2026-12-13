@@ -1,5 +1,5 @@
 import SquareIce.Analysis.SpectralEstimates.RegularizedHigherMoments
-import SquareIce.Components.CumulativeSameField
+import SquareIce.Components.Bands.CumulativeSameField
 
 /-!
 # Actual regularized cutoff symmetries

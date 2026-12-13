@@ -1,4 +1,4 @@
-import SquareIce.Components.O1PhysicalCrossingInterface
+import SquareIce.Components.Crossings.PhysicalCrossingInterface
 import SquareIce.Analysis.Comparison.TrialSymmetry
 
 /-! # The two planar scalar trials for arbitrary unit data (Lemma 6.4) -/

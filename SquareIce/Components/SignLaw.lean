@@ -1,13 +1,12 @@
-import SquareIce.Components.Flip
-import SquareIce.Components.FiniteSignAction
+import SquareIce.Components.Signs.Flip
+import SquareIce.Components.Signs.FiniteSignAction
 
 /-!
 # Conditional independent signs for finite actual component ensembles
 
-The finite ensembles below contain genuine normalized square-ice heights and
-are closed only under the deterministic flips constructed in
-`ComponentFlip.lean`.  Their uniform conditional sign law is a theorem, not a
-field of the ensemble.
+We condition a finite ensemble of normalized heights on the even spins.
+Using the component flips, we prove that the signs of the marked components
+are independent and uniform under the conditional law.
 -/
 
 open scoped BigOperators
@@ -51,27 +50,18 @@ lemma spinBool_neg {s : ℤ} (hs : s = 1 ∨ s = -1) :
   rcases hs with rfl | rfl <;> decide
 
 /-- Each actual flip is an involution of the finite configuration space. -/
-noncomputable def flipPerm [DecidableEq ι] (i : ι) : Equiv.Perm E.Config where
-  toFun h := ⟨normalizedComponentFlip h.1 (E.oddSeeds i)
-      (E.finiteComponents h.1 h.2 i), E.flipClosed h.1 h.2 i⟩
-  invFun h := ⟨normalizedComponentFlip h.1 (E.oddSeeds i)
-      (E.finiteComponents h.1 h.2 i), E.flipClosed h.1 h.2 i⟩
-  left_inv h := by
+noncomputable def flipPerm [DecidableEq ι] (i : ι) : Equiv.Perm E.Config :=
+  Function.Involutive.toPerm (fun h : E.Config =>
+    ⟨normalizedComponentFlip h.1 (E.oddSeeds i)
+      (E.finiteComponents h.1 h.2 i), E.flipClosed h.1 h.2 i⟩) (by
+    intro h
     apply Subtype.ext
     apply Subtype.ext
     funext z
     exact componentFlip_componentFlip h.1.2.1 h.1.2.2 (E.oddSeeds i)
       (E.finiteComponents h.1 h.2 i)
       (E.finiteComponents (normalizedComponentFlip h.1 (E.oddSeeds i)
-        (E.finiteComponents h.1 h.2 i)) (E.flipClosed h.1 h.2 i) i) z
-  right_inv h := by
-    apply Subtype.ext
-    apply Subtype.ext
-    funext z
-    exact componentFlip_componentFlip h.1.2.1 h.1.2.2 (E.oddSeeds i)
-      (E.finiteComponents h.1 h.2 i)
-      (E.finiteComponents (normalizedComponentFlip h.1 (E.oddSeeds i)
-        (E.finiteComponents h.1 h.2 i)) (E.flipClosed h.1 h.2 i) i) z
+        (E.finiteComponents h.1 h.2 i)) (E.flipClosed h.1 h.2 i) i) z)
 
 /-- Opposite spins at the marked faces. -/
 def sign (h : E.Config) (i : ι) : ℤ := oddSpin h.1.1 (seeds i)

@@ -2,12 +2,12 @@ import SquareIce.DKKLM.Square.CircuitLaw
 import SquareIce.DKKLM.Square.Enclosure
 import SquareIce.DKKLM.Circuit.IntermediateLevelSeparation
 import SquareIce.Analysis.Reversible.ReversibleHeightSource
-import SquareIce.Components.ActualContinuousCircuitDefect
+import SquareIce.Components.Annuli.ActualContinuousCircuitDefect
 import SquareIce.TorusLimit.PlanarLocality
 import SquareIce.TorusLimit.E8PlanarHeightFibre
 import SquareIce.TorusLimit.SignedCircuitEvents
 import SquareIce.TorusLimit.WiredRadiusCalibration
-import SquareIce.Components.ComponentTranslation
+import SquareIce.Components.Geometry.ComponentTranslation
 import Mathlib.Topology.Homeomorph.Lemmas
 
 /-! # Intermediate circuits on the zero-boundary square

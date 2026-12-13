@@ -1,5 +1,5 @@
-import SquareIce.Components.RadiusCutoffCellData
-import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.Components.Radius.RadiusCutoffCellData
+import SquareIce.Components.Radius.RealPlanarRadiusMasking
 
 /-! # Adjacent face differences for the planar cutoff on a rectangle -/
 

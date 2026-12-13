@@ -1,4 +1,4 @@
-import SquareIce.Probability.TiledCorrectorForwardResidualOccupation
+import SquareIce.Probability.Current.ForwardResidualOccupation
 
 /-! # Projection of the stopped compensated square
 

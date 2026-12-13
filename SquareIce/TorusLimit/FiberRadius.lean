@@ -1,4 +1,4 @@
-import SquareIce.Components.AlmostEverywhereActualBand
+import SquareIce.Components.Bands.AlmostEverywhereActualBand
 import SquareIce.TorusLimit.TorusPositiveBoundaryLaw
 
 /-!

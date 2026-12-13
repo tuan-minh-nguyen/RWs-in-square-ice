@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Circuits.CircuitProbability
 import SquareIce.DKKLM.Annulus.CircuitTail
-import SquareIce.Components.O1UnpinnedContinuousNesting
+import SquareIce.Components.Annuli.UnpinnedContinuousNesting
 
 /-! # Opposite circuits from the unpinned DKKLM conditional estimate -/
 

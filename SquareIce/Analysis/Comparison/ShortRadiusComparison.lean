@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Comparison.ShortCellContraction
 import SquareIce.Analysis.Comparison.CellScaleIteration
-import SquareIce.Components.RealRadiusCutoffMean
+import SquareIce.Components.Radius.RealRadiusCutoffMean
 import SquareIce.TorusLimit.BalancedPlaneE1
 
 /-! # Scale selection in the short planar comparison -/

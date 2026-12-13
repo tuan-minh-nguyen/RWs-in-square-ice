@@ -1,7 +1,7 @@
 import SquareIce.Analysis.Occupation.OccupationOffset
 import SquareIce.Analysis.Occupation.LocalObservables
 import SquareIce.Analysis.Occupation.LocalEstimates
-import SquareIce.Probability.TiledCorrectorForwardBackwardCurrent
+import SquareIce.Probability.Current.ForwardBackwardCurrent
 
 /-! # The two densities of Proposition 6.12 on the probability space of Proposition 6.13 -/
 

@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Occupation.AugmentedField
 import SquareIce.Analysis.Occupation.FiniteSetMaximum
-import SquareIce.Components.RealPlanarRadiusMoments
+import SquareIce.Components.Radius.RealPlanarRadiusMoments
 import SquareIce.InfiniteVolume.NativeO3MaximumMoments
 
 /-! # Face moments on the stationary square with a planar radius cutoff -/

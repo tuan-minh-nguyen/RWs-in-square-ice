@@ -1,5 +1,5 @@
 import SquareIce.RaySpinka.Geometry.OuterBeforeInnerCommonCircuit
-import SquareIce.Probability.AdaptiveDomainMarkov
+import SquareIce.RaySpinka.Exploration.AdaptiveDomainMarkov
 
 /-!
 # One transition between genuinely adaptive exterior histories

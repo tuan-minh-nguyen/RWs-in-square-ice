@@ -1,5 +1,5 @@
 import PicksTheorem.Pick
-import SquareIce.Components.ContinuousSquareAnnulusPolygon
+import SquareIce.Components.Annuli.ContinuousSquareAnnulusPolygon
 import SquareIce.TorusLimit.WiredAlternatingArm
 
 set_option maxHeartbeats 2000000

@@ -1,4 +1,4 @@
-import SquareIce.Components.RealPlanarRadiusMasking
+import SquareIce.Components.Radius.RealPlanarRadiusMasking
 import SquareIce.InfiniteVolume.PhaseFaceGradient
 
 /-! # Local averaging of the bands of filled planar components -/

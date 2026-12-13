@@ -1,5 +1,5 @@
 import SquareIce.Analysis.SpectralEstimates.RegularizedCutoff
-import SquareIce.Components.ActualNormalizedArbitraryBandMoments
+import SquareIce.Components.Moments.ActualNormalizedArbitraryBandMoments
 import Mathlib.Analysis.MeanInequalitiesPow
 
 /-!

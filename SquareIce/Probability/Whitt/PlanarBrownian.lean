@@ -1,5 +1,5 @@
 import SquareIce.Probability.Whitt.Brownian.Existence
-import SquareIce.Probability.QuenchedJ1AnnealedEndpointMoments
+import SquareIce.Probability.J1.AnnealedEndpointMoments
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 
 open Filter Function MeasureTheory ProbabilityTheory Set Topology

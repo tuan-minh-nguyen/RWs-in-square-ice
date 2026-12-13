@@ -1,4 +1,4 @@
-import SquareIce.Components.HeightGauge
+import SquareIce.Components.Heights.HeightGauge
 import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.InfiniteVolume.Basic
 import SquareIce.TorusLimit.AgreementDiagonalGeometry

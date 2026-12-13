@@ -1,4 +1,4 @@
-import SquareIce.Probability.QuenchedJ1AnnealedEndpointMoments
+import SquareIce.Probability.J1.AnnealedEndpointMoments
 import Mathlib.Probability.Process.Predictable
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 

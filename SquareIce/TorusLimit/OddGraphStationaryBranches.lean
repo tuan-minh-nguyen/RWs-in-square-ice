@@ -2,9 +2,9 @@
 Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import SquareIce.Components.ActualBandMeasurability
-import SquareIce.Components.ComponentTranslation
-import SquareIce.Components.StationarySeparatorCount
+import SquareIce.Components.Bands.ActualBandMeasurability
+import SquareIce.Components.Geometry.ComponentTranslation
+import SquareIce.Components.Geometry.StationarySeparatorCount
 import SquareIce.TorusLimit.CheckerboardDualEncounter
 
 set_option autoImplicit false

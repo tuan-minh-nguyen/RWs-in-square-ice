@@ -1,5 +1,5 @@
 import SquareIce.DKKLM.FiniteEnergy.SpinRaiseFiniteEnergy
-import SquareIce.Components.O1FullPlaneConditionalDKKLM
+import SquareIce.Components.Annuli.FullPlaneConditionalDKKLM
 
 set_option warningAsError true
 

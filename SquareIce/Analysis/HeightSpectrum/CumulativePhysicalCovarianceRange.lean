@@ -1,5 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativePhysicalOrthogonality
-import SquareIce.Components.CompatibleSquareIceUnsignedCovariance
+import SquareIce.Components.Heights.CompatibleSquareIceUnsignedCovariance
 
 /-!
 # Finite covariance range of the actual cumulative normalized cutoff

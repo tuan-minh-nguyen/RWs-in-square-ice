@@ -17,7 +17,7 @@ bounds follow from the already proved bounds for the literal `b₁ A₁` member.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

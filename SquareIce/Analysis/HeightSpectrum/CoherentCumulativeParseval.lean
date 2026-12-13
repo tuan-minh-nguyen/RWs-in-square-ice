@@ -1,5 +1,4 @@
 import SquareIce.Analysis.HeightSpectrum.CoherentIncrementOrthogonality
-import SquareIce.Components.CoherentPhysicalSignObservables
 import SquareIce.Analysis.HeightSpectrum.CumulativePhaseTailEstimates
 
 set_option warningAsError true

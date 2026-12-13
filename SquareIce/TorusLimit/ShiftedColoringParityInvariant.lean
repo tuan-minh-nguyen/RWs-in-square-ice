@@ -1,6 +1,6 @@
-import SquareIce.Probability.IndexTwoInvariantEvents
+import SquareIce.Probability.Estimates.IndexTwoInvariantEvents
 import SquareIce.TorusLimit.SquareIceNativeColoringTransferM7
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 set_option warningAsError true
 set_option autoImplicit false

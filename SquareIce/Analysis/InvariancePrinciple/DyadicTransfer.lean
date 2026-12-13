@@ -1,6 +1,6 @@
 import SquareIce.Analysis.InvariancePrinciple.PathRescaling
 import SquareIce.Analysis.Normalization.Normalization
-import SquareIce.Probability.ScaledSquareIceArrivalMeasurability
+import SquareIce.Probability.Trajectories.ArrivalMeasurability
 
 /-! # Quenched convergence at arbitrary times in Theorem 1.1
 

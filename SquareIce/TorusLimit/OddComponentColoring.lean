@@ -1,5 +1,5 @@
-import SquareIce.Components.ComponentTranslation
-import SquareIce.Components.AlmostEverywhereActualBand
+import SquareIce.Components.Geometry.ComponentTranslation
+import SquareIce.Components.Bands.AlmostEverywhereActualBand
 import SquareIce.TorusLimit.SquareIceNativeColoringTransferM7
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Comparison.LongMeanReplacement
-import SquareIce.Components.RealRadiusCutoffMean
+import SquareIce.Components.Radius.RealRadiusCutoffMean
 
 /-! # Bounds on the intermediate spatial and dyadic scales in Proposition 6.2 -/
 

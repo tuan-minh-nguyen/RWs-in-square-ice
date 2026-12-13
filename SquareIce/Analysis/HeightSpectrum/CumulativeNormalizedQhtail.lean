@@ -1,7 +1,6 @@
-import SquareIce.Components.CompatibleSquareIceGeometry
-import SquareIce.Components.CoherentComponentSigns
+import SquareIce.Components.Signs.CoherentComponentSigns
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import SquareIce.Components.ComponentNormalizedProtectiveTail
+import SquareIce.Components.Radius.ComponentNormalizedProtectiveTail
 import SquareIce.Analysis.HeightSpectrum.CumulativeNormalizedGeneration
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.L2Space

@@ -1,5 +1,5 @@
-import SquareIce.Components.CoherentWindowChangingBand
-import SquareIce.Components.EnclosingCircuitProbability
+import SquareIce.Components.Bands.CoherentWindowChangingBand
+import SquareIce.Components.Annuli.EnclosingCircuitProbability
 import SquareIce.TorusLimit.CommonLawNativeRealization
 
 /-!

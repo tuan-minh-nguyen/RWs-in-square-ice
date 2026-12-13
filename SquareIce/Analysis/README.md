@@ -32,7 +32,7 @@ moment in [NonzeroTiltTimeHessian.lean](../Probability/NonzeroTiltTimeHessian.le
 
 For the scale decomposition, see [component signs and potentials](../TorusLimit/README.md).
 We estimate band and cutoff moments in
-[`exists_planarBand_and_cutoff_moment_bounds_of_source`](../Components/RealPlanarRadiusMoments.lean)
+[`exists_planarBand_and_cutoff_moment_bounds_of_source`](../Components/Radius/RealPlanarRadiusMoments.lean)
 and prove local mixing under the [Ray–Spinka assumptions](../RaySpinka/README.md) in
 [`conditionalLocalMixing_of_level_loops`](../RaySpinka/Section3ColoringLimit.lean). In
 [ShortCellAveraging.lean](Comparison/ShortCellAveraging.lean) we apply local mixing

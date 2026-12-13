@@ -1,5 +1,5 @@
-import SquareIce.Components.CoherentE3Consumer
-import SquareIce.Components.ComponentNormalizedProtectiveTail
+import SquareIce.Components.Signs.CoherentE3Consumer
+import SquareIce.Components.Radius.ComponentNormalizedProtectiveTail
 
 /-! Cross-dyadic orthogonality for literal two-endpoint increments. -/
 open scoped BigOperators ENNReal ProbabilityTheory

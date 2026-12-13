@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Drift.CurrentExponential
-import SquareIce.Probability.StoppedExponential
+import SquareIce.Probability.Poisson.StoppedExponential
 
 /-! # Maximal inequality over all arrival times -/
 

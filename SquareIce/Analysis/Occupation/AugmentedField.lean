@@ -1,4 +1,4 @@
-import SquareIce.Components.RadiusCutoffCellLocality
+import SquareIce.Components.Locality.RadiusCutoffCellLocality
 import SquareIce.InfiniteVolume.NativeAugmentedBoundedCellTrial
 
 /-! # The real-radius cutoff with a uniform phase and a uniform cell offset -/

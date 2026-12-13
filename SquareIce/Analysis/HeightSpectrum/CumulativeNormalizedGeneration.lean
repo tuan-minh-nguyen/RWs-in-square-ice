@@ -1,5 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativeNonperiodicSpectral
-import SquareIce.Components.ComponentNormalizedGlobalGradient
+import SquareIce.Components.Heights.ComponentNormalizedGlobalGradient
 
 /-!
 # Generation of the original height by cumulative one-copy cutoffs

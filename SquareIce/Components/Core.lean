@@ -1,4 +1,4 @@
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 open Classical
 namespace SquareIce
@@ -142,7 +142,7 @@ theorem finiteSupported_primitive_unique {a : FaceOneForm} {χ η : ℤ × ℤ �
     (hηfin : (Function.support η).Finite) : χ = η := by
   have hex : ∃ z : ℤ × ℤ, z ∉ Function.support χ ∪ Function.support η := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have hu : Function.support χ ∪ Function.support η = Set.univ :=
       Set.eq_univ_of_forall hn
     have hi : (Set.univ : Set (ℤ × ℤ)).Infinite := Set.infinite_univ

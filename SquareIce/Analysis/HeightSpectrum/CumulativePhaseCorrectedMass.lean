@@ -1,6 +1,6 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativeNormalizedQhtail
 import SquareIce.Analysis.HeightSpectrum.CumulativePhysicalCovarianceRange
-import SquareIce.Components.ActualCrossingArmIncrementTail
+import SquareIce.Components.Annuli.ActualCrossingArmIncrementTail
 
 /-!
 # Phase-averaged corrected mass for the cumulative physical cutoff

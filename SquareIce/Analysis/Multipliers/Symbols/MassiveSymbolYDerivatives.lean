@@ -12,7 +12,7 @@ The constants in the norm estimates are proved consequences, not assumptions.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

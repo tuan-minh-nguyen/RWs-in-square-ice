@@ -1,6 +1,6 @@
 import SquareIce.Analysis.InvariancePrinciple.PathMapping
-import SquareIce.Probability.QuenchedJ1BoundedLaw
-import SquareIce.Probability.RealTimeCountDeconditioning
+import SquareIce.Probability.J1.BoundedLaw
+import SquareIce.Probability.Stopping.RealTimeCountDeconditioning
 
 /-! # Rescaling the walk on a compact time interval
 

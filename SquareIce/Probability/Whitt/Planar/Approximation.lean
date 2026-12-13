@@ -1,6 +1,6 @@
 import SquareIce.Probability.Whitt.Planar.Brownian
 import SquareIce.Probability.Whitt.Scalar.Approximation
-import SquareIce.Probability.QuenchedJ1CorrectorRemoval
+import SquareIce.Probability.J1.CorrectorRemoval
 
 /-! # Approximation in the planar Skorokhod space
 

@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import SquareIce.Analysis.Contraction.LocalRadiusScales
-import SquareIce.Components.ContinuousArmSourceProbability
-import SquareIce.Components.ComponentTranslation
+import SquareIce.Components.Annuli.ContinuousArmSourceProbability
+import SquareIce.Components.Geometry.ComponentTranslation
 
 /-!
 # Moments of the local regularization error

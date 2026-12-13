@@ -1,6 +1,6 @@
-import SquareIce.Components.O1SaturatedPhysicalBandClient
-import SquareIce.Components.ActualStrictAnnulusInterface
-import SquareIce.Components.FiniteParentExternalBoundary
+import SquareIce.Components.Crossings.SaturatedPhysicalBandClient
+import SquareIce.Components.Annuli.ActualStrictAnnulusInterface
+import SquareIce.Components.Geometry.FiniteParentExternalBoundary
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,5 +1,5 @@
-import SquareIce.Components.ActualContinuousCircuitDefect
-import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.Components.Annuli.ActualContinuousCircuitDefect
+import SquareIce.Components.Crossings.OrderedRectangleCrossings
 
 /-! The full-plane DKKLM estimates used in the component arguments in
 Section 3, arXiv:2603.06268v1, Lemma 19.1 and Theorem 19.7. -/

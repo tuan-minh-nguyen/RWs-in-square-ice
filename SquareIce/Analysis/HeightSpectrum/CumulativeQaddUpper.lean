@@ -1,5 +1,5 @@
 import SquareIce.Analysis.HeightSpectrum.CumulativePhysicalOrthogonality
-import SquareIce.Components.ActualNormalizedHigherBandMoments
+import SquareIce.Components.Moments.ActualNormalizedHigherBandMoments
 
 /-!
 # Logarithmic transverse upper bound for actual signed dyadic intervals

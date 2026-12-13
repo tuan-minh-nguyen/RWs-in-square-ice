@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Martingale.JumpFourth
-import SquareIce.Probability.RawWalkFirstExit
+import SquareIce.Probability.Stopping.RawWalkFirstExit
 
 /-! # Removal of the corrector before the first spatial exit
 

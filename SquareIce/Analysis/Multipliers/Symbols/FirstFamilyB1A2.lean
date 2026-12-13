@@ -12,7 +12,7 @@ symbol.  No environmental symmetry or model multiplier is used.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

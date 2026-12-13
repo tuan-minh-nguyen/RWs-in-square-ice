@@ -1,6 +1,6 @@
 import SquareIce.Analysis.Comparison.ShortCellEnergy
 import SquareIce.Analysis.Comparison.WideInterval
-import SquareIce.Components.RealRadiusCutoffMean
+import SquareIce.Components.Radius.RealRadiusCutoffMean
 import SquareIce.TorusLimit.BalancedPlaneE1
 
 /-! # The mean matrix in the long radius comparison -/

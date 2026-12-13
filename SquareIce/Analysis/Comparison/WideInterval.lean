@@ -1,5 +1,7 @@
-import SquareIce.Components.Transverse
-import SquareIce.Components.BandMoments
+import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.Normed.Operator.Basic
+import SquareIce.Components.Radius.Transverse
+import SquareIce.Components.Moments.BandMoments
 
 /-!
 # Deterministic wide-cutoff comparison
@@ -441,7 +443,7 @@ theorem laplacianTerm_unitExp (θ : ℝ) :
       ring
 
 /-- The algebraic Hodge denominator agrees with the physical multiplier
-normalization in `Components/Transverse.lean`. -/
+normalization in `Components/Radius/Transverse.lean`. -/
 theorem laplacianSymbol_unitExp (θ₁ θ₂ : ℝ) :
     laplacianSymbol (unitExp θ₁) (unitExp θ₂) =
       (complexGradientSymbol θ₁ θ₂ : ℂ) := by

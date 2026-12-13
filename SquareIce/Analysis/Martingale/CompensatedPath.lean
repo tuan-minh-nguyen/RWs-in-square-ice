@@ -1,5 +1,5 @@
 import SquareIce.Analysis.InvariancePrinciple.CorrectorExit
-import SquareIce.Probability.ClockSubordinatedContinuousDrift
+import SquareIce.Probability.Trajectories.ClockSubordinatedContinuousDrift
 
 /-! # The compensated walk as a measurable random path
 

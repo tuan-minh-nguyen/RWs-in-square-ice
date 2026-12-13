@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.ModEq
-import SquareIce.Components.ContinuousArmLocalSupport
+import SquareIce.Components.Annuli.ContinuousArmLocalSupport
 import SquareIce.DKKLM.Annulus.TileHits
 import SquareIce.TorusLimit.RadialCellCrossing
 

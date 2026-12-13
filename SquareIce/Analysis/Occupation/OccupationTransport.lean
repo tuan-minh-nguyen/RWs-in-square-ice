@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Occupation.OccupationVariance
-import SquareIce.Probability.TiledCorrectorForwardBackwardCurrent
+import SquareIce.Probability.Current.ForwardBackwardCurrent
 
 /-! # Writing a difference of spatial averages as a divergence -/
 

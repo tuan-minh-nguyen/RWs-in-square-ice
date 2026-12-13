@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Circuits.Spectral
-import SquareIce.Components.CoherentWindowChangingBand
+import SquareIce.Components.Bands.CoherentWindowChangingBand
 
 /-!
 # Native wide-scale variance bounds on the actual nonperiodic field

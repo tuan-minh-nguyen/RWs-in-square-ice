@@ -1,4 +1,4 @@
-import SquareIce.Probability.EventRecurrence
+import SquareIce.Probability.Estimates.EventRecurrence
 import SquareIce.TorusLimit.CheckerboardDualOverwrite
 import SquareIce.DKKLM.Plane.EvenSpinFiniteEnergy
 

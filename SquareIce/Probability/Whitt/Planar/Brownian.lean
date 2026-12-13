@@ -1,5 +1,5 @@
 import SquareIce.Probability.Whitt.Planar.Polygon
-import SquareIce.Probability.QuenchedJ1BoundedLaw
+import SquareIce.Probability.J1.BoundedLaw
 
 /-! # Brownian scaling for the planar martingale limit
 

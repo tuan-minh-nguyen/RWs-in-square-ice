@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Reversible.ActualDualSkewLowWeight
-import SquareIce.Components.AEPhaseCellReversal
+import SquareIce.Components.CellSymmetry.AEPhaseCellReversal
 import Mathlib.Analysis.Fourier.ZMod
 
 /-!

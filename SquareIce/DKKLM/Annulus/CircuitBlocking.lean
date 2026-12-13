@@ -1,4 +1,4 @@
-import SquareIce.Components.ContinuousArmSignTransfer
+import SquareIce.Components.Annuli.ContinuousArmSignTransfer
 import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.TorusLimit.SourceJordanArm
 

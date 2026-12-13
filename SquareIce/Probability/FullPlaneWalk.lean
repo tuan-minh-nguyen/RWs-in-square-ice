@@ -653,6 +653,16 @@ theorem integral_timeDisplacementLaw {E : Type*} [NormedAddCommGroup E]
   intro k
   rfl
 
+/-- Integrability of the identity map under the rate-two Poisson clock. -/
+lemma integrable_nat_clock (t : ℝ) (ht : 0 ≤ t) :
+    Integrable (fun k : ℕ => (k : ℝ)) Po(clockRate t ht) := by
+  rw [ProbabilityTheory.integrable_poissonMeasure_iff]
+  apply (summable_nat_mul_rateTwoPoissonWeight t).congr
+  intro k
+  rw [Real.norm_of_nonneg (Nat.cast_nonneg k)]
+  simp only [rateTwoPoissonWeight, coe_clockRate]
+  ring
+
 lemma integrable_nat_sq_clock (t : ℝ) (ht : 0 ≤ t) :
     Integrable (fun k : ℕ => (k : ℝ) ^ 2) Po(clockRate t ht) := by
   rw [ProbabilityTheory.integrable_poissonMeasure_iff]

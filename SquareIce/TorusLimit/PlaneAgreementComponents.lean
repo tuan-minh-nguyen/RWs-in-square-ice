@@ -1,6 +1,6 @@
 import SquareIce.TorusLimit.AgreementPlanarGeometry
 import SquareIce.TorusLimit.SourceJordanArm
-import SquareIce.Components.AlmostEverywhereActualBand
+import SquareIce.Components.Bands.AlmostEverywhereActualBand
 
 /-!
 # Surrounding agreement circuits and the discrete radius

@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.DualBoundaryCycle
-import SquareIce.Components.BoundedOddComponent
+import SquareIce.Components.Geometry.BoundedOddComponent
 import SquareIce.TorusLimit.ActualComponentPotentialValues
 
 /-! # Exterior interface seeds on an actual bounded odd component

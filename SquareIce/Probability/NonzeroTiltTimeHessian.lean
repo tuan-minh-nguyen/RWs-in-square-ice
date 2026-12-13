@@ -1,8 +1,7 @@
-import SquareIce.Probability.FullPlaneLaplaceResolvent
-import SquareIce.Probability.FullPlaneTiltMoments
-import SquareIce.Probability.FullPlaneContinuousMoments
+import SquareIce.Probability.Walk.LaplaceResolvent
+import SquareIce.Probability.Walk.TiltMoments
 import SquareIce.Analysis.Resolvent.LaplaceMoments
-import SquareIce.Probability.FullPlaneTauberianAssembly
+import SquareIce.Probability.Walk.TauberianAssembly
 
 /-!
 # Nonzero-tilt Laplace bridge for the actual full-plane walk
@@ -245,7 +244,7 @@ lemma phaseSkeletonObservable_succ_succ (p : Fin 2 → ℝ) (F : BoundedObservab
       abel
     rw [hd, displacementPhase_add, displacementPhase_spatialJump]
     rfl
-  letI : IsProbabilityMeasure (μ.map pair) :=
+  let _ : IsProbabilityMeasure (μ.map pair) :=
     Measure.isProbabilityMeasure_map (by fun_prop : AEMeasurable pair μ)
   calc
     phaseSkeletonObservable p F ω start (a + 2) = ∫ C, H (pair C) ∂μ := by
@@ -263,7 +262,7 @@ lemma phaseSkeletonObservable_succ_succ (p : Fin 2 → ℝ) (F : BoundedObservab
     _ = ∫ h, ∫ c, nextPhaseObservableSummand p F ω start h c ∂κ a h
           ∂μ.map (frestrictLe a) := by
       apply MeasureTheory.Measure.integral_compProd
-      letI : IsProbabilityMeasure (μ.map (frestrictLe a)) :=
+      let _ : IsProbabilityMeasure (μ.map (frestrictLe a)) :=
         Measure.isProbabilityMeasure_map (by fun_prop : AEMeasurable (frestrictLe a) μ)
       exact integrable_nextPhaseObservableSummand_ofFinite p F ω start
         (μ.map (frestrictLe a) ⊗ₘ κ a)
@@ -443,9 +442,9 @@ lemma coeFn_multiTilt_boundedObservable (p : Fin 2 → ℝ) (F : BoundedObservab
     simp only [Pi.add_apply] at hadd hsum hzero hone
     simp only [Pi.smul_apply, smul_eq_mul] at ha0 hb0 ha1 hb1
     rw [hadd]
-    simp only [ContinuousLinearMap.add_apply]
+    simp only [_root_.add_apply]
     rw [hsum]
-    simp only [ContinuousLinearMap.smul_apply]
+    simp only [_root_.smul_apply]
     simp only [Fin.sum_univ_two]
     change _ = complexEnvironmentGenerator F.toFun ω +
       ((a 0 * forwardRate 0 ω * F.toFun (translate (InfiniteVolume.step 0) ω) +
@@ -476,11 +475,10 @@ lemma outgoingPhase_toL2 (p : Fin 2 → ℝ) (F : BoundedObservable) :
     Lp.coeFn_add (F.toL2 D) (((2 : ℂ)⁻¹ • Gp) (F.toL2 D)),
     Lp.coeFn_smul ((2 : ℂ)⁻¹) (Gp (F.toL2 D))]
       with ω hGp hF hK hadd hsmul
-  change D.outgoingPhase p (F.toL2 D) ω = (phaseKernelObservable p F).toL2 D ω
   rw [hK]
   change ((F.toL2 D + ((2 : ℂ)⁻¹ • Gp) (F.toL2 D) : D.H)) ω = _
   rw [hadd]
-  simp only [Pi.add_apply, ContinuousLinearMap.smul_apply]
+  simp only [Pi.add_apply, _root_.smul_apply]
   rw [hsmul]
   simp only [Pi.smul_apply, smul_eq_mul]
   change F.toL2 D ω + (2 : ℂ)⁻¹ * Gp (F.toL2 D) ω = _
@@ -588,7 +586,7 @@ charged skeleton. It is extended arbitrarily by zero for negative time and is
 used only on `Set.Ioi 0`. -/
 noncomputable def phaseAnnealedTimeResponse (D : StationaryModel) (p : Fin 2 → ℝ)
     (F : BoundedObservable) (t : ℝ) : ℂ :=
-  if ht : 0 ≤ t then
+  if 0 ≤ t then
     ∫ ω, ∑' k : ℕ, rateTwoPoissonWeight t k • phaseSkeletonObservable p F ω 0 k ∂D.π
   else 0
 
@@ -596,7 +594,7 @@ lemma phaseAnnealedTimeResponse_eq_poisson (D : StationaryModel) (p : Fin 2 → 
     (F : BoundedObservable) {t : ℝ} (ht : 0 ≤ t) :
     phaseAnnealedTimeResponse D p F t = ∑' k : ℕ, rateTwoPoissonWeight t k •
       D.expectation ((D.outgoingPhase p ^ k) (F.toL2 D)) := by
-  simp only [phaseAnnealedTimeResponse, dif_pos ht]
+  simp only [phaseAnnealedTimeResponse, if_pos ht]
   have hskel (k : ℕ) : Integrable (fun ω => phaseSkeletonObservable p F ω 0 k) D.π :=
     Integrable.of_bound (measurable_phaseSkeletonObservable p F 0 k).aestronglyMeasurable
       F.bound (ae_of_all _ fun ω => norm_phaseSkeletonObservable_le p F ω 0 k)
@@ -667,7 +665,7 @@ lemma phaseAnnealedTimeResponse_one (D : StationaryModel) (p : Fin 2 → ℝ)
     {t : ℝ} (ht : 0 ≤ t) :
     phaseAnnealedTimeResponse D p boundedOne t =
       ∫ ω, timeCharacteristic ω 0 t ht p ∂D.π := by
-  simp only [phaseAnnealedTimeResponse, dif_pos ht]
+  simp only [phaseAnnealedTimeResponse, if_pos ht]
   apply integral_congr_ae
   filter_upwards with ω
   rw [timeCharacteristic_eq_poisson_mixture]
@@ -1136,7 +1134,7 @@ lemma hasDerivAt_phaseResponse_update (D : StationaryModel)
       (phaseTimeFirst D (Function.update p i u) t i) u := by
   by_cases ht : 0 ≤ t
   · exact hasDerivAt_phaseResponse_update_of_nonneg D p ht i u
-  · simp only [phaseAnnealedTimeResponse, phaseTimeFirst, dif_neg ht]
+  · simp only [phaseAnnealedTimeResponse, phaseTimeFirst, if_neg ht, dif_neg ht]
     exact hasDerivAt_const u (0 : ℂ)
 
 lemma hasDerivAt_phaseTimeFirst_update (D : StationaryModel)
@@ -1410,7 +1408,7 @@ theorem sum_neg_deriv_deriv_phaseLaplaceResponse_zero (D : StationaryModel)
             (∑ i : Axis, -phaseTimeSecond D 0 t i) := by
           dsimp [g]
           rw [Finset.mul_sum]
-          simp only [mul_neg, ← Finset.sum_neg_distrib, Complex.real_smul]
+          simp only [mul_neg, ← Finset.sum_neg_distrib]
         _ = (Real.exp (-lambda * t) : ℂ) *
             ((fullPlaneAnnealedSecondMoment D 0 t : ℝ) : ℂ) := by
           rw [sum_neg_phaseTimeSecond_zero D ht.le]

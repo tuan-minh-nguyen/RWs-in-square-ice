@@ -11,7 +11,7 @@ derivatives through the exact signed coordinate swap of the two components.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

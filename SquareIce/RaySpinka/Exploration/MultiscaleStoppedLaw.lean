@@ -1,4 +1,4 @@
-import SquareIce.Probability.GenuineStoppingExploration
+import SquareIce.RaySpinka.Exploration.GenuineStoppingExploration
 import SquareIce.RaySpinka.Exploration.MultiscaleConeTrace
 
 set_option maxHeartbeats 800000

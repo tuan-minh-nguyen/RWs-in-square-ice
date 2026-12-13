@@ -1,4 +1,4 @@
-import SquareIce.Components.RealPlanarRadiusCutoff
+import SquareIce.Components.Radius.RealPlanarRadiusCutoff
 import SquareIce.InfiniteVolume.PhaseMassiveStreamResponse
 
 /-!

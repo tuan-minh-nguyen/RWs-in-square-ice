@@ -1,6 +1,6 @@
-import SquareIce.Components.ActualContinuousArmStatistics
+import SquareIce.Components.Annuli.ActualContinuousArmStatistics
 import SquareIce.TorusLimit.SourceJordanArm
-import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.Components.Crossings.OrderedRectangleCrossings
 import SquareIce.DKKLM.Crossings.RectanglePathOrder
 
 set_option autoImplicit false

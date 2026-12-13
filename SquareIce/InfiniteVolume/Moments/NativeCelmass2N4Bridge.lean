@@ -3,7 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.InfiniteVolume.NativeCelmass2N2xiBridge
-import SquareIce.Components.NativeNormalizedOmittedL4Tail
+import SquareIce.Components.Radius.NativeNormalizedOmittedL4Tail
 
 /-!
 # Exact native `L⁴` bridge for the three-face `celmass2N4` amplitude

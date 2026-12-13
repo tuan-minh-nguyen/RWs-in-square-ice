@@ -1,5 +1,5 @@
 import SquareIce.DKKLM.Plane.SpinLaw
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 /-! Gauge reversal on the full-plane spin law at square ice. -/
 

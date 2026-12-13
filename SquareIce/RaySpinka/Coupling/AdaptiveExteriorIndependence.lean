@@ -1,4 +1,4 @@
-import SquareIce.Probability.AdaptiveDomainMarkov
+import SquareIce.RaySpinka.Exploration.AdaptiveDomainMarkov
 
 /-!
 # Adaptive exterior independence for finite Ray--Spinka explorations

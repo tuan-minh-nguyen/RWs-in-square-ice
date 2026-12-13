@@ -1,4 +1,4 @@
-import SquareIce.Components.EnclosingCircuitGeometry
+import SquareIce.Components.Annuli.EnclosingCircuitGeometry
 import SquareIce.DKKLM.Circuit.PolarWeight
 import SquareIce.TorusLimit.PartialCircuitBlocking
 import SquareIce.DKKLM.Spin.OddGraphs

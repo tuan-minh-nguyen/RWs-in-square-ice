@@ -1,5 +1,5 @@
 import SquareIce.Analysis.Martingale.CommonEnvironment
-import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
+import SquareIce.Probability.Current.ForwardResidualAnnealed
 
 /-! # The environment observed at a fixed time on the common extension
 

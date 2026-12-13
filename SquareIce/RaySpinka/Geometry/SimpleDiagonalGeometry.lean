@@ -1,5 +1,5 @@
 import SquareIce.RaySpinka.Exploration.GenuineExplorationLawM2
-import SquareIce.Components.SpinSigns
+import SquareIce.Components.Signs.SpinSigns
 
 /-!
 # Simple diagonal essential-child geometry

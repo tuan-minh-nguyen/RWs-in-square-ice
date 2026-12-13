@@ -1,4 +1,4 @@
-import SquareIce.Components.ContinuousSquareAnnulus
+import SquareIce.Components.Annuli.ContinuousSquareAnnulus
 import SquareIce.TorusLimit.FilledPlanarRegion
 import SquareIce.TorusLimit.PartialCircuitBlocking
 import Mathlib.Analysis.Normed.Affine.AddTorsor

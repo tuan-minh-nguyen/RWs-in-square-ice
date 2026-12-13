@@ -1,4 +1,4 @@
-import SquareIce.Components.O1PhysicalCrossingInterface
+import SquareIce.Components.Crossings.PhysicalCrossingInterface
 import SquareIce.Analysis.Comparison.LongGauge
 import SquareIce.Analysis.Comparison.LongIntermediateScales
 import SquareIce.Analysis.Comparison.LongCellComparison

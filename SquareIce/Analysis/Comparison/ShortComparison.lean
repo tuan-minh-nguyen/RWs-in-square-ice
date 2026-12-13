@@ -1,8 +1,8 @@
 import SquareIce.Analysis.Occupation.FiniteSetMaximum
 import SquareIce.Analysis.FiniteCell.CellChangedCutoffComparison
-import SquareIce.Components.RadiusCutoffCellData
-import SquareIce.Components.RealPlanarRadiusMasking
-import SquareIce.Components.PlanarRadiusBandMoments
+import SquareIce.Components.Radius.RadiusCutoffCellData
+import SquareIce.Components.Radius.RealPlanarRadiusMasking
+import SquareIce.Components.Radius.PlanarRadiusBandMoments
 
 /-!
 # Short comparison of planar radius cutoffs

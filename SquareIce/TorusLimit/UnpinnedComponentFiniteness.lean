@@ -1,5 +1,5 @@
 import SquareIce.TorusLimit.AgreementPlanarGeometry
-import SquareIce.Components.AlmostEverywhereActualBand
+import SquareIce.Components.Bands.AlmostEverywhereActualBand
 
 /-! # Almost-sure finiteness of the odd components on the arrow marginal -/
 

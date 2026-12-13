@@ -1,6 +1,6 @@
-import SquareIce.Components.ComponentNormalizedGlobalGradient
-import SquareIce.Components.EnclosingCircuitGeometry
-import SquareIce.Components.ActualProtectiveCircuitOrientation
+import SquareIce.Components.Heights.ComponentNormalizedGlobalGradient
+import SquareIce.Components.Annuli.EnclosingCircuitGeometry
+import SquareIce.Components.Annuli.ActualProtectiveCircuitOrientation
 
 set_option autoImplicit false
 set_option warningAsError true

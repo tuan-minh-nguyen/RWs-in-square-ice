@@ -1,4 +1,4 @@
-import SquareIce.Probability.ContinuousCorrectedNaturalTwoTime
+import SquareIce.Probability.Martingale.ContinuousCorrectedNaturalTwoTime
 
 /-! # The clock and choice history in real time
 

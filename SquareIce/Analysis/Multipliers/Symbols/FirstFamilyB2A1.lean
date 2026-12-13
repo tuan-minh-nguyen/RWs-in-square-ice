@@ -19,7 +19,7 @@ constants as the accepted `b₁ A₂` module.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

@@ -1,4 +1,4 @@
-import SquareIce.Components.RadiusCutoffCellData
+import SquareIce.Components.Radius.RadiusCutoffCellData
 
 /-! # The massive equation in coordinates -/
 

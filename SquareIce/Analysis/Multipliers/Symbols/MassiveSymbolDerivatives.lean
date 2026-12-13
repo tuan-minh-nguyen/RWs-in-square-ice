@@ -1,4 +1,7 @@
-import SquareIce.Components.Transverse
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import SquareIce.Components.Radius.Transverse
 
 /-!
 # Derivatives of an actual massive resolvent symbol
@@ -14,7 +17,7 @@ and transference are outside this file's claim.
 -/
 
 open scoped BigOperators Topology Real
-open Filter MeasureTheory Set
+open Filter Set
 
 namespace SquareIce
 namespace MassiveMultiplier

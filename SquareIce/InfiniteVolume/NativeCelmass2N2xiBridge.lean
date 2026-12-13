@@ -3,7 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.InfiniteVolume.ActualBandOmittedBridge
-import SquareIce.Components.NativeNormalizedOmittedL2Tail
+import SquareIce.Components.Radius.NativeNormalizedOmittedL2Tail
 import SquareIce.Analysis.HeightSpectrum.CumulativeNormalizedQhtail
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 

@@ -1,5 +1,5 @@
 import SquareIce.DKKLM.FiniteEnergy.GeneralExteriorFiniteEnergy
-import SquareIce.Probability.ExternalFiniteCoordinateClopen
+import SquareIce.Probability.Estimates.ExternalFiniteCoordinateClopen
 import SquareIce.RaySpinka.Limit.LimitCoupling
 import SquareIce.DKKLM.Plane.SpinLaw
 
