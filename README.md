@@ -156,29 +156,28 @@ remain explicit hypotheses.
 The [CI workflow](.github/workflows/checks.yml) also checks the tracked
 manuscript hashes and compiles the LaTeX source.
 
-The manuscript tests import [SquareIce.lean](SquareIce.lean), where we collect
+In [SquareIce.lean](SquareIce.lean) we collect
 the proofs for Sections 2–6 and both main results. Both the incremental
 build above and `lake build` include this file and the separate modules
 under `SquareIce/` for the cited results.
 
 ## External assumptions
 
-We assume the following results for the same square-ice law $\pi$ in Theorem 1.1
-and Corollary 1.2.
+Using uniqueness of the stationary proper three-colouring law of maximal
+entropy, we prove the weak convergence of the uniform square-ice arrow laws
+on rectangular tori to $\pi$ as both side lengths tend independently to
+infinity, for all parities. In Theorem 1.1 and Corollary 1.2 we use this
+construction of $\pi$. [Lean](SquareIce/TorusLimit/RectangularLimit.lean) ·
+[Main.lean](tests/Main.lean)
+
+We use the following external results.
 
 | Assumption | Reference | Form used in Lean |
 | --- | --- | --- |
-| [Rectangular torus limit](SquareIce/TorusLimit/RectangularTorus.lean#L476-L479) | Duminil-Copin, Kozlowski, Lammers and Manolescu (DKKLM), §2.1, [Definition 2.1](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault1), [(3)](https://arxiv.org/html/2603.06268v1#S2.E3), p. 7, and the [paragraph after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2), p. 8. | We assume weak convergence to $\pi$ of the unconditioned arrow laws as both side lengths tend independently to infinity, with **no parity restriction**. |
 | [Translation invariance of the colouring limit](SquareIce/RaySpinka/Section3ColoringLimit.lean#L32-L36) | Ray–Spinka, [Theorem 3.1](https://arxiv.org/html/2004.00028v1#S3.Thmthm1) and the [argument for lattice automorphisms following the theorem](https://arxiv.org/html/2004.00028v1#S3.p4), p. 5. | We assume that the weak limit of the uniform colourings on diamonds of radius $2(n+2)$ with boundary colour $0$ is invariant under lattice translations. |
 | [Uniqueness of the law of maximal entropy](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L33-L35) | Ray–Spinka, [§1, first paragraph on p. 2](https://arxiv.org/html/2004.00028v1#S1.p5), unnumbered statement on uniqueness. | We assume uniqueness among translation-invariant proper three-colouring laws of maximal entropy, with the entropy criterion stated in [Lean](SquareIce/TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L27). |
 | [Ordered alternating crossings](SquareIce/Analysis/PlanarLocalLimit.lean#L33-L36) | DKKLM, [Definition 16.3](https://arxiv.org/html/2603.06268v1#S16.counterEnvDefault3), [(289)–(291)](https://arxiv.org/html/2603.06268v1#S16.E289), p. 67, and §19.1, [Lemma 19.1](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault1), [(325)](https://arxiv.org/html/2603.06268v1#S19.E325), p. 76. | Taking $E=\Omega$, we assume the crossing bound $(1-p^{\ell/w})^m$ for at least $2m$ crossings of a rectangle of width $w$ and length $\ell$, where $2\le w\le\ell\le48w$ and $0<p<1$. |
 | [Conditional quadratic arm bound](SquareIce/Analysis/PlanarLocalLimit.lean#L37-L43) | DKKLM, [§19.2](https://arxiv.org/html/2603.06268v1#S19.SS2), definition of $K_{R,r,x}$ in [(334)](https://arxiv.org/html/2603.06268v1#S19.E334), p. 78, and [Theorem 19.7](https://arxiv.org/html/2603.06268v1#S19.counterEnvDefault7), [(342)](https://arxiv.org/html/2603.06268v1#S19.E342), p. 79. | For $r\ge4$ and $R\ge2r$, we assume the bound $\mathbf P(E\cap\lbrace K_{R,r,x}\ge m\rbrace)\le (r/R)^{\beta m^2}\mathbf P(E)$ for every event $E$ measurable with respect to the exterior even spins, with $\beta>0$. |
-
-**Torus side lengths.** In [Theorem 2.2, p. 8](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault2),
-DKKLM condition on balance and take the limits successively. They state the
-unconditioned joint limit after [(6)](https://arxiv.org/html/2603.06268v1#S2.E6), with $L$ even by the
-[convention in §2.1](https://arxiv.org/html/2603.06268v1#S2.SS1.p4). By interchanging the axes we cover either even side length.
-We retain the case of two odd side lengths as an additional assumption.
 
 **Uniqueness for colourings.** Ray and Spinka specify that the passage from heights
 and gradients to uniqueness for colourings requires additional arguments.

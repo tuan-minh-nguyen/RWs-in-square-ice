@@ -26,7 +26,7 @@ For the statements checked in Lean, see [tests/Manuscript.lean](../../tests/Manu
 | Result | Hypotheses and proof |
 | --- | --- |
 | Finite sign law | In [SignLaw.lean](SignLaw.lean) we take a uniform finite ensemble closed under [component flips](Signs/Flip.lean). Given the even spins, we prove that the signs of distinct marked components are independent and symmetric. |
-| [Proposition 3.1](../../paper/main.tex#L825) | Assuming the unrestricted rectangular torus limit and uniqueness of the stationary proper three-colouring law of maximal entropy, we prove almost sure boundedness of the planar components and the conditional sign law in [`paperComponentSigns`](../TorusLimit/RectangularLimitOddComponentFiniteness.lean). See [TorusLimit](../TorusLimit/README.md). |
+| [Proposition 3.1](../../paper/main.tex#L825) | Using uniqueness of the stationary proper three-colouring law of maximal entropy, we prove almost-sure boundedness of the planar components and the conditional sign law for the unrestricted rectangular torus limit in [`paperComponentSigns`](../TorusLimit/RectangularLimitOddComponentFiniteness.lean). See [TorusLimit](../TorusLimit/README.md). |
 | [Proposition 3.4](../../paper/main.tex#L1109) | We assume the [DKKLM crossing and arm estimates](../DKKLM/README.md) for the unpinned spin law. We [transfer the bounds to the anchored height](../Probability/Section3CrossingArmTails.lean) and specialise them to the [rectangles and annuli used below](../Probability/Section3ComponentEstimates.lean). |
 
 ## Radii, crossings and counts

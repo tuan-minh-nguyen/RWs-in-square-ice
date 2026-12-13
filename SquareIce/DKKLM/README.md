@@ -6,15 +6,11 @@ $\mathsf a=\mathsf b=\mathsf c=1$. For the [unpinned spin law](Plane/SpinLaw.lea
 we add an independent uniform element of $\lbrace 0,2\rbrace$ to the height
 anchored at the origin. We write $\mathbf P$ for this law.
 
-## DKKLM inputs to Theorem 1.1 and Corollary 1.2
+Using uniqueness of the stationary proper three-colouring law of maximal
+entropy, we construct the arrow limit used for the unpinned spin law as both
+torus side lengths tend independently to infinity. [Rectangular limit](../TorusLimit/RectangularLimit.lean)
 
-**Rectangular tori.** We assume [weak convergence of the unconditioned arrow
-laws](../TorusLimit/RectangularTorus.lean#L476-L479) as both side lengths tend
-to infinity independently. DKKLM state this limit [after (6)](https://arxiv.org/html/2603.06268v1#S2.SS1.p6.2),
-p. 8, under the [convention that one side is even](https://arxiv.org/html/2603.06268v1#S2.SS1.p4).
-We also assume the limit when both sides are odd.
-[Theorem 2.2](https://arxiv.org/html/2603.06268v1#S2.counterEnvDefault2)
-itself concerns the successive limits under conditioning on balance.
+## DKKLM inputs to Theorem 1.1 and Corollary 1.2
 
 **Alternating crossings.** For a rectangle of full width $w$ and length $\ell$
 with $2\le w\le\ell\le48w$, we assume that the probability of at least $2m$
@@ -57,7 +53,7 @@ of $1-2^{-\beta}$ for a circuit of either prescribed sign. We apply this bound b
 and to [a surrounding loop for the zero-boundary height law](../RaySpinka/Estimates/FourCircuits.lean#L110)
 in the proof of Proposition 3.12.
 
-Under the torus limit and [uniqueness of the colouring law of maximal
+Using the torus limit and [uniqueness of the colouring law of maximal
 entropy](../TorusLimit/CommonLimit/MaximalColoringEntropy.lean#L24-L35)
 ([Ray–Spinka, §1, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5)), we
 [identify the limiting spin law](Plane/SpinLimit.lean#L84-L97). By finite

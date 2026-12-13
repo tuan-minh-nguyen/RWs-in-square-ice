@@ -1,6 +1,7 @@
 import SquareIce.FiniteVolumeGibbs
 import SquareIce.Probability.FullPlaneMassiveCorrector
 import SquareIce.FinitePlaquetteStream
+import SquareIce.TorusLimit.RectangularLimit
 import SquareIce.TorusLimit.RectangularLimitOddComponentFiniteness
 import SquareIce.Components.RealPlanarSameScaleCount
 import SquareIce.Components.PhaseLocalReconstruction

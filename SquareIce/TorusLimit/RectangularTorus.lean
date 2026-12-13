@@ -10,8 +10,8 @@ and the ice rule compares arrows at `x` and `x-e_i`.
 `rectProbability m l` has side lengths `m+1` and `l+1`, exactly as
 `torusProbability n` has side length `n+1`. Square specialization is proved
 against the existing native configuration, periodic lift, and uniform law.
-The arbitrary-product-filter limit is an explicitly named mathematical input,
-not an axiom. No balanced-sector or high-probability comparison is asserted.
+The weak limit as both side lengths tend independently to infinity is
+constructed in `SquareIce.TorusLimit.RectangularLimit`.
 -/
 
 open scoped BigOperators ENNReal ProbabilityTheory
@@ -471,8 +471,8 @@ noncomputable def rectProbability (m l : ℕ) : ProbabilityMeasure Environment :
     rectProbability (2 * k + 1) (2 * k + 1) = evenTorusProbability k := by
   rw [rectProbability_square, evenTorusProbability_eq_torusProbability]
 
-/-- Mathematical input: the full unconditioned rectangular family has this weak
-limit as both shifted side indices tend independently to infinity. -/
+/-- The weak limit of the full unconditioned rectangular family as both
+shifted side indices tend independently to infinity. -/
 structure RectangularTorusLimitInput where
   law : ProbabilityMeasure Environment
   limit : Tendsto (fun z : ℕ × ℕ => rectProbability z.1 z.2)

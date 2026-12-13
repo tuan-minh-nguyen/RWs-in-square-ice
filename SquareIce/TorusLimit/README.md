@@ -6,9 +6,8 @@ tori. We also study the planar components of the agreement graph in
 
 ## The limit law and the height variance
 
-1. In [RectangularTorus.lean](RectangularTorus.lean) we state the
-   [rectangular limit assumption](../../README.md#external-assumptions).
-   We let both side lengths tend to infinity independently.
+1. In [RectangularTorus.lean](RectangularTorus.lean) we define the uniform
+   arrow laws on rectangular tori.
 2. In [Entropy](Entropy/) we count proper three-colourings of finite boxes
    and torus configurations. We prove the equality of the three limiting
    logarithmic counts per site in [TorusEntropy.lean](Entropy/TorusEntropy.lean).
@@ -17,7 +16,11 @@ tori. We also study the planar components of the agreement graph in
    limiting colouring laws. We assume
    [uniqueness among stationary laws of maximal entropy](CommonLimit/MaximalColoringEntropy.lean)
    as in [Ray and Spinka, p. 2](https://arxiv.org/html/2004.00028v1#S1.p5).
-4. In [CommonLimitConstruction.lean](CommonLimitConstruction.lean) we
+4. Using the rectangular counting bound and the entropy of square
+   restrictions, we prove weak convergence for both side lengths tending
+   independently to infinity. [Rectangular counting](Entropy/RectangularCounting.lean) ·
+   [Rectangular limit](RectangularLimit.lean)
+5. In [CommonLimitConstruction.lean](CommonLimitConstruction.lean) we
    identify the common limit and transfer the zero-winding height bounds
    to the unrestricted law for [Proposition 2.1](../../paper/main.tex#L429).
 
