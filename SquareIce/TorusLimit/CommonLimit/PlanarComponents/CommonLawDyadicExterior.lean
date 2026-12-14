@@ -1,5 +1,5 @@
-import SquareIce.TorusLimit.CommonLawWindowChangingBand
-import SquareIce.TorusLimit.CommonLimitInvariantAEPackage
+import SquareIce.TorusLimit.CommonLimit.PlanarComponents.CommonLawWindowChangingBand
+import SquareIce.TorusLimit.CommonLimit.PlanarComponents.CommonLimitInvariantAEPackage
 import SquareIce.TorusLimit.ExteriorBoundarySeedMeasurability
 import SquareIce.TorusLimit.PlanarBoundary.SideCells
 

@@ -30,6 +30,37 @@ noncomputable def torusProbability (n : ℕ) : ProbabilityMeasure Environment :=
 @[simp] lemma torusProbability_toMeasure (n : ℕ) :
     (torusProbability n : Measure Environment) = finiteVolumeMeasure (n + 1) := rfl
 
+instance neZeroPositiveEven (k : ℕ) : NeZero (2 * (k + 1)) := ⟨by omega⟩
+
+/-- The actual unconditioned torus law on the positive even square of side
+`2*(k+1)`. -/
+noncomputable def evenTorusProbability (k : ℕ) : ProbabilityMeasure Environment :=
+  ⟨finiteVolumeMeasure (2 * (k + 1)), inferInstance⟩
+
+@[simp] lemma evenTorusProbability_toMeasure (k : ℕ) :
+    (evenTorusProbability k : Measure Environment) =
+      finiteVolumeMeasure (2 * (k + 1)) := rfl
+
+/-- The even square law agrees with the `torusProbability` indexing. -/
+lemma evenTorusProbability_eq_torusProbability (k : ℕ) :
+    evenTorusProbability k = torusProbability (2 * k + 1) := by
+  apply ProbabilityMeasure.toMeasure_injective
+  change finiteVolumeMeasure (2 * (k + 1)) = finiteVolumeMeasure (2 * k + 1 + 1)
+  congr 2
+
+/-- The even-square subsequence inherits a full uniform-square weak limit. -/
+theorem tendsto_evenTorusProbability
+    {π : ProbabilityMeasure Environment}
+    (hfull : Tendsto torusProbability atTop (𝓝 π)) :
+    Tendsto evenTorusProbability atTop (𝓝 π) := by
+  have hidx : Tendsto (fun k : ℕ => 2 * k + 1) atTop atTop := by
+    apply tendsto_atTop.2
+    intro b
+    filter_upwards [eventually_ge_atTop b] with k hk
+    omega
+  have hcomp := hfull.comp hidx
+  simpa only [Function.comp_def, ← evenTorusProbability_eq_torusProbability] using hcomp
+
 /-- Every sequence of these finite-volume cylinder laws has a weakly
 convergent subsequence, by Prokhorov compactness on the compact ice space. -/
 theorem exists_torus_cluster :

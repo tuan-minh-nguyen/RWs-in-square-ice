@@ -182,23 +182,6 @@ theorem balancedFiniteVolumeMeasure_eq_cond_finiteVolumeMeasure
   exact map_cond_preimage (uniformMeasure n) periodicLift (verticalPeriodZero n)
     (measurable_periodicLift n) (measurableSet_verticalPeriodZero n)
 
-/-- The actual unconditioned torus law on the positive even square of side
-`2*(k+1)`.  This is only an extraction of the even square subsequence; no
-claim is made about odd sizes or general rectangles. -/
-noncomputable def evenTorusProbability (k : ℕ) : ProbabilityMeasure Environment :=
-  ⟨finiteVolumeMeasure (2 * (k + 1)), inferInstance⟩
-
-@[simp] lemma evenTorusProbability_toMeasure (k : ℕ) :
-    (evenTorusProbability k : Measure Environment) =
-      finiteVolumeMeasure (2 * (k + 1)) := rfl
-
-/-- The even square law agrees with the original `torusProbability` indexing. -/
-lemma evenTorusProbability_eq_torusProbability (k : ℕ) :
-    evenTorusProbability k = torusProbability (2 * k + 1) := by
-  apply ProbabilityMeasure.toMeasure_injective
-  change finiteVolumeMeasure (2 * (k + 1)) = finiteVolumeMeasure (2 * k + 1 + 1)
-  congr 2
-
 /-- Balancedness is exactly conditioning of the actual positive-even torus law. -/
 theorem balancedProbability_eq_cond_evenTorusProbability (k : ℕ) :
     (balancedProbability k : Measure Environment) =
@@ -316,19 +299,6 @@ theorem log_height_variance_of_twoSector_mixing
   have hlog := log_height_variance_of_balanced_mixing hbal hp hp0 hmixZero C hbounds
   exact ⟨hbal, hzero, hlog⟩
 
-
-/-- The even-square subsequence inherits a full uniform-square weak limit. -/
-theorem tendsto_evenTorusProbability
-    {π : ProbabilityMeasure Environment}
-    (hfull : Tendsto torusProbability atTop (𝓝 π)) :
-    Tendsto evenTorusProbability atTop (𝓝 π) := by
-  have hidx : Tendsto (fun k : ℕ => 2 * k + 1) atTop atTop := by
-    apply tendsto_atTop.2
-    intro b
-    filter_upwards [eventually_ge_atTop b] with k hk
-    omega
-  have hcomp := hfull.comp hidx
-  simpa only [Function.comp_def, ← evenTorusProbability_eq_torusProbability] using hcomp
 
 /-- Source-level square-torus reduction: retain the genuine full uniform-square
 DKKLM limit as an input, replace the unconditioned finite-volume height bounds

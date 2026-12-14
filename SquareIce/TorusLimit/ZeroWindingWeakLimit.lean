@@ -20,8 +20,6 @@ open InfiniteVolume EnvironmentCompact
 
 noncomputable section
 
-instance neZeroPositiveEven (k : ℕ) : NeZero (2 * (k + 1)) := ⟨by omega⟩
-
 noncomputable instance zeroWindingPositiveEvenNonempty (k : ℕ) :
     Nonempty (ZeroWindingEnvironment (2 * (k + 1))) :=
   zeroWindingEnvironment_nonempty k

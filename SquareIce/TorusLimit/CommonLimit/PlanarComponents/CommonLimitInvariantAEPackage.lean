@@ -1,4 +1,4 @@
-import SquareIce.TorusLimit.CommonLawNativeRealization
+import SquareIce.TorusLimit.CommonLimit.PlanarComponents.CommonLawNativeRealization
 
 /-!
 # Translation/isometry-invariant AE extraction on the common limit

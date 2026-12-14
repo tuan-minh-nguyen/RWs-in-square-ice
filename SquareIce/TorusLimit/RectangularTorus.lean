@@ -1,4 +1,5 @@
-import SquareIce.TorusLimit.ConditionalCylinderMixing
+import SquareIce.TorusLimit.CylinderWeakConvergence
+import SquareIce.TorusLimit.TorusWeakLimit
 
 /-!
 # Native rectangular square-ice tori and diagonal reduction

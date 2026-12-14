@@ -1,6 +1,6 @@
 import SquareIce.Components.Bands.CoherentWindowChangingBand
 import SquareIce.Components.Annuli.EnclosingCircuitProbability
-import SquareIce.TorusLimit.CommonLawNativeRealization
+import SquareIce.TorusLimit.CommonLimit.PlanarComponents.CommonLawNativeRealization
 
 /-!
 # One common law with quantitative changing windows and protection

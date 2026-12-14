@@ -1,4 +1,5 @@
 import SquareIce.TorusLimit.RectangularTorus
+import SquareIce.TorusLimit.BalancedConditioning
 
 /-!
 # Conditional slice estimates for high-probability events

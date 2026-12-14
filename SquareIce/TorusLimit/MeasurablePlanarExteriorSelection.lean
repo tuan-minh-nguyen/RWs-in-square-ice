@@ -3,7 +3,7 @@ Copyright (c) 2026 Square Ice formalisation contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SquareIce.TorusLimit.PlanarExteriorSeedIdentificationClient
-import SquareIce.TorusLimit.CommonLawDyadicExterior
+import SquareIce.TorusLimit.CommonLimit.PlanarComponents.CommonLawDyadicExterior
 
 /-!
 # Finite-record measurable selection of planar exterior interfaces

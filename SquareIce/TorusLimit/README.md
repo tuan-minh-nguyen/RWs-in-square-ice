@@ -7,7 +7,12 @@ tori. We also study the planar components of the agreement graph in
 ## The limit law and the height variance
 
 1. In [RectangularTorus.lean](RectangularTorus.lean) we define the uniform
-   arrow laws on rectangular tori.
+   arrow laws on rectangular tori. Their square specialisations agree with
+   the [unrestricted all-size and even-size laws](TorusWeakLimit.lean).
+   In [CylinderWeakConvergence.lean](CylinderWeakConvergence.lean) we prove
+   that convergence of the probabilities of finite arrow cylinders determines
+   the weak limit. We apply this criterion to the winding sectors in
+   [CylinderUniquenessTransfer.lean](CylinderUniquenessTransfer.lean).
 2. In [Entropy](Entropy/) we count proper three-colourings of finite boxes
    and torus configurations. We prove the equality of the three limiting
    logarithmic counts per site in [TorusEntropy.lean](Entropy/TorusEntropy.lean).
@@ -20,9 +25,11 @@ tori. We also study the planar components of the agreement graph in
    restrictions, we prove weak convergence for both side lengths tending
    independently to infinity. [Rectangular counting](Entropy/RectangularCounting.lean) ·
    [Rectangular limit](RectangularLimit.lean)
-5. In [CommonLimitConstruction.lean](CommonLimitConstruction.lean) we
-   identify the common limit and transfer the zero-winding height bounds
-   to the unrestricted law for [Proposition 2.1](../../paper/main.tex#L429).
+5. In [ConditionalCylinderMixing.lean](ConditionalCylinderMixing.lean) we
+   compare the uniform laws before and after imposing winding constraints.
+   In [CommonLimitConstruction.lean](CommonLimitConstruction.lean) we identify
+   the common limit and transfer the zero-winding height bounds to the
+   unrestricted law for [Proposition 2.1](../../paper/main.tex#L429).
 
 ## Component signs, potentials and nesting
 
@@ -36,6 +43,13 @@ In [PlanarBoundary](PlanarBoundary/) we distinguish the exterior boundary
 from the boundaries of holes. We [order the exterior edges](PlanarBoundary/Noncrossing.lean)
 and [identify the region enclosed by the circuit](PlanarBoundary/Enclosure.lean).
 We prove the winding argument once in [Reachability.lean](PlanarBoundary/Reachability.lean).
+
+In [CommonLimit/PlanarComponents](CommonLimit/PlanarComponents/) we use
+the common limit law to study component signs, radius intervals and exterior
+circuits. In [CommonLawNativeRealization.lean](CommonLimit/PlanarComponents/CommonLawNativeRealization.lean)
+we construct the sign law on the same probability space as the torus limit.
+In [CommonLawDyadicExterior.lean](CommonLimit/PlanarComponents/CommonLawDyadicExterior.lean)
+we combine the almost-sure statements for all dyadic radius intervals.
 
 See also [DKKLM](../DKKLM/README.md) for the crossing estimates and
 [Ray–Spinka](../RaySpinka/README.md) for local mixing.
