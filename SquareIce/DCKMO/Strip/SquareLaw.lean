@@ -301,6 +301,38 @@ theorem flatSquareCircuitProbability_height102_ge_middleStrip {r : ℕ}
     (4 * (r : ℤ) + 1) (by omega) ((r : ℝ) - 1 / 2) (2 * (r : ℝ))
   exact hnested.trans (hanti (show (102 : ℤ) ≤ 103 by decide))
 
+/-- A single positive lower bound for the middle-strip crossing at all
+large even scales supplies the flat-square bound used for the plane
+circuit estimate. One strip limit at each scale suffices. -/
+theorem exists_pos_flatSquareCircuitProbability_height102_of_uniform_middleStrip {p : ℝ}
+    (hp : 0 < p) {N : ℕ}
+    (hstrip : ∀ (n : ℕ), N ≤ n → Even (n : ℤ) →
+      ∃ (ν : ProbabilityMeasure (StripHeights (flatStripReference (3 * n)))) (φ : ℕ → ℕ),
+        StrictMono φ ∧
+        Tendsto (fun j => referenceStripProbability (flatStripReference_isHeight (3 * n))
+          (flatStripReference_parity (3 * n)) (flatStripReference_bound (3 * n))
+          (-(φ j : ℤ)) (φ j : ℤ)) atTop (𝓝 ν) ∧
+        p ≤ (ν : Measure (StripHeights (flatStripReference (3 * n)))).real
+          (middleStripVerticalEvent (Set.Icc 0 (2 * ((n : ℤ) / 408))) 4167935)) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ r : ℕ, N ≤ r →
+      c ≤ flatSquareCircuitProbability (-2 * (r : ℤ) - 1) (4 * (r : ℤ) + 1) (by omega)
+        ((r : ℝ) - 1 / 2) (2 * (r : ℝ)) 102 := by
+  let c := ((1 / 8 : ℝ) * ((1 / 62208 : ℝ) * (p / 48012) ^ 4) ^ 4000) ^ 4
+  refine ⟨c, by dsimp [c]; positivity, 6 * max N 4167936, fun r hr => ?_⟩
+  let n := 2 * ((r + 12) / 12)
+  have hr₁ : 6 * N ≤ r := (Nat.mul_le_mul_left 6 (le_max_left N 4167936)).trans hr
+  have hr₂ : 6 * 4167936 ≤ r := (Nat.mul_le_mul_left 6 (le_max_right N 4167936)).trans hr
+  have hn : N ≤ n := by dsimp [n]; omega
+  have hne : Even (n : ℤ) := ⟨((r + 12) / 12 : ℕ), by dsimp [n]; omega⟩
+  obtain ⟨ν, φ, hφ, hν, hpν⟩ := hstrip n hn hne
+  let q := (ν : Measure (StripHeights (flatStripReference (3 * n)))).real
+    (middleStripVerticalEvent (Set.Icc 0 (2 * ((n : ℤ) / 408))) 4167935)
+  have hq : p ≤ q := hpν
+  have hbound : c ≤ ((1 / 8 : ℝ) * ((1 / 62208 : ℝ) * (q / 48012) ^ 4) ^ 4000) ^ 4 := by
+    dsimp only [c]
+    gcongr
+  exact hbound.trans (flatSquareCircuitProbability_height102_ge_middleStrip hr₂ hφ hν)
+
 end
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

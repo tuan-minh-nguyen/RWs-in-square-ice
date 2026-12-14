@@ -27,16 +27,34 @@ For the finite cylinder, see the [transfer matrices and crossing estimates](../S
    ([Theorem 3.1, (3.1), p. 4146](https://ems.press/content/serial-article-files/48216?nt=1#page=16),
    [§3.5, p. 4158](https://ems.press/content/serial-article-files/48216?nt=1#page=28)).
 
-The [bound for a circuit at height at least 102](Strip/SquareLaw.lean#L266-L278)
-still depends on the vertical crossing probability in the strip. We need a positive lower
-bound on that probability, uniform in the scale. The [planar law of each unexplored
-cylinder component](Circuit/CylinderComponentLaw.lean#L516-L542) covers the conditioning
-step in [§4.2, pp. 4164–4165](https://ems.press/content/serial-article-files/48216?nt=1#page=34).
-
 In a separate argument, we take as an **explicit hypothesis** the [special case for nonnegative heights prescribed on the full boundary](Circuit/GeneratedDomainApplication.lean#L90-L99)
 of [Theorem 1.4, (1.1), p. 4137](https://ems.press/content/serial-article-files/48216?nt=1#page=7).
 Under this hypothesis we prove uniform lower bounds at [height 102 on the flat square](Circuit/GeneratedDomainApplication.lean#L370-L375)
 and [height 100 with zero heights on the even boundary](Circuit/GeneratedDomainApplication.lean#L449-L460).
+
+## From the cylinder to the middle strip
+
+We lift the [unexplored cylinder components to planar domains](Circuit/CylinderComponentLaw.lean#L516)
+and [count the triples of slices with small row intersections](../SixVertex/Cylinder/ClusterSeparation.lean#L715).
+These are steps in [§4.2, pp. 4164–4168](https://ems.press/content/serial-article-files/48216?nt=1#page=34).
+
+- In a quadrilateral with short top and bottom arcs, we bound the probability of a low crossing
+  below by $1/7776$ under the stated boundary inequalities. Using positive association and
+  exact conditioning, we combine such bounds over the observations that determine the high crossings.
+  [Single quadrilateral](Bridge/StripComparison.lean#L210) · [Lower count](Circuit/SliceObservation.lean#L60) ·
+  [Lemma 4.4, pp. 4168–4170](https://ems.press/content/serial-article-files/48216?nt=1#page=38)
+- For a planar domain with boundary heights bounded above, we compare the high crossing with
+  the corresponding event in the infinite strip. We multiply the bounds on distinct components
+  and average them over the observed exteriors when each exterior determines the selected domains.
+  [Strip comparison](Strip/CappedCrossing.lean#L72) · [Conditional product](Circuit/SliceComparison.lean#L25) ·
+  [Upper count](Circuit/SliceComparison.lean#L88) · [Lemma 4.5, pp. 4170–4171](https://ems.press/content/serial-article-files/48216?nt=1#page=40)
+
+Using [the two count inequalities](Strip/FromCylinder.lean#L54) and the free-energy bound,
+we prove the [calculation of (4.8)](Strip/FromCylinder.lean#L72) and the
+[reduction to the height-102 flat-square bound](Strip/FromCylinder.lean#L94).
+We then obtain the [full-plane circuit bound](../DKKLM/Annulus/CircuitBoundFromDCKMO.lean#L250).
+We still need to construct the quadrilaterals and select the extreme low crossings in the
+same cylinder revelation, then verify the two count inequalities for those domains.
 
 ## Modules that directly import these results
 

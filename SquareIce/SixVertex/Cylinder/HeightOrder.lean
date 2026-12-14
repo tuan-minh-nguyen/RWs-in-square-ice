@@ -421,6 +421,108 @@ private theorem conditionedCylinderHeights_nonempty (a : ℤ)
   classical
   exact ⟨ξ,Finset.mem_filter.mpr ⟨hξ,fun _ _ => rfl⟩⟩
 
+private theorem conditionedCylinderHeights_inf_sup_mem (hhalf : 2 * k = N + 1) (a : ℤ)
+    (D : Finset (Fin (N + 1) × Fin (m + 1))) (ξ : Fin (N + 1) → Fin (m + 1) → ℤ)
+    {f g : Fin (N + 1) → Fin (m + 1) → ℤ}
+    (hf : f ∈ conditionedCylinderHeights N m k a D ξ)
+    (hg : g ∈ conditionedCylinderHeights N m k a D ξ) :
+    f ⊓ g ∈ conditionedCylinderHeights N m k a D ξ ∧
+      f ⊔ g ∈ conditionedCylinderHeights N m k a D ξ := by
+  obtain ⟨hf, hfo⟩ := Finset.mem_filter.mp hf
+  obtain ⟨hg, hgo⟩ := Finset.mem_filter.mp hg
+  obtain ⟨hfroot, hfstep⟩ := (mem_cylinderHeightFinset_iff hhalf a).mp hf
+  obtain ⟨hgroot, hgstep⟩ := (mem_cylinderHeightFinset_iff hhalf a).mp hg
+  have heq (x : Fin (N + 1) × Fin (m + 1)) (hx : x ∉ D) : f x.1 x.2 = g x.1 x.2 :=
+    (hfo x hx).trans (hgo x hx).symm
+  have hmin : lowerHeight D f g = f ⊓ g := by
+    funext i j
+    change lowerHeight D f g i j = min (f i j) (g i j)
+    by_cases h : (i, j) ∈ D
+    · simp only [lowerHeight, if_pos h]
+    · simp only [lowerHeight, if_neg h, heq (i, j) h, min_self]
+  have hmax : upperHeight D f g = f ⊔ g := by
+    funext i j
+    change upperHeight D f g i j = max (f i j) (g i j)
+    by_cases h : (i, j) ∈ D
+    · simp only [upperHeight, if_pos h]
+    · simp only [upperHeight, if_neg h, heq (i, j) h, max_self]
+  have hunit := isCylinderHeight_lower_upper hfstep hgstep (by rw [hfroot, hgroot]) D
+    (fun u _ hu _ _ => (heq u hu).le)
+  rw [hmin, hmax] at hunit
+  refine ⟨Finset.mem_filter.mpr ⟨(mem_cylinderHeightFinset_iff hhalf a).mpr ⟨?_, hunit.1⟩, ?_⟩,
+    Finset.mem_filter.mpr ⟨(mem_cylinderHeightFinset_iff hhalf a).mpr ⟨?_, hunit.2⟩, ?_⟩⟩
+  · simp only [Pi.inf_apply, hfroot, hgroot, inf_idem]
+  · intro x hx
+    simp only [Pi.inf_apply, hfo x hx, hgo x hx, inf_idem]
+  · simp only [Pi.sup_apply, hfroot, hgroot, sup_idem]
+  · intro x hx
+    simp only [Pi.sup_apply, hfo x hx, hgo x hx, sup_idem]
+
+open scoped Classical in
+/-- Positive association for decreasing events on the cylinder with a
+fixed exterior, in the form of an inequality of finite counts. -/
+theorem conditionedCylinderHeights_antitone_inter (hhalf : 2 * k = N + 1) (a : ℤ)
+    (D : Finset (Fin (N + 1) × Fin (m + 1))) (ξ : Fin (N + 1) → Fin (m + 1) → ℤ)
+    (P Q : (Fin (N + 1) → Fin (m + 1) → ℤ) → Prop) (hP : Antitone P) (hQ : Antitone Q) :
+    let E := conditionedCylinderHeights N m k a D ξ
+    (E.filter P).card * (E.filter Q).card ≤ (E.filter (fun f => P f ∧ Q f)).card * E.card := by
+  classical
+  intro E
+  let A := E.filter P
+  let B := E.filter Q
+  have hinf : A ⊼ B ⊆ E.filter (fun f => P f ∧ Q f) := by
+    intro f hf
+    obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_infs.mp hf
+    obtain ⟨hxE, hPx⟩ := Finset.mem_filter.mp hx
+    obtain ⟨hyE, hQy⟩ := Finset.mem_filter.mp hy
+    exact Finset.mem_filter.mpr ⟨(conditionedCylinderHeights_inf_sup_mem hhalf a D ξ hxE hyE).1,
+      hP inf_le_left hPx, hQ inf_le_right hQy⟩
+  have hsup : A ⊻ B ⊆ E := by
+    intro f hf
+    obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_sups.mp hf
+    exact (conditionedCylinderHeights_inf_sup_mem hhalf a D ξ (Finset.mem_filter.mp hx).1
+      (Finset.mem_filter.mp hy).1).2
+  exact (Finset.le_card_infs_mul_card_sups A B).trans
+    (Nat.mul_le_mul (Finset.card_le_card hinf) (Finset.card_le_card hsup))
+
+open scoped Classical in
+/-- A common lower bound for the individual decreasing events gives a
+power lower bound for their intersection with the exterior fixed. -/
+theorem conditionedCylinderHeights_antitone_card_lower {ι : Type*} (hhalf : 2 * k = N + 1) (a : ℤ)
+    (D : Finset (Fin (N + 1) × Fin (m + 1))) {ξ : Fin (N + 1) → Fin (m + 1) → ℤ}
+    (hξ : ξ ∈ cylinderHeightFinset N m k a) (J : Finset ι)
+    (P : ι → (Fin (N + 1) → Fin (m + 1) → ℤ) → Prop) (hP : ∀ j, Antitone (P j))
+    {q : ℝ} (hq : 0 ≤ q) :
+    let E := conditionedCylinderHeights N m k a D ξ
+    (∀ j ∈ J, q * (E.card : ℝ) ≤ ((E.filter (P j)).card : ℝ)) →
+      q ^ J.card * (E.card : ℝ) ≤ ((E.filter (fun f => ∀ j ∈ J, P j f)).card : ℝ) := by
+  classical
+  intro E hlocal
+  have hE : 0 < (E.card : ℝ) := by
+    exact_mod_cast (conditionedCylinderHeights_nonempty a D hξ).card_pos
+  induction J using Finset.induction_on with
+  | empty => simp
+  | @insert j J hj ih =>
+    let Q (f : Fin (N + 1) → Fin (m + 1) → ℤ) := ∀ i ∈ J, P i f
+    have hQ : Antitone Q := fun _ _ h hf i hi => hP i h (hf i hi)
+    have hjmass := hlocal j (Finset.mem_insert_self j J)
+    have hJmass := ih (fun i hi => hlocal i (Finset.mem_insert_of_mem hi))
+    have hcount : ((E.filter (P j)).card : ℝ) * ((E.filter Q).card : ℝ) ≤
+        ((E.filter (fun f => P j f ∧ Q f)).card : ℝ) * (E.card : ℝ) := by
+      norm_cast
+      convert conditionedCylinderHeights_antitone_inter hhalf a D ξ (P j) Q (hP j) hQ using 4
+    have hfilter : E.filter (fun f => ∀ i ∈ insert j J, P i f) =
+        E.filter (fun f => P j f ∧ Q f) := by
+      ext f
+      simp [Q]
+    rw [hfilter, Finset.card_insert_of_notMem hj, pow_succ]
+    apply le_of_mul_le_mul_right _ hE
+    calc
+      _ = (q * (E.card : ℝ)) * (q ^ J.card * (E.card : ℝ)) := by ring
+      _ ≤ ((E.filter (P j)).card : ℝ) * ((E.filter Q).card : ℝ) :=
+        mul_le_mul hjmass hJmass (by positivity) (by positivity)
+      _ ≤ _ := hcount
+
 theorem cylinderHeight_realizedBoundary_holley (hhalf : 2*k=N+1)
     {a b : ℤ} (hab : a ≤ b) (hpar : a ≡ b [ZMOD 2])
     (D : Finset (Fin (N+1) × Fin (m+1)))

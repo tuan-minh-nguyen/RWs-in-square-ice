@@ -704,6 +704,62 @@ theorem exists_half_alternatingHighComponents_narrow_rows (hhalf : 2 * k = N + 1
   apply (Finset.mem_sdiff.mp hi).2
   exact Finset.mem_biUnion.mpr ⟨j, hj, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
 
+private theorem sliceTripleRow_lt {R t m : ℕ} (hheight : 3 * t * R ≤ m + 1)
+    (j : Fin t) (s : Fin 4) : (3 * j.val + s.val) * R < m + 2 :=
+  lt_of_le_of_lt ((Nat.mul_le_mul_right R (by omega : 3 * j.val + s.val ≤ 3 * t)).trans hheight)
+    (by omega)
+
+/-- Count the triples in DCKMO Lemma 4.3 on the actual high components.
+At least half of all component and triple pairs have small intersections
+with each of the four boundary rows. -/
+theorem exists_half_alternatingHighComponents_narrow_slice_triples (hhalf : 2 * k = N + 1)
+    {n R t : ℕ} {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ} (hK : 2 < K)
+    {f : Fin (N + 1) → Fin (m + 2) → ℤ} (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    (hA : HasCylinderAlternatingCrossingsAt f K n S) (hheight : 3 * t * R ≤ m + 1) :
+    ∃ good : Finset (Fin t × {i : Fin (2 * n) // i.val % 2 ≠ 0}), n * t ≤ 2 * good.card ∧
+      ∀ p ∈ good, ∀ s : Fin 4,
+        let row : Fin (m + 2) := ⟨(3 * p.1.val + s.val) * R, sliceTripleRow_lt hheight p.1 s⟩
+        n * (cylinderComponentRow (cylinderAlternatingHighComponent hhalf hK hf hA p.2) row).card ≤
+          12 * (N + 1) := by
+  let row (j : Fin t) (s : Fin 4) : Fin (m + 2) := ⟨(3 * j.val + s.val) * R, sliceTripleRow_lt hheight j s⟩
+  let rows (j : Fin t) := Finset.univ.image (row j)
+  have hrows (j : Fin t) : (rows j).card ≤ 6 := Finset.card_image_le.trans (by simp)
+  choose C hC hsmall using fun j =>
+    exists_half_alternatingHighComponents_narrow_rows hhalf hK hf hA (rows j) (hrows j)
+  let T := (Finset.univ : Finset (Fin t)).sigma C
+  let e : (Σ j : Fin t, {i : Fin (2 * n) // i.val % 2 ≠ 0}) ≃
+      Fin t × {i : Fin (2 * n) // i.val % 2 ≠ 0} := Equiv.sigmaEquivProd _ _
+  refine ⟨T.map e.toEmbedding, ?_, ?_⟩
+  · rw [Finset.card_map, Finset.card_sigma, Finset.mul_sum]
+    calc
+      n * t = ∑ _ : Fin t, n := by simp [Nat.mul_comm]
+      _ ≤ ∑ j : Fin t, 2 * (C j).card := Finset.sum_le_sum fun j _ => hC j
+  · intro p hp s
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_map.mp hp
+    exact hsmall a.1 a.2 (Finset.mem_sigma.mp ha).2 (row a.1 s)
+      (Finset.mem_image.mpr ⟨s, Finset.mem_univ _, rfl⟩)
+
+/-- Interior sites in different triples of slices, or in different
+unrevealed components, have no edge between them. -/
+theorem cylinderAdjacent_inside_slice_triples {D : Finset (Fin (N + 1) × Fin (m + 2))}
+    {c d : (cylinderFaceGraph D).ConnectedComponent} {x : c.supp} {y : d.supp} {j l R : ℕ}
+    (hx : 3 * j * R < x.1.1.2.val ∧ x.1.1.2.val < 3 * (j + 1) * R)
+    (hy : 3 * l * R < y.1.1.2.val ∧ y.1.1.2.val < 3 * (l + 1) * R)
+    (hxy : CylinderFaceAdjacent x.1.1 y.1.1) : c = d ∧ j = l := by
+  have hcomp := cylinderFaceGraph_component_eq_of_adjacent (u := x.1) (v := y.1) hxy
+  have hrows : x.1.1.2.val ≤ y.1.1.2.val + 1 ∧ y.1.1.2.val ≤ x.1.1.2.val + 1 := by
+    rcases hxy with hrow | ⟨_, hrow | hrow⟩
+    · have he := congrArg Fin.val hrow.1
+      omega
+    · omega
+    · omega
+  refine ⟨x.2.symm.trans (hcomp.trans y.2), le_antisymm ?_ ?_⟩
+  · by_contra! hj
+    have h := Nat.mul_le_mul_right R (show 3 * (l + 1) ≤ 3 * j by omega)
+    omega
+  · by_contra! hl
+    have h := Nat.mul_le_mul_right R (show 3 * (j + 1) ≤ 3 * l by omega)
+    omega
 
 end
 end SquareIce.Environment.Torus.SixVertexRowTrace

@@ -245,17 +245,19 @@ private theorem measure_planeAnnularCircuitEvent_lower_translate
     Set.preimage_inter, hpre, planeSpinTranslate_preimage_planeAnnularCircuitEvent ha] at h
 
 /-- DKKLM Corollary 16.6 at square ice, for all sufficiently large radii,
-conditional on the cited DCKMO height-circuit input. The lower bound is
-uniform in the centre, the sign, and the exterior spin observation. -/
-theorem exists_measure_planeAnnularCircuitEvent_lower_of_dckmo
+from the height-102 circuit bound on the flat square. The lower bound is
+uniform in the centre, the sign and the exterior spin observation. -/
+theorem exists_measure_planeAnnularCircuitEvent_lower_of_flatSquare
     (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
-    (hDCKMO : DCKMOGeneratedDomainCircuitInput) :
+    (hflat : ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      c ≤ flatSquareCircuitProbability (-2 * (n : ℤ) - 1) (4 * (n : ℤ) + 1) (by omega)
+        ((n : ℝ) - 1 / 2) (2 * (n : ℝ)) 102) :
     ∃ (N : ℕ) (δ : ℝ), δ ∈ Ioo (0 : ℝ) 1 ∧
       ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → (N : ℝ) < r → ∀ (κ : ℤ), (κ = 1 ∨ κ = -1) →
         ∀ E : Set PlaneSpinState, MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
           let μ : Measure PlaneSpinState := planeSpinLaw H.law
           ENNReal.ofReal δ * μ E ≤ μ (E ∩ planeAnnularCircuitEvent x r (2 * r) κ) := by
-  obtain ⟨c, hc, N, hcflat⟩ := exists_pos_flatSquareCircuitProbability_height102_of_dckmo hDCKMO
+  obtain ⟨c, hc, N, hcflat⟩ := hflat
   let δ := min c (1 / 2)
   have hδ : 0 < δ := lt_min hc (by norm_num)
   have hδ' : δ < 1 := (min_le_right c (1 / 2)).trans_lt (by norm_num)
@@ -318,5 +320,17 @@ theorem exists_measure_planeAnnularCircuitEvent_lower_of_dckmo
   refine hlo.trans (measure_mono (inter_subset_inter_right E ?_))
   rintro ω ⟨γ, C, hAnn, hx⟩
   exact ⟨γ, C, (fun z hz => ⟨(hAnn hz).1, (hAnn hz).2.trans hR⟩), hx⟩
+
+/-- The cited case of DCKMO Theorem 1.4 supplies the flat-square bound. -/
+theorem exists_measure_planeAnnularCircuitEvent_lower_of_dckmo
+    (H : RectangularTorusLimitInput) (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (hDCKMO : DCKMOGeneratedDomainCircuitInput) :
+    ∃ (N : ℕ) (δ : ℝ), δ ∈ Ioo (0 : ℝ) 1 ∧
+      ∀ (x : ℝ × ℝ) (r : ℝ), 4 ≤ r → (N : ℝ) < r → ∀ (κ : ℤ), (κ = 1 ∨ κ = -1) →
+        ∀ E : Set PlaneSpinState, MeasurableSet[annulusExteriorSigma (annulusEvenFaces x 0 (2 * r))] E →
+          let μ : Measure PlaneSpinState := planeSpinLaw H.law
+          ENNReal.ofReal δ * μ E ≤ μ (E ∩ planeAnnularCircuitEvent x r (2 * r) κ) :=
+  exists_measure_planeAnnularCircuitEvent_lower_of_flatSquare H U
+    (exists_pos_flatSquareCircuitProbability_height102_of_dckmo hDCKMO)
 
 end SquareIce.TorusLimit.DKKLMAuxiliary.PlaneExterior

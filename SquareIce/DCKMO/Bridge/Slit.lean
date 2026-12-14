@@ -24,22 +24,27 @@ namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
 def flatOffAlignedSlit (n : ℕ) (w : ℤ) : Set Lattice :=
   {x | x ∈ stripBoundary n ∧ x.1 ∉ Finset.Icc 0 w}
 
-/-- A nonnegative reference height for the raised aligned slit can
+/-- Faces on the two rows outside the bottom and displaced top slits. -/
+def flatOffSlits (n : ℕ) (w i : ℤ) : Set Lattice :=
+  {x | (x.2 = 0 ∧ x.1 ∉ Finset.Icc 0 w) ∨ (x.2 = (n : ℤ) ∧ x.1 ∉ Finset.Icc i (i + w))}
+
+/-- A nonnegative reference height for the raised slits can
 be chosen so it dominates every value below the upper cones. -/
-theorem exists_capped_alignedSlit_height (n : ℕ) (w K : ℤ) (hK : 1 ≤ K) :
+theorem exists_capped_slit_height (n : ℕ) (w i K : ℤ) (hK : 1 ≤ K) :
     ∃ f : stripFaces n → ℤ, IsHeightOn (stripFaces n) f ∧
       (∀ x, f x ≡ x.1.1 + x.1.2 [ZMOD 2]) ∧ (∀ x, 0 ≤ f x ∧ f x ≤ K) ∧
-      stripRowTrace f ∈ cappedSlitBoundaries n (Finset.Icc 0 w) (Finset.Icc 0 w) K ∧
+      stripRowTrace f ∈ cappedSlitBoundaries n (Finset.Icc 0 w) (Finset.Icc i (i + w)) K ∧
       ∀ (x : stripFaces n) (a : ℤ), a ≤ K → (a ≡ x.1.1 + x.1.2 [ZMOD 2]) →
-        (∀ y ∈ flatOffAlignedSlit n w,
+        (∀ y ∈ flatOffSlits n w i,
           a ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|)) →
         a ≤ f x := by
-  let B := flatOffAlignedSlit n w
+  let B := flatOffSlits n w i
   have hB : B.Nonempty := by
     obtain ⟨x, _, hx⟩ := (Set.infinite_univ : (Set.univ : Set ℤ).Infinite).exists_notMem_finset
       (Finset.Icc 0 w)
-    exact ⟨(x, 0), Or.inl rfl, hx⟩
-  have hBXY : B ⊆ stripFaces n := fun _ hx => stripBoundary_subset_stripFaces n hx.1
+    exact ⟨(x, 0), Or.inl ⟨rfl, hx⟩⟩
+  have hBXY : B ⊆ stripFaces n := fun _ hx =>
+    stripBoundary_subset_stripFaces n (hx.elim (fun h => Or.inl h.1) (fun h => Or.inr h.1))
   obtain ⟨f, hf, hfpar, hfix, hfK, hge⟩ := exists_capped_height_ge_of_cones B hB hBXY
     (fun b => flatFaceHeight b.1) K (fun b => (flatFaceHeight_bounds b.1).2.trans hK)
     (fun x => flatFaceHeight_modEq x.1) (fun a b => flatFaceHeight_abs_sub_le a.1 b.1)
@@ -51,9 +56,26 @@ theorem exists_capped_alignedSlit_height (n : ℕ) (w K : ℤ) (hK : 1 ≤ K) :
   refine ⟨f, hf, hfpar, fun x => ⟨(flatFaceHeight_bounds x.1).1.trans (hflat x), hfK x⟩, ?_, ?_⟩
   · refine ⟨fun _ => hfK _, ?_, ⟨f, hf, hfpar, fun _ => rfl⟩⟩
     intro x hx
-    exact hfix ⟨x.1, x.2, hx.elim And.right And.right⟩
+    exact hfix ⟨x.1, hx⟩
   · intro x a ha hp hcone
     exact hge x a ha hp (fun y => hcone y.1 y.2)
+
+/-- The reference height when the two slits are aligned. -/
+theorem exists_capped_alignedSlit_height (n : ℕ) (w K : ℤ) (hK : 1 ≤ K) :
+    ∃ f : stripFaces n → ℤ, IsHeightOn (stripFaces n) f ∧
+      (∀ x, f x ≡ x.1.1 + x.1.2 [ZMOD 2]) ∧ (∀ x, 0 ≤ f x ∧ f x ≤ K) ∧
+      stripRowTrace f ∈ cappedSlitBoundaries n (Finset.Icc 0 w) (Finset.Icc 0 w) K ∧
+      ∀ (x : stripFaces n) (a : ℤ), a ≤ K → (a ≡ x.1.1 + x.1.2 [ZMOD 2]) →
+        (∀ y ∈ flatOffAlignedSlit n w,
+          a ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|)) →
+        a ≤ f x := by
+  obtain ⟨f, hf, hp, hcap, hrows, hcone⟩ := exists_capped_slit_height n w 0 K hK
+  refine ⟨f, hf, hp, hcap, by simpa only [zero_add] using hrows, ?_⟩
+  intro x a ha hpar hx
+  refine hcone x a ha hpar (fun y hy => hx y ?_)
+  rcases hy with ⟨hy, hyw⟩ | ⟨hy, hyw⟩
+  · exact ⟨Or.inl hy, hyw⟩
+  · exact ⟨Or.inr hy, by simpa only [zero_add] using hyw⟩
 
 /-- The upper cone inequality for a face between the endpoints on
 either row. Points of the flat boundary on the opposite row are

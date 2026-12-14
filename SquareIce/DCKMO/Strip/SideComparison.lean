@@ -36,7 +36,9 @@ theorem flatExactStripBoundary_admissible {L R : ℤ} {n : ℕ} (hn : 0 < n) :
   let e := stripExactBoundaryEquivSigned hn X
   exact ⟨Finite.of_equiv H e, Nonempty.map e ⟨⟨X.ξ, hx⟩⟩⟩
 
-private theorem referenceFlatStripProbability_window_signed {L R u v : ℤ} {n : ℕ}
+/-- A finite-window event has the same mass under the reference strip
+law and the uniform signed law on its defining rectangle. -/
+theorem referenceFlatStripProbability_window_signed {L R u v : ℤ} {n : ℕ}
     (hn : 0 < n) [Fintype (stripRectangle L R n)] [Admissible (flatExactStripBoundary L R n).data]
     (hu : L ≤ u) (hv : v ≤ R) (P : (stripRectangle u v n → ℤ) → Prop) :
     (referenceStripProbability (flatStripReference_isHeight n) (flatStripReference_parity n)

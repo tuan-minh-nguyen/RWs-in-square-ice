@@ -106,48 +106,46 @@ private theorem generatedDomain_crossing_le_refRectangle {V : Set Lattice}
   intro g hg
   exact (crossing_image_inclusion_iff hDE Set.univ A T (fun x => t ≤ g.1.1 x)).mp hg
 
-private theorem inner_crossing_subset_highSlit {V : Set Lattice} {n : ℕ} {u v w t : ℤ}
+private theorem inner_crossing_subset_highSlit {V : Set Lattice} {n : ℕ} {u v w i t : ℤ}
     (hD : generatedFaceDomain V ⊆ stripRectangle u v n) {f : stripFaces n → ℤ}
     (A T : Set (generatedFaceDomain V))
     (hA : ∀ x ∈ A, x.1.2 = 0 ∧ x.1.1 ∈ Set.Icc 0 w)
-    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc 0 w) :
+    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc i (i + w)) :
     {g : StripHeights f | Crossing Set.univ A T (planarGraph (generatedFaceDomain V)).Adj
       (fun x => t ≤ restrictToStripRectangle g.1 (Set.inclusion hD x))} ⊆
-      highSlitCrossingEvent w 0 t := by
+      highSlitCrossingEvent w i t := by
   intro g hg
   obtain ⟨γ, hne, hhead, hlast, hmem, hchain⟩ := hg
   let p := Walk.ofSupport γ hne hchain
-  let i : planarGraph (generatedFaceDomain V) →g latticeGraph := ⟨Subtype.val, fun h => h⟩
-  refine ⟨_, _, p.map i, (hA _ hhead).1, (hT _ hlast).1, (hA _ hhead).2, ?_, ?_⟩
-  · change (γ.getLast hne).1.1 ∈ Set.Icc 0 (0 + w)
-    simpa only [zero_add] using (hT _ hlast).2
-  · intro z hz
-    rw [Walk.support_map, List.mem_map] at hz
-    obtain ⟨x, hx, rfl⟩ := hz
-    have hx' : x ∈ γ := by simpa only [p, Walk.support_ofSupport] using hx
-    let U := Set.inclusion hD x
-    exact ⟨stripRectangle_subset_stripFaces u v n U.2,
-      (stripHeightExtension_eq_rectangle g.1 U).symm ▸ (hmem x hx').2⟩
+  let incl : planarGraph (generatedFaceDomain V) →g latticeGraph := ⟨Subtype.val, fun h => h⟩
+  refine ⟨_, _, p.map incl, (hA _ hhead).1, (hT _ hlast).1, (hA _ hhead).2, (hT _ hlast).2, ?_⟩
+  intro z hz
+  rw [Walk.support_map, List.mem_map] at hz
+  obtain ⟨x, hx, rfl⟩ := hz
+  have hx' : x ∈ γ := by simpa only [p, Walk.support_ofSupport] using hx
+  let U := Set.inclusion hD x
+  exact ⟨stripRectangle_subset_stripFaces u v n U.2,
+    (stripHeightExtension_eq_rectangle g.1 U).symm ▸ (hmem x hx').2⟩
 
-/-- Passing the boundary comparison to the strip limit bounds the
-vertical crossing probability in the generated domain. -/
-theorem generatedDomain_high_probability_le_alignedSlit {V : Set Lattice}
+/-- Passing the boundary comparison to the displaced slit law bounds the
+high crossing probability in one of the slices used in DCKMO Lemma 4.4. -/
+theorem generatedDomain_high_probability_le_slits {V : Set Lattice}
     [Fintype (generatedFaceDomain V)] {n : ℕ} (hn : 0 < n)
-    {u v w K t : ℤ} (huv : u ≤ v) (hD : generatedFaceDomain V ⊆ stripRectangle u v n)
+    {u v w i K t : ℤ} (huv : u ≤ v) (hD : generatedFaceDomain V ⊆ stripRectangle u v n)
     (hw : 0 ≤ w) (hwidth : 68 * w ≤ (n : ℤ)) (hK : 7776 ≤ K) (ht : (7775 * K + 7775) / 7776 ≤ t)
     (Y : NonnegativeExactBoundary (generatedFaceDomain V)) [Admissible Y.data]
     (hYB : Y.B = generatedFaceBoundary V) (hside : ∀ x ∈ Y.B, x.1 ∉ stripBoundary n → Y.ξ x ≤ 1)
     (hcap : ∀ x ∈ Y.B, Y.ξ x ≤ K)
-    (hcones : ∀ x ∈ Y.B, x.1 ∈ stripBoundary n → ∀ y ∈ flatOffAlignedSlit n w,
+    (hcones : ∀ x ∈ Y.B, x.1 ∈ stripBoundary n → ∀ y ∈ flatOffSlits n w i,
       Y.ξ x ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|))
     (A T : Set (generatedFaceDomain V))
     (hA : ∀ x ∈ A, x.1.2 = 0 ∧ x.1.1 ∈ Set.Icc 0 w)
-    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc 0 w) :
+    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc i (i + w)) :
     (planarSignedUniformMeasure Y.data).real
       (posCrossingEvent Set.univ A T (planarGraph (generatedFaceDomain V)).Adj
         (fun (g : SignedHom Y.data) x => g.1.1 x) (t + 2)) ≤ 1 - 1 / 7776 := by
   classical
-  obtain ⟨f, hf, hfpar, hfcap, hfslit, hconesF⟩ := exists_capped_alignedSlit_height n w K (by omega)
+  obtain ⟨f, hf, hfpar, hfcap, hfslit, hconesF⟩ := exists_capped_slit_height n w i K (by omega)
   have hfbound (x : stripFaces n) (_ : x.1.2 = 0) : |f x| ≤ (K.toNat : ℤ) := by
     rw [abs_of_nonneg (hfcap x).1, Int.toNat_of_nonneg (by omega)]
     exact (hfcap x).2
@@ -178,12 +176,74 @@ theorem generatedDomain_high_probability_le_alignedSlit {V : Set Lattice}
     exact generatedDomain_crossing_le_refRectangle hn hD Y hYB hf hfpar hfbound
       (fun x => (hfcap x).1) hrow hside A T (fun x hx => (hA x hx).1) (by omega) (by omega) (by omega)
   refine h₁.trans ((measureReal_mono (inner_crossing_subset_highSlit hD A T hA hT)).trans ?_)
-  refine (measureReal_mono (show highSlitCrossingEvent (f := f) w 0 t ⊆
-      highSlitCrossingEvent w 0 ((7775 * K + 7775) / 7776) from ?_)).trans ?_
+  refine (measureReal_mono (show highSlitCrossingEvent (f := f) w i t ⊆
+      highSlitCrossingEvent w i ((7775 * K + 7775) / 7776) from ?_)).trans ?_
   · rintro g ⟨a, b, p, ha, hb, hu, hv, hp⟩
     exact ⟨a, b, p, ha, hb, hu, hv, fun x hx => ⟨(hp x hx).1, ht.trans (hp x hx).2⟩⟩
-  · have hslit : stripRowTrace f ∈ cappedSlitBoundaries n (Finset.Icc 0 w) (Finset.Icc 0 (0 + w)) K :=
-      by simpa only [zero_add] using hfslit
-    exact highSlitCrossing_probability_le hw hwidth hK hf hfpar hslit hfbound hφ hν
+  · exact highSlitCrossing_probability_le hw hwidth hK hf hfpar hfslit hfbound hφ hν
+
+/-- The aligned case for the two paths in the bridge estimate. -/
+theorem generatedDomain_high_probability_le_alignedSlit {V : Set Lattice}
+    [Fintype (generatedFaceDomain V)] {n : ℕ} (hn : 0 < n)
+    {u v w K t : ℤ} (huv : u ≤ v) (hD : generatedFaceDomain V ⊆ stripRectangle u v n)
+    (hw : 0 ≤ w) (hwidth : 68 * w ≤ (n : ℤ)) (hK : 7776 ≤ K) (ht : (7775 * K + 7775) / 7776 ≤ t)
+    (Y : NonnegativeExactBoundary (generatedFaceDomain V)) [Admissible Y.data]
+    (hYB : Y.B = generatedFaceBoundary V) (hside : ∀ x ∈ Y.B, x.1 ∉ stripBoundary n → Y.ξ x ≤ 1)
+    (hcap : ∀ x ∈ Y.B, Y.ξ x ≤ K)
+    (hcones : ∀ x ∈ Y.B, x.1 ∈ stripBoundary n → ∀ y ∈ flatOffAlignedSlit n w,
+      Y.ξ x ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|))
+    (A T : Set (generatedFaceDomain V))
+    (hA : ∀ x ∈ A, x.1.2 = 0 ∧ x.1.1 ∈ Set.Icc 0 w)
+    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc 0 w) :
+    (planarSignedUniformMeasure Y.data).real
+      (posCrossingEvent Set.univ A T (planarGraph (generatedFaceDomain V)).Adj
+        (fun (g : SignedHom Y.data) x => g.1.1 x) (t + 2)) ≤ 1 - 1 / 7776 := by
+  refine generatedDomain_high_probability_le_slits (i := 0) hn huv hD hw hwidth hK ht Y hYB hside
+    hcap (fun x hx hr y hy => hcones x hx hr y ?_) A T hA (by simpa only [zero_add] using hT)
+  rcases hy with ⟨hy, hyw⟩ | ⟨hy, hyw⟩
+  · exact ⟨Or.inl hy, hyw⟩
+  · exact ⟨Or.inr hy, by simpa only [zero_add] using hyw⟩
+
+/-- A tight quad with the specified side and row heights has a low
+crossing between its side arcs with probability at least `1 / 7776`.
+The two short row arcs may be horizontally displaced. -/
+theorem generatedFaceQuad_low_probability_ge_of_slits {V : Set Lattice}
+    [Fintype V] [Fintype (generatedFaceDomain V)] {n : ℕ} (hn : 0 < n)
+    {u v w i K t : ℤ} (huv : u ≤ v) (hD : generatedFaceDomain V ⊆ stripRectangle u v n)
+    (hw : 0 ≤ w) (hwidth : 68 * w ≤ (n : ℤ)) (hK : 7776 ≤ K) (ht : (7775 * K + 7775) / 7776 ≤ t)
+    (Y : NonnegativeExactBoundary (generatedFaceDomain V)) [Admissible Y.data]
+    (hYB : Y.B = generatedFaceBoundary V) (hside : ∀ x ∈ Y.B, x.1 ∉ stripBoundary n → Y.ξ x ≤ 1)
+    (hcap : ∀ x ∈ Y.B, Y.ξ x ≤ K)
+    (hcones : ∀ x ∈ Y.B, x.1 ∈ stripBoundary n → ∀ y ∈ flatOffSlits n w i,
+      Y.ξ x ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|))
+    {a b c d : Lattice} (ab : latticeGraph.Walk a b) (bc : latticeGraph.Walk b c)
+    (cd : latticeGraph.Walk c d) (da : latticeGraph.Walk d a)
+    (had : a ≠ d) (hcb : c ≠ b) (hcycle : (ab.append (bc.append (cd.append da))).IsCycle)
+    (hboundary : (ab.append (bc.append (cd.append da))).edges.toFinset = ambientGeneratedFaceBoundaryEdges V)
+    (hbot : ∀ x ∈ ab.support, x.2 = 0 ∧ x.1 ∈ Set.Icc 0 w)
+    (htop : ∀ x ∈ cd.support, x.2 = (n : ℤ) ∧ x.1 ∈ Set.Icc i (i + w)) :
+    (1 / 7776 : ℝ) ≤ (planarSignedUniformMeasure Y.data).real
+      {g | Crossing Set.univ {x | x.1 ∈ bc.support} {x | x.1 ∈ da.support}
+        (planarGraph (generatedFaceDomain V)).Adj (fun x => g.1.1 x ≤ t + 2)} := by
+  let D := generatedFaceDomain V
+  let A : Set D := {x | x.1 ∈ ab.support}
+  let T : Set D := {x | x.1 ∈ cd.support}
+  let H := posCrossingEvent Set.univ A T (planarGraph D).Adj
+    (fun (g : SignedHom Y.data) x => g.1.1 x) (t + 2)
+  let μ := planarSignedUniformMeasure Y.data
+  have hH : μ.real H ≤ 1 - 1 / 7776 :=
+    generatedDomain_high_probability_le_slits hn huv hD hw hwidth hK ht Y hYB hside hcap hcones
+      A T (fun x hx => hbot x.1 hx) (fun x hx => htop x.1 hx)
+  have hcompl : (1 / 7776 : ℝ) ≤ μ.real Hᶜ := by
+    rw [measureReal_compl MeasurableSet.of_discrete, probReal_univ]
+    linarith
+  refine hcompl.trans (measureReal_mono ?_ (measure_ne_top _ _))
+  intro g hg
+  have hhigh : ¬ Crossing Set.univ A T (generatedFaceGraph V).Adj (fun x => t + 2 ≤ g.1.1 x) := by
+    rintro ⟨γ, hne, ha, hb, hm, hc⟩
+    exact hg ⟨γ, hne, ha, hb, hm, hc.imp fun _ _ h => h.1⟩
+  obtain ⟨γ, hne, ha, hb, hm, hc⟩ := generatedFaceQuad_low_ordinary_crossing_of_ambient
+    ab bc cd da had hcb hcycle hboundary g.1.1 (t + 2) (fun _ _ h => g.1.2.1 h.1) hhigh
+  exact ⟨γ, hne, ha, hb, hm, hc.imp fun _ _ h => h.1⟩
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

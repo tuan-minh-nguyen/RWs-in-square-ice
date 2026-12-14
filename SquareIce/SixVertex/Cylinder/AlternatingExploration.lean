@@ -461,13 +461,6 @@ theorem alternatingCrossingsAt_iff_componentEvents (hhalf : 2 * k = N + 1)
       exact (rootedVerticalLevelCrossing_iff_component hfH hbf hK (S i)).mpr
         ⟨c, h c i hi ⟨v 0, hv⟩⟩
 
-private def filterSubtypeEquiv {α : Type*} (E : Finset α) (P : α → Prop) :
-    (E.filter P : Finset α) ≃ {f : E // P f.1} where
-  toFun f := ⟨⟨f.1, (Finset.mem_filter.mp f.2).1⟩, (Finset.mem_filter.mp f.2).2⟩
-  invFun f := ⟨f.1.1, Finset.mem_filter.mpr ⟨f.1.2, f.2⟩⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-
 /-- On an actual alternating-cluster revelation, the conditional crossing
 probability is exactly the product of the component probabilities. -/
 theorem alternatingClusterRevelation_probability_eq_prod (hhalf : 2 * k = N + 1)
@@ -485,37 +478,20 @@ theorem alternatingClusterRevelation_probability_eq_prod (hhalf : 2 * k = N + 1)
   let R := cylinderAlternatingZeroStarts (m := m) S
   let D := (cylinderClosedLowerCluster ξ 1 R)ᶜ
   let B := cylinderClusterRevelation N (m + 1) k ξ 1 R
-  let C := (cylinderFaceGraph D).ConnectedComponent
-  let : Fintype C := Fintype.ofFinite _
   let P (f : Fin (N + 1) → Fin (m + 2) → ℤ) := HasCylinderAlternatingCrossingsAt f K n S
   let E := conditionedCylinderHeights N (m + 1) k 0 D ξ
-  let A (c : C) := cylinderComponentHeights N (m + 1) k 0 D ξ c
-  let Q (c : C) (u : c.supp → ℤ) := cylinderAlternatingComponentEvent S K c u
-  let e : E ≃ ((c : C) → A c) := conditionedCylinderHeightComponentEquiv hhalf 0 D hξ
   have hBE : B = E := cylinderAlternatingRevelation_eq_conditioned hhalf hξ hA
-  have hev (f : E) : P f.1 ↔ ∀ c, Q c (e f c).1 := by
-    have hf : f.1 ∈ B := hBE.symm ▸ f.2
-    have h := alternatingCrossingsAt_iff_componentEvents hhalf hK hξ hA hf
-    change P f.1 ↔ ∀ c : C, Q c (fun v => f.1 v.1.1.1 v.1.1.2) at h
-    exact h
-  let e₁ : {f : E // P f.1} ≃ {g : (c : C) → A c // ∀ c, Q c (g c).1} :=
-    e.subtypeEquiv hev
-  let e₂ : {g : (c : C) → A c // ∀ c, Q c (g c).1} ≃ ((c : C) → {u : A c // Q c u.1}) :=
-    { toFun := fun g c => ⟨g.1 c, g.2 c⟩
-      invFun := fun g => ⟨fun c => (g c).1, fun c => (g c).2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  let e₃ := Equiv.piCongrRight fun c : C => (filterSubtypeEquiv (A c) (Q c)).symm
-  have hcount := Nat.card_congr ((filterSubtypeEquiv E P).trans (e₁.trans (e₂.trans e₃)))
-  rw [Nat.card_pi] at hcount
-  have hcount' : (E.filter P).card = ∏ c : C, ((A c).filter (Q c)).card := by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using hcount
-  have htotal : E.card = ∏ c : C, (A c).card :=
-    card_conditionedCylinderHeights_eq_prod hhalf 0 D hξ
-  change ((B.filter P).card : ℝ) / B.card =
-    ∏ c : C, (((A c).filter (Q c)).card : ℝ) / (A c).card
-  rw [hBE, hcount', htotal]
-  simp only [Nat.cast_prod, Finset.prod_div_distrib]
+  let Q := cylinderAlternatingComponentEvent S K (D := D)
+  have hP (f : Fin (N + 1) → Fin (m + 2) → ℤ) (hf : f ∈ E) :
+      P f ↔ ∀ c, Q c (fun v => f v.1.1.1 v.1.1.2) := by
+    have hfB : f ∈ B := by rw [hBE]; exact hf
+    exact alternatingCrossingsAt_iff_componentEvents hhalf hK hξ hA hfB
+  let _ : Fintype (cylinderFaceGraph D).ConnectedComponent := Fintype.ofFinite _
+  change ((B.filter P).card : ℝ) / B.card = ∏ c : (cylinderFaceGraph D).ConnectedComponent,
+    let A := cylinderComponentHeights N (m + 1) k 0 D ξ c
+    ((A.filter (Q c)).card : ℝ) / A.card
+  rw [hBE]
+  exact conditionedCylinderHeights_probability_eq_prod hhalf 0 D hξ P Q hP
 
 
 /-- We transfer any positive prescribed-start cylinder probability to the
