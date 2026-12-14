@@ -451,3 +451,121 @@ theorem exists_first_vertical_line_prefix {a b : Lattice} (p : latticeGraph.Walk
   exact (not_lt_of_ge (Nat.find_min' hP hP')) (hlen ▸ hsmall)
 
 end SquareIce.DCKMOQuadParity
+
+namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
+
+open SquareIce.DCKMOQuadParity
+
+private def belowStripFace (x : Lattice) : Lattice := (x.1, x.2 - 1)
+
+private theorem belowStripFace_adj (x : Lattice) : latticeGraph.Adj (belowStripFace x) x :=
+  Or.inr (Or.inr (Or.inl (Prod.ext rfl (by change x.2 = x.2 - 1 + 1; omega))))
+
+/-- The bottom-to-bottom separation also applies to crossings which
+return to their starting row. Extend both walks down by one row before
+applying the separation result. -/
+theorem stripCrossing_intersects_bottomWalk_of_rows {a b u v : Lattice}
+    (p : latticeGraph.Walk a b) (hab : a.2 < b.2)
+    (hP : ∀ x ∈ p.support, a.2 ≤ x.2)
+    (q : latticeGraph.Walk u v) (hu : u.2 = a.2) (hv : v.2 = a.2)
+    (huv : u.1 < a.1 ∧ a.1 < v.1)
+    (hQ : ∀ x ∈ q.support, a.2 ≤ x.2 ∧ x.2 ≤ b.2) :
+    ∃ x ∈ p.support, x ∈ q.support := by
+  classical
+  let P := Walk.cons (belowStripFace_adj a) p.bypass
+  let Q := Walk.cons (belowStripFace_adj u) (q.concat (belowStripFace_adj v).symm)
+  have ha' : (belowStripFace a).2 = a.2 - 1 := rfl
+  have hP' (x : Lattice) (hx : x ∈ P.support) : x = belowStripFace a ∨ x ∈ p.support :=
+    (List.mem_cons.mp hx).imp_right (fun h => p.support_bypass_subset_support h)
+  have hQ' (x : Lattice) (hx : x ∈ Q.support) :
+      x = belowStripFace u ∨ x ∈ q.support ∨ x = belowStripFace v := by
+    simp only [Q, Walk.support_cons, Walk.support_concat, List.mem_cons, List.mem_append,
+      List.not_mem_nil, or_false] at hx
+    exact hx
+  have hp : P.IsPath := by
+    apply Walk.IsPath.mk'
+    refine List.nodup_cons.mpr ⟨?_, p.bypass_isPath.support_nodup⟩
+    intro h
+    have hp := hP _ (p.support_bypass_subset_support h)
+    omega
+  have hPL (x : Lattice) (hx : x ∈ P.support) : (belowStripFace a).2 ≤ x.2 := by
+    rcases hP' x hx with rfl | hx
+    · exact le_rfl
+    · have := hP x hx
+      omega
+  have hPC (x : Lattice) (hx : x ∈ P.support) (hy : x.2 = (belowStripFace a).2) :
+      x = belowStripFace a := by
+    rcases hP' x hx with h | hx
+    · exact h
+    · have := hP x hx
+      omega
+  have hQR (x : Lattice) (hx : x ∈ Q.support) : (belowStripFace a).2 ≤ x.2 ∧ x.2 ≤ b.2 := by
+    rcases hQ' x hx with rfl | hx | rfl
+    · change a.2 - 1 ≤ u.2 - 1 ∧ u.2 - 1 ≤ b.2
+      omega
+    · have := hQ x hx
+      omega
+    · change a.2 - 1 ≤ v.2 - 1 ∧ v.2 - 1 ≤ b.2
+      omega
+  obtain ⟨x, hx, hy⟩ := stripCrossing_intersects_bottomWalk P hp (by omega) hPL hPC Q
+    (by change u.2 - 1 = a.2 - 1; omega) (by change v.2 - 1 = a.2 - 1; omega) huv hQR
+  rcases hP' x hx with rfl | hx
+  · rcases hQ' _ hy with h | h | h
+    · have he := congrArg Prod.fst h
+      change a.1 = u.1 at he
+      omega
+    · have hp := hQ _ h
+      omega
+    · have he := congrArg Prod.fst h
+      change a.1 = v.1 at he
+      omega
+  · rcases hQ' _ hy with rfl | hy | rfl
+    · have hp := hP _ hx
+      change a.2 ≤ u.2 - 1 at hp
+      omega
+    · exact ⟨x, hx, hy⟩
+    · have hp := hP _ hx
+      change a.2 ≤ v.2 - 1 at hp
+      omega
+
+/-- A walk between two top faces on opposite sides of a downward
+crossing intersects that crossing within the strip. -/
+theorem stripCrossing_intersects_topWalk_of_rows {a b u v : Lattice}
+    (p : latticeGraph.Walk a b) (hab : b.2 < a.2)
+    (hP : ∀ x ∈ p.support, x.2 ≤ a.2)
+    (q : latticeGraph.Walk u v) (hu : u.2 = a.2) (hv : v.2 = a.2)
+    (huv : u.1 < a.1 ∧ a.1 < v.1)
+    (hQ : ∀ x ∈ q.support, b.2 ≤ x.2 ∧ x.2 ≤ a.2) :
+    ∃ x ∈ p.support, x ∈ q.support := by
+  let reflect (x : Lattice) : Lattice := (x.1, -x.2)
+  let F : latticeGraph →g latticeGraph :=
+    ⟨reflect, fun {x y} h => by
+      change ColoringAdjacent x y at h
+      change ColoringAdjacent (reflect x) (reflect y)
+      simp only [ColoringAdjacent, reflect, east, north, Prod.ext_iff] at h ⊢
+      omega⟩
+  have hPu (x : Lattice) (hx : x ∈ (p.map F).support) : (reflect a).2 ≤ x.2 := by
+    rw [Walk.support_map] at hx
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+    change -a.2 ≤ -y.2
+    exact neg_le_neg (hP y hy)
+  have hQu (x : Lattice) (hx : x ∈ (q.map F).support) :
+      (reflect a).2 ≤ x.2 ∧ x.2 ≤ (reflect b).2 := by
+    rw [Walk.support_map] at hx
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+    exact ⟨neg_le_neg (hQ y hy).2, neg_le_neg (hQ y hy).1⟩
+  obtain ⟨x, hx, hx'⟩ := stripCrossing_intersects_bottomWalk_of_rows (p.map F)
+    (show -a.2 < -b.2 from neg_lt_neg hab) hPu (q.map F)
+    (congrArg Int.neg hu) (congrArg Int.neg hv) huv hQu
+  rw [Walk.support_map] at hx hx'
+  obtain ⟨y, hy, hey⟩ := List.mem_map.mp hx
+  obtain ⟨z, hz, hez⟩ := List.mem_map.mp hx'
+  have he : reflect y = reflect z := hey.trans hez.symm
+  have hcol := congrArg (fun x : Lattice => x.1) he
+  have hrow := congrArg (fun x : Lattice => x.2) he
+  change y.1 = z.1 at hcol
+  change -y.2 = -z.2 at hrow
+  have hyz : y = z := Prod.ext hcol (neg_injective hrow)
+  exact ⟨y, hy, hyz.symm ▸ hz⟩
+
+end SquareIce.RaySpinka.DCKMOBoundaryPushing

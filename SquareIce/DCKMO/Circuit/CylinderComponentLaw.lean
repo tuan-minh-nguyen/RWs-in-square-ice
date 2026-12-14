@@ -434,22 +434,18 @@ private theorem lifted_corner_step_le_one (hhalf : 2 * k = N + 1)
   obtain ⟨_, hr, hr'⟩ := huv
   exact abs_le.mpr (by omega)
 
-/-- A high cylinder crossing yields an ordinary planar path across each
-interval of rows. The path stays in the lifted unrevealed component,
-and every face has height at least one below the original level. -/
-theorem exists_planar_ordinary_crossing_slice (hhalf : 2 * k = N + 1)
+private theorem exists_planar_ordinary_path_of_level_chain (hhalf : 2 * k = N + 1)
     (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
     {D : Set Lattice} (ι : c.supp ↪ D)
     (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 →
       ColoringAdjacent (ι u).1 (ι v).1)
     (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
-    {r : Fin (N + 1)} {L : ℤ} (hL : 3 < L)
-    (hc : HasComponentVerticalLevelCrossing c g.1 r L) {a b : Fin (m + 2)} (hab : a ≤ b) :
-    ∃ u v : c.supp, u.1.1.2 = a ∧ v.1.1.2 = b ∧ g.1 u = L ∧ g.1 v = L ∧
-      ∃ p : (planarGraph D).Path (ι u) (ι v),
-        ∀ x ∈ (p : (planarGraph D).Walk (ι u) (ι v)).support,
-          ∃ z : c.supp, ι z = x ∧ a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z := by
-  obtain ⟨l, v, hstart, hend, hval, hstep⟩ := hc.exists_slice hab
+    {L : ℤ} (hL : 3 < L) {a b : Fin (m + 2)} {l : ℕ} (v : Fin (l + 1) → c.supp)
+    (hval : ∀ i, a ≤ (v i).1.1.2 ∧ (v i).1.1.2 ≤ b ∧ g.1 (v i) = L)
+    (hstep : ∀ i : Fin l, meetAtVertex (v i.castSucc).1.1 (v i.succ).1.1) :
+    ∃ p : (planarGraph D).Path (ι (v 0)) (ι (v (Fin.last l))),
+      ∀ x ∈ (p : (planarGraph D).Walk (ι (v 0)) (ι (v (Fin.last l)))).support,
+        ∃ z : c.supp, ι z = x ∧ a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z := by
   let E : Set D := {x | ∃ z : c.supp, ι z = x ∧
     a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z}
   let G := (planarGraph D).induce E
@@ -481,12 +477,51 @@ theorem exists_planar_ordinary_crossing_slice (hhalf : 2 * k = N + 1)
     (Reachable.refl (w 0)) (fun i h => h.trans (hnext i)) (Fin.last l)
   let j : G →g planarGraph D := ⟨Subtype.val, fun h => h⟩
   let q := p.map j
-  refine ⟨v 0, v (Fin.last l), hstart, hend, (hval 0).2.2, (hval (Fin.last l)).2.2, q.toPath,
-    fun x hx => ?_⟩
+  refine ⟨q.toPath, fun x hx => ?_⟩
   have hx' := q.support_toPath_subset_support hx
   rw [Walk.support_map, List.mem_map] at hx'
   obtain ⟨y, _, rfl⟩ := hx'
   exact y.2
+
+/-- A high cylinder crossing yields an ordinary planar path across each
+interval of rows. The path stays in the lifted unrevealed component,
+and every face has height at least one below the original level. -/
+theorem exists_planar_ordinary_crossing_slice (hhalf : 2 * k = N + 1)
+    (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    {D : Set Lattice} (ι : c.supp ↪ D)
+    (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 →
+      ColoringAdjacent (ι u).1 (ι v).1)
+    (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
+    {r : Fin (N + 1)} {L : ℤ} (hL : 3 < L)
+    (hc : HasComponentVerticalLevelCrossing c g.1 r L) {a b : Fin (m + 2)} (hab : a ≤ b) :
+    ∃ u v : c.supp, u.1.1.2 = a ∧ v.1.1.2 = b ∧ g.1 u = L ∧ g.1 v = L ∧
+      ∃ p : (planarGraph D).Path (ι u) (ι v),
+        ∀ x ∈ (p : (planarGraph D).Walk (ι u) (ι v)).support,
+          ∃ z : c.supp, ι z = x ∧ a ≤ z.1.1.2 ∧ z.1.1.2 ≤ b ∧ L - 1 ≤ g.1 z := by
+  obtain ⟨l, v, hstart, hend, hval, hstep⟩ := hc.exists_slice hab
+  obtain ⟨p, hp⟩ := exists_planar_ordinary_path_of_level_chain f R c hhalf hf ι hadj g hL v hval hstep
+  exact ⟨v 0, v (Fin.last l), hstart, hend, (hval 0).2.2, (hval (Fin.last l)).2.2, p, hp⟩
+
+/-- The ordinary path associated with a rooted high crossing keeps
+the prescribed starting face and reaches the top row. -/
+theorem exists_planar_rooted_ordinary_crossing (hhalf : 2 * k = N + 1)
+    (hf : f ∈ cylinderHeightFinset N (m + 1) k 0)
+    {D : Set Lattice} (ι : c.supp ↪ D)
+    (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 →
+      ColoringAdjacent (ι u).1 (ι v).1)
+    (g : cylinderComponentHeights N (m + 1) k 0 (Unrevealed f R) f c)
+    {r : Fin (N + 1)} {L : ℤ} (hL : 3 < L)
+    (hc : HasComponentVerticalLevelCrossing c g.1 r L) :
+    ∃ u v : c.supp, u.1.1 = (r, 0) ∧ v.1.1.2 = Fin.last (m + 1) ∧
+      ∃ p : (planarGraph D).Path (ι u) (ι v),
+        ∀ x ∈ (p : (planarGraph D).Walk (ι u) (ι v)).support,
+          ∃ z : c.supp, ι z = x ∧ L - 1 ≤ g.1 z := by
+  obtain ⟨l, v, hu, hv, hval, hstep⟩ := hc
+  obtain ⟨p, hp⟩ := exists_planar_ordinary_path_of_level_chain f R c hhalf hf ι hadj g hL v
+    (fun i => ⟨Fin.zero_le _, Fin.le_last _, hval i⟩) hstep
+  refine ⟨v 0, v (Fin.last l), hu, hv, p, fun x hx => ?_⟩
+  obtain ⟨z, hz, _, _, hheight⟩ := hp x hx
+  exact ⟨z, hz, hheight⟩
 
 private theorem diagonal_or_eq_of_equal_height {D : Set Lattice} (g : PlanarHeight D)
     {u v : D} (he : g.1 u = g.1 v)

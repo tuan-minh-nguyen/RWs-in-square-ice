@@ -1,4 +1,5 @@
 import SquareIce.DCKMO.Circuit.CappedComponentLaw
+import SquareIce.DCKMO.Circuit.FixedCylinderSlice
 import SquareIce.DCKMO.Circuit.SliceComparison
 import SquareIce.DCKMO.Circuit.OuterSliceFences
 
@@ -207,6 +208,172 @@ def ridge (level : ℤ) (f : Fin (N + 1) → Fin (m + 1) → ℤ) : Prop :=
 /-- The observation leaves all the selected middle domains free. -/
 def unobserved (starts : Set D) (cap : ℤ) (f : Fin (N + 1) → Fin (m + 1) → ℤ) : Prop :=
   ∀ p : M.good, M.domain p ⊆ cylinderSuperlevelInterior D starts cap f
+
+/-- The revealed zero-crossing clusters determine one middle domain
+per selected component and triple of slices. The alternating event
+forces the ordinary ridge in every chosen domain. -/
+theorem exists_fixed_middle_domains_of_alternatingRevelation
+    {n R t : ℕ} (hhalf : 2 * k = N + 1) (hN : 2 < N + 1) (hR : 0 < R)
+    (hm : 3 * t * R ≤ m + 1)
+    {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ} (hK : 3 < K)
+    {ξ : Fin (N + 1) → Fin (m + 2) → ℤ} (hξ : ξ ∈ cylinderHeightFinset N (m + 1) k 0)
+    (hA : HasCylinderAlternatingCrossingsAt ξ K n S) :
+    let Z := cylinderAlternatingZeroStarts (m := m) S
+    let V := ((cylinderLowerCluster ξ 1 Z)ᶜ : Finset (Face N (m + 1)))
+    let D := (cylinderClosedLowerCluster ξ 1 Z)ᶜ
+    let I := {i : Fin (2 * n) // i.val % 2 ≠ 0}
+    let c := cylinderAlternatingHighComponent hhalf (by omega : 2 < K) hξ hA
+    ∀ (base : V ↪ Lattice)
+      (_ : ∀ u : V, cylinderColumn (N + 1) (base u).1 = u.1.1 ∧ (base u).2 = (u.1.2.val : ℤ))
+      (_ : ∀ u v : V, CylinderFaceAdjacent u.1 v.1 ↔ ColoringAdjacent (base u) (base v))
+      (pairs : Finset (Fin t × I)),
+      ∃ M : CylinderMiddleDomains D R t,
+        M.good = pairs.image (fun p => (p.1, c p.2)) ∧
+        ∀ η ∈ conditionedCylinderHeights N (m + 1) k 0 D ξ,
+          HasCylinderAlternatingCrossingsAt η K n S → M.ridge (K - 1) η := by
+  intro Z V D I c base hbase hadj pairs
+  let C := conditionedCylinderHeights N (m + 1) k 0 D ξ
+  have hRevel := cylinderAlternatingRevelation_eq_conditioned hhalf hξ hA
+  have hξC : ξ ∈ C := Finset.mem_filter.mpr ⟨hξ, fun _ _ => rfl⟩
+  let root (i : I) : (c i).supp :=
+    ⟨⟨(S i.1, 0), alternatingHighStart_mem_unrevealed hhalf (by omega) hξ hA i.1 i.2⟩, rfl⟩
+  have hcross (η : Fin (N + 1) → Fin (m + 2) → ℤ) (hη : η ∈ C)
+      (hηA : HasCylinderAlternatingCrossingsAt η K n S) (i : I) :
+      HasComponentVerticalLevelCrossing (c i) (fun v => η v.1.1.1 v.1.1.2) (S i.1) K :=
+    (alternatingCrossingsAt_iff_componentEvents hhalf hK hξ hA
+      (hRevel.symm ▸ hη)).mp hηA (c i) i.1 i.2 ⟨root i, rfl⟩
+  let lo (p : pairs) := p.1.1.val * (3 * R) + R
+  let hi (p : pairs) := p.1.1.val * (3 * R) + 2 * R
+  have hchoose (p : pairs) : ∃ (F : Finset (Face N (m + 1))) (hsub : F ⊆ D),
+      (cylinderFaceGraph F).Connected ∧
+      (∀ z : F, (cylinderFaceGraph D).connectedComponentMk ⟨z.1, hsub z.2⟩ = c p.1.2 ∧
+        lo p ≤ z.1.2.val ∧ z.1.2.val ≤ hi p) ∧
+      ∀ η ∈ C, HasCylinderAlternatingCrossingsAt η K n S →
+        Crossing univ {x : F | x.1.2.val = lo p} {y | y.1.2.val = hi p}
+          (cylinderFaceGraph F).Adj (fun z => K - 1 ≤ η z.1.1 z.1.2) := by
+    let i := p.1.2
+    let e := cylinderComponentExteriorLift base (c i)
+    have heproj (w : (c i).supp) : cylinderColumn (N + 1) (e w).1 = w.1.1.1 ∧
+        (e w).2 = (w.1.1.2.val : ℤ) := hbase _
+    let intoExterior (w : (c i).supp) : V := ⟨w.1.1, Finset.mem_compl.mpr (fun h =>
+      Finset.mem_compl.mp w.1.2 (cylinderLowerCluster_subset_closed ξ 1 Z h))⟩
+    have heAdj (u v : (c i).supp) :
+        CylinderFaceAdjacent u.1.1 v.1.1 ↔ ColoringAdjacent (e u) (e v) :=
+      hadj (intoExterior u) (intoExterior v)
+    obtain ⟨len, w, _, htop, _, _⟩ := hcross ξ hξC hA i
+    have hne : (range e).Nonempty := ⟨e (root i), mem_range_self _⟩
+    obtain ⟨zl, _, hzl⟩ := Set.exists_min_image (range e) Prod.fst (Set.finite_range e) hne
+    obtain ⟨zr, _, hzr⟩ := Set.exists_max_image (range e) Prod.fst (Set.finite_range e) hne
+    have hwide (v : (c i).supp) : (e v).1 ∈ Ioc (zl.1 - 1) zr.1 :=
+      ⟨lt_of_lt_of_le (by omega) (hzl _ (mem_range_self v)), hzr _ (mem_range_self v)⟩
+    have hlo : 0 < lo p := by dsimp only [lo]; omega
+    have hlohi : lo p ≤ hi p := by dsimp only [lo, hi]; omega
+    have hupper : hi p < m + 1 := by
+      have hj : p.1.1.val + 1 ≤ t := p.1.1.isLt
+      have ht' : (p.1.1.val + 1) * (3 * R) ≤ m + 1 := calc
+        _ = (3 * (p.1.1.val + 1)) * R := by ring
+        _ ≤ (3 * t) * R := Nat.mul_le_mul_right R (Nat.mul_le_mul_left 3 hj)
+        _ ≤ _ := hm
+      have higap : hi p < (p.1.1.val + 1) * (3 * R) := by
+        dsimp only [hi]
+        rw [Nat.add_mul, Nat.one_mul]
+        omega
+      exact higap.trans_le ht'
+    obtain ⟨F, hsub, hconn, hgeom, hforce⟩ :=
+      exists_fixed_cylinder_slice_for_rooted_crossings hhalf hN
+        (fun _ hr => by obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hr; rfl) hξ
+        (c i) e heproj heAdj (zl.1 - 1) zr.1 hwide (lo p) (hi p) hlo hlohi hupper
+        (root i) (w (Fin.last len)) (S i.1) rfl htop
+    exact ⟨F, hsub, hconn, hgeom, fun η hη hηA => hforce η hη hK (hcross η hη hηA i)⟩
+  choose F hsub hconn hgeom hforce using hchoose
+  have hinj : Function.Injective c := cylinderAlternatingHighComponent_injective hhalf (by omega) hξ hA
+  let embed : Fin t × I ↪ Fin t × (cylinderFaceGraph D).ConnectedComponent :=
+    ⟨fun p => (p.1, c p.2), fun {p q} h => by
+      have hfst := congrArg (fun z : Fin t × (cylinderFaceGraph D).ConnectedComponent => z.1) h
+      have hsnd := congrArg (fun z : Fin t × (cylinderFaceGraph D).ConnectedComponent => z.2) h
+      exact Prod.ext (show p.1 = q.1 from hfst) (hinj (show c p.2 = c q.2 from hsnd))⟩
+  let j (p : pairs.map embed) : pairs := (Finset.equivMap (s := pairs) (f := embed)).symm p
+  have hj (p : pairs.map embed) : embed (j p).1 = p.1 :=
+    congrArg Subtype.val ((Finset.equivMap (s := pairs) (f := embed)).apply_symm_apply p)
+  let M : CylinderMiddleDomains D R t :=
+    { good := pairs.map embed
+      domain := fun p => F (j p)
+      subset := fun p => hsub (j p)
+      connected := fun p => hconn (j p)
+      component := fun p z => (hgeom (j p) z).1.trans (congrArg Prod.snd (hj p))
+      rows := fun p z => (congrArg Prod.fst (hj p)) ▸ (hgeom (j p) z).2 }
+  refine ⟨M, Finset.map_eq_image embed pairs, ?_⟩
+  intro η hη hηA p
+  obtain ⟨w, hw, hstart, hend, hvals, hchain⟩ := hforce (j p) η hη hηA
+  have he : (j p).1.1 = p.1.1 := congrArg Prod.fst (hj p)
+  have hlo : lo (j p) = p.1.1.val * (3 * R) + R := by dsimp only [lo]; rw [he]
+  have hhi : hi (j p) = p.1.1.val * (3 * R) + 2 * R := by dsimp only [hi]; rw [he]
+  refine ⟨w, hw, ?_, ?_, hvals, hchain⟩
+  · change ((w.head hw).1.2.val : ℤ) = (M.offset p : ℤ) + (R : ℤ)
+    change (w.head hw).1.2.val = lo (j p) at hstart
+    rw [hlo] at hstart
+    dsimp only [offset]
+    exact_mod_cast hstart
+  · change ((w.getLast hw).1.2.val : ℤ) = (M.offset p : ℤ) + 2 * (R : ℤ)
+    change (w.getLast hw).1.2.val = hi (j p) at hend
+    rw [hhi] at hend
+    dsimp only [offset]
+    exact_mod_cast hend
+
+
+/-- The narrow-row count and the fixed middle domains can be used on
+the same pairs of components and triples. On those pairs the
+alternating event forces the ordinary ridge. -/
+theorem exists_half_fixed_middle_domains_of_alternatingRevelation
+    {n R t : ℕ} (hhalf : 2 * k = N + 1) (hN : 2 < N + 1) (hn : 0 < n)
+    (hR : 0 < R) (hm : 3 * t * R ≤ m + 1)
+    {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ} (hK : 3 < K)
+    {ξ : Fin (N + 1) → Fin (m + 2) → ℤ} (hξ : ξ ∈ cylinderHeightFinset N (m + 1) k 0)
+    (hA : HasCylinderAlternatingCrossingsAt ξ K n S) :
+    let Z := cylinderAlternatingZeroStarts (m := m) S
+    let V := ((cylinderLowerCluster ξ 1 Z)ᶜ : Finset (Face N (m + 1)))
+    let D := (cylinderClosedLowerCluster ξ 1 Z)ᶜ
+    ∃ (base : V ↪ Lattice),
+      (∀ u : V, cylinderColumn (N + 1) (base u).1 = u.1.1 ∧ (base u).2 = (u.1.2.val : ℤ)) ∧
+      (∀ u v : V, CylinderFaceAdjacent u.1 v.1 ↔ ColoringAdjacent (base u) (base v)) ∧
+      ∃ M : CylinderMiddleDomains D R t, n * t ≤ 2 * M.good.card ∧
+        (∀ p ∈ M.good, ∀ (j : Fin 4) (row : Fin (m + 2)),
+          row.val = (3 * p.1.val + j.val) * R →
+          n * (cylinderComponentRow p.2 row).card ≤ 12 * (N + 1)) ∧
+        ∀ η ∈ conditionedCylinderHeights N (m + 1) k 0 D ξ,
+          HasCylinderAlternatingCrossingsAt η K n S → M.ridge (K - 1) η := by
+  intro Z V D
+  have hK' : 2 < K := by omega
+  let c := cylinderAlternatingHighComponent hhalf hK' hξ hA
+  obtain ⟨pairs, hcard, hrows⟩ := exists_half_alternatingHighComponents_narrow_slice_triples
+    hhalf hK' hξ hA hm
+  obtain ⟨base, hbase, hAdj⟩ := exists_planarEmbedding_alternatingExterior hhalf hn hK' hξ hA
+  have hadj (u v : V) : CylinderFaceAdjacent u.1 v.1 ↔ ColoringAdjacent (base u) (base v) :=
+    (hAdj u v).trans (coloringAdjacent_iff _ _).symm
+  obtain ⟨M, hM, hridge⟩ := exists_fixed_middle_domains_of_alternatingRevelation
+    hhalf hN hR hm hK hξ hA base hbase hadj pairs
+  have hcard' : M.good.card = pairs.card := by
+    have hinj : Function.Injective c := cylinderAlternatingHighComponent_injective hhalf hK' hξ hA
+    rw [hM]
+    apply Finset.card_image_of_injective
+    intro p q he
+    have h1 := congrArg (fun z : Fin t × (cylinderFaceGraph D).ConnectedComponent => z.1) he
+    have h2 := congrArg (fun z : Fin t × (cylinderFaceGraph D).ConnectedComponent => z.2) he
+    exact Prod.ext (show p.1 = q.1 from h1) (hinj (show c p.2 = c q.2 from h2))
+  refine ⟨base, hbase, hadj, M, hcard' ▸ hcard, ?_, hridge⟩
+  intro p hp j row hrow
+  rw [hM] at hp
+  obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hp
+  have h := hrows q hq j
+  have he : row = ⟨(3 * q.1.val + j.val) * R, by
+      have ht : 3 * q.1.val + j.val ≤ 3 * t := by
+        have := q.1.isLt
+        have := j.isLt
+        omega
+      exact lt_of_le_of_lt ((Nat.mul_le_mul_right R ht).trans hm) (by omega)⟩ :=
+    Fin.ext hrow
+  rw [he]
+  exact h
 
 private theorem band_eq_of_row (hR : 0 < R) {j row : ℕ}
     (hlo : j * (3 * R) ≤ row) (hhi : row < (j + 1) * (3 * R)) :

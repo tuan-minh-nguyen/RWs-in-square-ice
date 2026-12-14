@@ -34,11 +34,11 @@ and [height 100 with zero heights on the even boundary](Circuit/GeneratedDomainA
 
 ## From the cylinder to the middle strip
 
-We prove that [each lifted unrevealed component is the interior of a simple circuit](Circuit/ComponentBoundary.lean#L174).
-In every compatible filling, [the circuit vertices in rows from the bottom up to the row below the top have height at most four](Circuit/ComponentBoundary.lean#L283).
+We prove that [each lifted unrevealed component is the interior of a simple circuit](Circuit/ComponentBoundary.lean#L215).
+In every compatible filling, [the circuit vertices in rows from the bottom up to the row below the top have height at most four](Circuit/ComponentBoundary.lean#L351).
 
 We construct the [simple circuit of each rectangular clip](Circuit/SliceDomains.lean#L24).
-The [clipped boundary inherits the height bound inside the rectangle](Circuit/ComponentBoundary.lean#L363).
+The [clipped boundary inherits the height bound inside the rectangle](Circuit/ComponentBoundary.lean#L431).
 A path crossing a triple [selects one component of that triple and one crossing component in each of its slices](Circuit/SliceDomains.lean#L116).
 We prove [nesting for arbitrary middle and triple components](Circuit/SliceDomains.lean#L168) and
 show that a [side arc continues along the clipped boundary](Circuit/SliceDomains.lean#L510)
@@ -46,8 +46,17 @@ if its first edge lies on that boundary. Between disjoint side paths, we
 [find a row interval joining the sides](Circuit/SliceDomains.lean#L268) and prove that
 [every bottom-to-top walk meets the interval](Circuit/SliceDomains.lean#L343).
 We [count the triples with small row intersections](../SixVertex/Cylinder/ClusterSeparation.lean#L715) and
-[fit each sufficiently short entrance interval and its end faces inside a slit](Circuit/CylinderComponentLaw.lean#L661).
+[fit each sufficiently short entrance interval and its end faces inside a slit](Circuit/CylinderComponentLaw.lean#L695).
 [§4.2, pp. 4164–4168](https://ems.press/content/serial-article-files/48216?nt=1#page=34)
+
+Using [separators across a row](Circuit/SliceSelection.lean#L169), we
+[choose a single slice component crossed by every path between the two terminals](Circuit/SliceSelection.lean#L552).
+The [top faces form an interval](Circuit/ComponentBoundary.lean#L285), so
+[the same choice works for every top endpoint of a rooted crossing](Circuit/FixedCylinderSlice.lean#L132).
+For [at least half the component and triple pairs](Circuit/MiddleSliceComparison.lean#L327),
+we choose the middle domains from the revelation. In every compatible
+filling with alternating crossings at height $K$, the chosen middle
+domains have ordinary crossings at height at least $K-1$.
 
 - We [determine the ridge event from the sublevel observations](Circuit/SliceObservation.lean#L384).
   In a middle quadrilateral, [absence of a low crossing between its sides gives a high crossing](Circuit/OuterSliceFences.lean#L238)
@@ -58,13 +67,13 @@ We [count the triples with small row intersections](../SixVertex/Cylinder/Cluste
 - If high paths cannot cross either outer slice of a selected triple domain,
   the [observation from the outer rows leaves its middle domain unobserved](Circuit/OuterSliceFences.lean#L148).
   Using positive association after the middle observations, we combine the
-  [lower bounds for the two outer-slice events](Circuit/MiddleSliceComparison.lean#L421)
+  [lower bounds for the two outer-slice events](Circuit/MiddleSliceComparison.lean#L588)
   for each selected pair.
 - On the same lift, when the fences hold, each connected middle domain
   lies in a single component left unobserved. Different
   [pairs of a triple and an original component](Circuit/SliceObservation.lean#L313)
   give different components. Using the [capped planar laws](Circuit/CappedComponentLaw.lean#L383),
-  we [multiply the high-crossing bounds and average over the observations](Circuit/MiddleSliceComparison.lean#L256).
+  we [multiply the high-crossing bounds and average over the observations](Circuit/MiddleSliceComparison.lean#L423).
   [Lemma 4.5, pp. 4170–4171](https://ems.press/content/serial-article-files/48216?nt=1#page=40)
 
 Given a selection containing at least half of the pairs, we
@@ -73,11 +82,11 @@ Together with the free-energy bound, they give (4.8) and the
 [reduction to the height-102 flat-square bound](Strip/FromCylinder.lean).
 The flat-square bound supplies the [full-plane circuit bound](../DKKLM/Annulus/CircuitBoundFromDCKMO.lean#L250).
 
-We still need to choose the traversing clip domains from the fixed revelation so
-that every relevant alternating crossing forces a ridge in the chosen middle
-domain. For at least half the component and triple pairs, we must fit the
-three entrances in the counted row intervals and verify the two outer-slice
-bounds with the boundary traces after the middle observations.
+To apply the two count bounds to these domains, we still need to
+identify the side arcs for the sublevel observations and fit the three
+entrances in the counted row intervals on the same pairs. We must
+also verify the two outer-slice bounds with the boundary traces after
+the middle observations.
 The cited case of [Theorem 1.4](https://doi.org/10.4171/JEMS/1436) remains an explicit hypothesis.
 
 ## Modules that directly import these results

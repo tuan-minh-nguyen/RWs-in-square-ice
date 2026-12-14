@@ -394,7 +394,8 @@ def cylinderAlternatingComponentEvent {n : ℕ} (S : Fin (2 * n) → Fin (N + 1)
   ∀ i : Fin (2 * n), i.val % 2 ≠ 0 → (∃ v : c.supp, v.1.1 = (S i, 0)) →
     HasComponentVerticalLevelCrossing c f (S i) K
 
-private theorem cylinderAlternatingRevelation_eq_conditioned (hhalf : 2 * k = N + 1)
+/-- Revealing the zero-crossing clusters prescribes the heights on the closed explored set. -/
+theorem cylinderAlternatingRevelation_eq_conditioned (hhalf : 2 * k = N + 1)
     {n : ℕ} {S : Fin (2 * n) → Fin (N + 1)} {K : ℤ} {ξ : Fin (N + 1) → Fin (m + 2) → ℤ}
     (hξ : ξ ∈ cylinderHeightFinset N (m + 1) k 0)
     (hA : HasCylinderAlternatingCrossingsAt ξ K n S) :

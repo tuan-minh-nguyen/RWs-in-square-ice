@@ -141,6 +141,47 @@ private theorem cylinderFaceAtLift_mem_closedLower_of_adjacent
   exact hy ⟨w, eq_of_same_cylinderFace_of_adjacent hN (hadj u w huv) hxy (hproj w).1
     ((hproj w).2.trans (cylinderFaceAtLift_row (N := N) y hyrow))⟩
 
+private theorem exists_lifted_revealed_walk_to_bottom
+    (hR : ∀ r ∈ R, (r : Face N m).2 = 0)
+    {c : (cylinderFaceGraph (cylinderClosedLowerCluster f t R)ᶜ).ConnectedComponent}
+    {e : c.supp ↪ Lattice}
+    (hproj : ∀ v : c.supp, cylinderColumn (N + 1) (e v).1 = v.1.1.1 ∧
+      (e v).2 = (v.1.1.2.val : ℤ))
+    {z : Lattice} (hz : 0 ≤ z.2 ∧ z.2 ≤ (m + 1 : ℕ))
+    (hclosed : cylinderFaceAtLift z hz ∈ cylinderClosedLowerCluster f t R) :
+    ∃ (b : ℤ) (p : latticeGraph.Walk z (b, 0)), ∀ y ∈ p.support,
+      y ∉ range e ∧ 0 ≤ y.2 ∧ y.2 ≤ (m + 1 : ℕ) := by
+  let z' : cylinderClosedLowerCluster f t R := ⟨cylinderFaceAtLift z hz, hclosed⟩
+  obtain ⟨r, hr, ⟨q⟩⟩ := closedLowerCluster_reachable_start z'
+  obtain ⟨b, p, _, hp⟩ := exists_planarWalk_of_cylinderWalk q.reverse (x := z.1) rfl
+  have hzrow : (z'.1.2.val : ℤ) = z.2 := cylinderFaceAtLift_row (N := N) z hz
+  have hrrow : (r.1.2.val : ℤ) = 0 := by rw [hR r.1 hr]; rfl
+  refine ⟨b, p.copy (Prod.ext rfl hzrow) (Prod.ext rfl hrrow), ?_⟩
+  intro y hy
+  rw [Walk.support_copy] at hy
+  obtain ⟨v, _, hcol, hrow⟩ := hp y hy
+  refine ⟨?_, by rw [hrow]; positivity, ?_⟩
+  · rintro ⟨w, rfl⟩
+    have he₁ := (hproj w).1
+    have he₂ := (hproj w).2
+    have he : w.1.1 = v.1 :=
+      Prod.ext (he₁.symm.trans hcol) (Fin.ext (by exact_mod_cast he₂.symm.trans hrow))
+    exact (Finset.mem_compl.mp w.1.2) (he.symm ▸ v.2)
+  · rw [hrow]
+    have := v.1.2.isLt
+    omega
+
+private theorem lifted_component_preconnected
+    {c : (cylinderFaceGraph (cylinderClosedLowerCluster f t R)ᶜ).ConnectedComponent}
+    (e : c.supp ↪ Lattice)
+    (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 → ColoringAdjacent (e u) (e v)) :
+    (latticeGraph.induce (range e)).Preconnected := by
+  let j : c.toSimpleGraph →g latticeGraph.induce (range e) :=
+    ⟨fun u => ⟨e u, ⟨u, rfl⟩⟩, fun {u v} h => hadj u v h.2⟩
+  apply c.connected_toSimpleGraph.preconnected.map j
+  rintro ⟨_, ⟨u, rfl⟩⟩
+  exact ⟨u, rfl⟩
+
 private theorem mem_cycleInterior_of_walk_outside
     {A B : Set Lattice} [Fintype A] [Fintype B]
     (hB : ambientGeneratedFaceBoundaryEdges B ⊆ ambientGeneratedFaceBoundaryEdges A)
@@ -179,17 +220,11 @@ theorem exists_cycle_liftedCylinderComponent
       (e v).2 = (v.1.1.2.val : ℤ))
     (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 → ColoringAdjacent (e u) (e v)) :
     ∃ a : Lattice, ∃ γ : latticeGraph.Walk a a, γ.IsCycle ∧ latticeCycleInterior γ = range e := by
-  let X := cylinderClosedLowerCluster f t R
   let W := range e
   let _ : Fintype W := Set.fintypeRange e
   have hrow (z : Lattice) (hz : z ∈ W) : 0 ≤ z.2 ∧ z.2 ≤ (m + 1 : ℕ) :=
     lift_row_bounds (fun u => (hproj u).2) hz
-  let j : c.toSimpleGraph →g latticeGraph.induce W :=
-    ⟨fun u => ⟨e u, ⟨u, rfl⟩⟩, fun {u v} h => hadj u v h.2⟩
-  have hWconn : (latticeGraph.induce W).Preconnected := by
-    apply c.connected_toSimpleGraph.preconnected.map j
-    rintro ⟨_, ⟨u, rfl⟩⟩
-    exact ⟨u, rfl⟩
+  have hWconn : (latticeGraph.induce W).Preconnected := lifted_component_preconnected e hadj
   obtain ⟨u, hu⟩ := c.nonempty_supp
   let x := e ⟨u, hu⟩
   have hx : x ∈ W := ⟨⟨u, hu⟩, rfl⟩
@@ -218,25 +253,11 @@ theorem exists_cycle_liftedCylinderComponent
     by_contra hv
     obtain ⟨hlo, hhi⟩ := hBrow v.1 v.2
     have hv' : 0 ≤ v.1.2 ∧ v.1.2 ≤ (m + 1 : ℕ) := ⟨by omega, hhi⟩
-    let z := cylinderFaceAtLift (N := N) v.1 hv'
-    have hzX : z ∈ X := cylinderFaceAtLift_mem_closedLower_of_adjacent hN hproj hadj hu hv huv hv'
-    let z' : X := ⟨z, hzX⟩
-    obtain ⟨r, hr, ⟨q⟩⟩ := closedLowerCluster_reachable_start z'
-    obtain ⟨b, p, _, hp⟩ := exists_planarWalk_of_cylinderWalk q.reverse (x := v.1.1) rfl
-    have hzrow : (z'.1.2.val : ℤ) = v.1.2 := cylinderFaceAtLift_row (N := N) v.1 hv'
-    have hrrow : (r.1.2.val : ℤ) = 0 := by rw [hR r.1 hr]; rfl
-    let p' : latticeGraph.Walk v.1 (b, 0) := p.copy (Prod.ext rfl hzrow) (Prod.ext rfl hrrow)
-    have hq (y : Lattice) (hy : y ∈ p'.support) : y ∉ W := by
-      rw [Walk.support_copy] at hy
-      obtain ⟨s, _, hs₁, hs₂⟩ := hp y hy
-      rintro ⟨w', rfl⟩
-      have he₁ := (hproj w').1
-      have he₂ := (hproj w').2
-      have he : w'.1.1 = s.1 :=
-        Prod.ext (he₁.symm.trans hs₁) (Fin.ext (by exact_mod_cast he₂.symm.trans hs₂))
-      exact (Finset.mem_compl.mp w'.1.2) (he.symm ▸ s.2)
-    have hbB : (b, (0 : ℤ)) ∈ B := mem_cycleInterior_of_walk_outside hBW p' hq v.2
-    have hbW := hq (b, 0) p'.end_mem_support
+    obtain ⟨b, p, hp⟩ := exists_lifted_revealed_walk_to_bottom hR hproj hv'
+      (cylinderFaceAtLift_mem_closedLower_of_adjacent hN hproj hadj hu hv huv hv')
+    have hbB : (b, (0 : ℤ)) ∈ B :=
+      mem_cycleInterior_of_walk_outside hBW p (fun y hy => (hp y hy).1) v.2
+    have hbW := (hp (b, 0) p.end_mem_support).1
     have hdW : (b, (-1 : ℤ)) ∉ W := fun h => by have := hrow _ h; norm_num at this
     have hdown : ColoringAdjacent (b, (0 : ℤ)) (b, (-1 : ℤ)) :=
       (coloringAdjacent_iff _ _).mpr (Or.inr ⟨rfl, Or.inr (by norm_num)⟩)
@@ -256,6 +277,53 @@ theorem exists_cycle_liftedCylinderComponent
     | nil => exact id
     | cons h _ ih => exact fun hu => ih (hnext _ _ hu h)
   exact traverse p hx
+
+
+/-- The top faces of a lifted unrevealed component form an interval.
+An omitted face adjacent to the component would connect through the
+revelation to the bottom row and separate two of its top faces. -/
+theorem liftedCylinderComponent_top_interval
+    (hN : 2 < N + 1) (hR : ∀ r ∈ R, (r : Face N m).2 = 0)
+    {c : (cylinderFaceGraph (cylinderClosedLowerCluster f t R)ᶜ).ConnectedComponent}
+    (e : c.supp ↪ Lattice)
+    (hproj : ∀ v : c.supp, cylinderColumn (N + 1) (e v).1 = v.1.1.1 ∧
+      (e v).2 = (v.1.1.2.val : ℤ))
+    (hadj : ∀ u v : c.supp, CylinderFaceAdjacent u.1.1 v.1.1 → ColoringAdjacent (e u) (e v))
+    {l r x : ℤ} (hl : (l, ((m + 1 : ℕ) : ℤ)) ∈ range e)
+    (hr : (r, ((m + 1 : ℕ) : ℤ)) ∈ range e) (hx : x ∈ Icc l r) :
+    (x, ((m + 1 : ℕ) : ℤ)) ∈ range e := by
+  let W := range e
+  let M : ℤ := (m + 1 : ℕ)
+  have hM : 0 < M := by dsimp only [M]; positivity
+  change (x, M) ∈ W
+  by_contra hxW
+  let J : Set ℤ := {j | j ∈ Icc l x ∧ (j, M) ∈ W}
+  obtain ⟨j, hj, hmax⟩ := Set.exists_max_image J id
+    ((finite_Icc l x).subset fun _ hz => hz.1) ⟨l, ⟨le_rfl, hx.1⟩, hl⟩
+  have hjx : j < x := lt_of_le_of_ne hj.1.2 (fun he => hxW (he ▸ hj.2))
+  have hzW : (j + 1, M) ∉ W := by
+    intro he
+    have hle := hmax (j + 1) ⟨⟨by have := hj.1.1; omega, by omega⟩, he⟩
+    change j + 1 ≤ j at hle
+    omega
+  have hzlt : j + 1 < r :=
+    lt_of_le_of_ne (by have := hx.2; omega) (fun h => hzW (h.symm ▸ hr))
+  have hzrow : 0 ≤ ((j + 1, M) : Lattice).2 ∧ ((j + 1, M) : Lattice).2 ≤ (m + 1 : ℕ) :=
+    ⟨hM.le, le_rfl⟩
+  have hz := cylinderFaceAtLift_mem_closedLower_of_adjacent hN hproj hadj hj.2 hzW
+    (show ColoringAdjacent (j, M) (j + 1, M) from Or.inl rfl) hzrow
+  obtain ⟨b, p, hp⟩ := exists_lifted_revealed_walk_to_bottom hR hproj hzrow hz
+  obtain ⟨q⟩ := lifted_component_preconnected e hadj ⟨(l, M), hl⟩ ⟨(r, M), hr⟩
+  let F : latticeGraph.induce W →g latticeGraph := ⟨Subtype.val, fun h => h⟩
+  have hq (y : Lattice) (hy : y ∈ (q.map F).support) : y ∈ W := by
+    rw [Walk.support_map] at hy
+    obtain ⟨z, _, rfl⟩ := List.mem_map.mp hy
+    exact z.2
+  obtain ⟨y, hyp, hyq⟩ := stripCrossing_intersects_topWalk_of_rows p hM
+    (fun y hy => (hp y hy).2.2) (q.map F) rfl rfl
+    (show l < j + 1 ∧ j + 1 < r from ⟨by have := hj.1.1; omega, hzlt⟩)
+    (fun y hy => lift_row_bounds (fun u => (hproj u).2) (hq y hy))
+  exact (hp y hyp).1 (hq y hyq)
 
 private theorem exists_outside_face_of_boundary_edge {W : Set Lattice} [Fintype W]
     {d : Sym2 Lattice} (hd : d ∈ ambientGeneratedFaceBoundaryEdges W) {z : Lattice}
