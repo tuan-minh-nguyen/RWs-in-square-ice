@@ -110,7 +110,16 @@ theorem sum_endpointSum_ambientGeneratedFaceBoundaryEdges
   rw [sum_edges_toFinset _ (generatedFaceCell_isTrail V p),
     sum_endpointSum_walk, add_self_eq_zero]
 
-private theorem latticeEdge_eq_right_or_upper {e : Sym2 Lattice} (he : e ∈ latticeGraph.edgeSet) :
+/-- Equal cell sets have the same exposed sides. -/
+theorem ambientGeneratedFaceBoundaryEdges_congr {V W : Set Lattice}
+    [v : Fintype V] [w : Fintype W] (h : V = W) :
+    ambientGeneratedFaceBoundaryEdges V = ambientGeneratedFaceBoundaryEdges W := by
+  subst W
+  cases Subsingleton.elim v w
+  rfl
+
+/-- Every lattice edge is a right or upper side of a primal cell. -/
+theorem latticeEdge_eq_right_or_upper {e : Sym2 Lattice} (he : e ∈ latticeGraph.edgeSet) :
     (∃ p, e = rightDualSide p) ∨ ∃ p, e = upperDualSide p := by
   induction e using Sym2.inductionOn with
   | hf u v =>

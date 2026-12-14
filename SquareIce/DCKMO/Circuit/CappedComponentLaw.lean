@@ -1,4 +1,4 @@
-import SquareIce.DCKMO.Circuit.CylinderComponentLaw
+import SquareIce.DCKMO.Circuit.ComponentBoundary
 import SquareIce.DCKMO.Circuit.SliceObservation
 import SquareIce.DCKMO.Strip.CappedCrossing
 
@@ -389,6 +389,9 @@ theorem exists_planar_capped_components_of_alternatingRevelation {s n t : ℕ}
     let R := cylinderAlternatingZeroStarts (m := m) S
     let D := (cylinderClosedLowerCluster ξ 1 R)ᶜ
     ∃ base : ((cylinderLowerCluster ξ 1 R)ᶜ : Finset (Face N (m + 1))) ↪ Lattice,
+      (2 < N + 1 → ∀ c : (cylinderFaceGraph D).ConnectedComponent,
+        HasLiftedComponentBoundary (cylinderComponentExteriorLift base c)
+          (conditionedCylinderHeights N (m + 1) k 0 D ξ) 4) ∧
       ∀ (starts : Set D) (_ : ∀ x : D, 3 * n ∣ x.1.2.val → x ∈ starts)
         (η : Fin (N + 1) → Fin (m + 2) → ℤ) (_ : η ∈ conditionedCylinderHeights N (m + 1) k 0 D ξ)
         (c : (cylinderFaceGraph (cylinderSuperlevelInterior D starts cap η)).ConnectedComponent)
@@ -405,7 +408,10 @@ theorem exists_planar_capped_components_of_alternatingRevelation {s n t : ℕ}
             η v.1 v.2 ≤ cap) := by
   intro R D
   obtain ⟨base, hbase, hbaseAdj⟩ := exists_planarEmbedding_alternatingExterior hhalf hs hK hξ hA
-  refine ⟨base, ?_⟩
+  have hcircuit (hN : 2 < N + 1) :=
+    hasLiftedComponentBoundary_of_alternatingRevelation hhalf hN hξ base hbase
+      (fun u v h => (coloringAdjacent_iff _ _).mpr ((hbaseAdj u v).mp h))
+  refine ⟨base, hcircuit, ?_⟩
   intro starts hstarts η hη c left
   obtain ⟨j, hj, hrows⟩ := cylinderSuperlevelInterior_component_in_triple hn hm hstarts c
   have hfree (u : c.supp) : u.1.1 ∈ D := cylinderSuperlevelInterior_subset D starts cap η u.1.2

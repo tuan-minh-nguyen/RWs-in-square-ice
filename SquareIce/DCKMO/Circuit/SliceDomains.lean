@@ -1,5 +1,6 @@
 import SquareIce.DCKMO.Strip.Between
 import SquareIce.DCKMO.Geometry.BoundaryCycle
+import SquareIce.DCKMO.Geometry.RectangleIntersections
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
@@ -83,6 +84,116 @@ theorem exists_clipped_component_cycle {a : Lattice}
   refine ⟨b, δ, hδ, Set.Subset.antisymm hBW' hWB, fun e he => ?_⟩
   have he' := ambientGeneratedFaceBoundaryEdges_inter_subset (hWV' (hδE e he))
   simpa only [Finset.mem_union, hγE, List.mem_toFinset] using he'
+
+private theorem exists_clipped_component_cycle_containing_walk {a u v : Lattice}
+    (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle) (l r s t : ℤ)
+    (p : latticeGraph.Walk u v)
+    (hp : ∀ x ∈ p.support, x ∈ latticeCycleInterior γ ∩ rectangularPrimalCells l r s t) :
+    ∃ (b : Lattice) (δ : latticeGraph.Walk b b), δ.IsCycle ∧
+      (∀ x ∈ p.support, x ∈ latticeCycleInterior δ) ∧
+      latticeCycleInterior δ ⊆ latticeCycleInterior γ ∩ rectangularPrimalCells l r s t ∧
+      ∃ c : (latticeGraph.induce (latticeCycleInterior γ ∩ rectangularPrimalCells l r s t)).ConnectedComponent,
+        latticeCycleInterior δ = Subtype.val '' c.supp := by
+  let V := latticeCycleInterior γ ∩ rectangularPrimalCells l r s t
+  let c := (latticeGraph.induce V).connectedComponentMk ⟨u, hp u p.start_mem_support⟩
+  let q := p.induce V hp
+  obtain ⟨b, δ, hδ, hδW, _⟩ := exists_clipped_component_cycle γ hγ l r s t c
+  refine ⟨b, δ, hδ, ?_, ?_, c, hδW⟩
+  · intro x hx
+    let y : V := ⟨x, hp x hx⟩
+    have hy : y ∈ q.support := by
+      rw [Walk.support_induce]
+      exact (List.mem_attachWith hp y).mpr hx
+    rw [hδW]
+    exact ⟨y, (ConnectedComponent.sound ⟨q.takeUntil y hy⟩).symm, rfl⟩
+  · rw [hδW]
+    rintro _ ⟨x, _, rfl⟩
+    exact x.2
+
+/-- A path crossing a triple of slices determines one component in the
+triple and a component in each of its three slices. Each slice
+component contains a crossing taken from the original path. -/
+theorem exists_clipped_component_cycles_of_triple_crossing {a u v : Lattice}
+    (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle) (p : latticeGraph.Walk u v)
+    (l r s : ℤ) {R : ℤ} (hR : 0 ≤ R) (hu : u.2 ≤ s) (hv : s + 3 * R ≤ v.2)
+    (hp : ∀ x ∈ p.support, x ∈ latticeCycleInterior γ ∧ x.1 ∈ Ioc l r) :
+    ∃ (b : Lattice) (δ : latticeGraph.Walk b b), δ.IsCycle ∧
+      latticeCycleInterior δ ⊆ latticeCycleInterior γ ∩ rectangularPrimalCells l r (s - 1) (s + 3 * R) ∧
+      (∃ c : (latticeGraph.induce
+        (latticeCycleInterior γ ∩ rectangularPrimalCells l r (s - 1) (s + 3 * R))).ConnectedComponent,
+        latticeCycleInterior δ = Subtype.val '' c.supp) ∧
+      ∀ j : Fin 3, ∃ (d : Lattice) (ε : latticeGraph.Walk d d), ε.IsCycle ∧
+        latticeCycleInterior ε ⊆ latticeCycleInterior δ ∧
+        (∃ c : (latticeGraph.induce (latticeCycleInterior δ ∩
+          rectangularPrimalCells l r (s + (j.val : ℤ) * R - 1) (s + (j.val + 1 : ℕ) * R))).ConnectedComponent,
+          latticeCycleInterior ε = Subtype.val '' c.supp) ∧
+        ∃ (x y : Lattice) (q : latticeGraph.Walk x y),
+          x.2 = s + (j.val : ℤ) * R ∧ y.2 = s + (j.val + 1 : ℕ) * R ∧
+          ∀ z ∈ q.support, z ∈ p.support ∧ z ∈ latticeCycleInterior ε := by
+  have step (x y : Lattice) (h : latticeGraph.Adj x y) : y.2 ≤ x.2 + 1 := by
+    change ColoringAdjacent x y at h
+    simp only [ColoringAdjacent, east, north, Prod.ext_iff] at h
+    omega
+  obtain ⟨u', v', p', hu', hv', hp'⟩ := exists_walk_between_levels p Prod.snd step (by omega) hu hv
+  have hp'in (x : Lattice) (hx : x ∈ p'.support) :
+      x ∈ latticeCycleInterior γ ∩ rectangularPrimalCells l r (s - 1) (s + 3 * R) := by
+    obtain ⟨hx', hlo, hhi⟩ := hp' x hx
+    exact ⟨(hp x hx').1, (hp x hx').2, by omega, hhi⟩
+  obtain ⟨b, δ, hδ, hp'δ, hδsub, hδcomponent⟩ :=
+    exists_clipped_component_cycle_containing_walk γ hγ l r (s - 1) (s + 3 * R) p' hp'in
+  refine ⟨b, δ, hδ, hδsub, hδcomponent, fun j => ?_⟩
+  let L := s + (j.val : ℤ) * R
+  let H := s + ((j.val + 1 : ℕ) : ℤ) * R
+  have hL : u'.2 ≤ L := by
+    rw [hu']
+    exact le_add_of_nonneg_right (mul_nonneg (by positivity) hR)
+  have hj₀ : (j.val : ℤ) ≤ (j.val + 1 : ℕ) := by omega
+  have hj₁ : ((j.val + 1 : ℕ) : ℤ) ≤ 3 := by have := j.isLt; omega
+  have hLH : L ≤ H := add_le_add le_rfl (mul_le_mul_of_nonneg_right hj₀ hR)
+  have hH : H ≤ v'.2 := hv' ▸ add_le_add le_rfl (mul_le_mul_of_nonneg_right hj₁ hR)
+  obtain ⟨x, y, q, hx, hy, hq⟩ := exists_walk_between_levels p' Prod.snd step hLH hL hH
+  have hqin (z : Lattice) (hz : z ∈ q.support) :
+      z ∈ latticeCycleInterior δ ∩ rectangularPrimalCells l r (L - 1) H := by
+    obtain ⟨hz', hlo, hhi⟩ := hq z hz
+    exact ⟨hp'δ z hz', (hp z (hp' z hz').1).2, by omega, hhi⟩
+  obtain ⟨d, ε, hε, hqε, hεsub, hεcomponent⟩ :=
+    exists_clipped_component_cycle_containing_walk δ hδ l r (L - 1) H q hqin
+  exact ⟨d, ε, hε, hεsub.trans inter_subset_left, hεcomponent, x, y, q, hx, hy,
+    fun z hz => ⟨(hp' z (hq z hz).1).1, hqε z hz⟩⟩
+
+/-- Each component in a middle slice is contained in one component in
+the triple of slices. Both components have simple boundaries, and
+their exposed sides come from the original circuit or the clipping
+rectangle. -/
+theorem exists_nested_clipped_component_cycles {a : Lattice}
+    (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle) (l r : ℤ) {s t u v : ℤ}
+    (hsu : s ≤ u) (hvt : v ≤ t)
+    (c : (latticeGraph.induce (latticeCycleInterior γ ∩ rectangularPrimalCells l r u v)).ConnectedComponent) :
+    ∃ d : (latticeGraph.induce (latticeCycleInterior γ ∩ rectangularPrimalCells l r s t)).ConnectedComponent,
+      ∃ (b b' : Lattice) (δ : latticeGraph.Walk b b) (ε : latticeGraph.Walk b' b'),
+        δ.IsCycle ∧ ε.IsCycle ∧
+        latticeCycleInterior δ = Subtype.val '' d.supp ∧
+        latticeCycleInterior ε = Subtype.val '' c.supp ∧
+        latticeCycleInterior ε ⊆ latticeCycleInterior δ ∧
+        (∀ e ∈ δ.edges, e ∈ γ.edges ∨ e ∈ ambientGeneratedFaceBoundaryEdges (rectangularPrimalCells l r s t)) ∧
+        ∀ e ∈ ε.edges, e ∈ γ.edges ∨ e ∈ ambientGeneratedFaceBoundaryEdges (rectangularPrimalCells l r u v) := by
+  let V := latticeCycleInterior γ
+  let T := V ∩ rectangularPrimalCells l r s t
+  let M := V ∩ rectangularPrimalCells l r u v
+  have hMT : M ⊆ T := fun _ ⟨hx, hcol, hlo, hhi⟩ =>
+    ⟨hx, hcol, hsu.trans_lt hlo, hhi.trans hvt⟩
+  let j : latticeGraph.induce M →g latticeGraph.induce T :=
+    ⟨Set.inclusion hMT, fun h => h⟩
+  obtain ⟨x, hx⟩ := c.nonempty_supp
+  let d := (latticeGraph.induce T).connectedComponentMk (j x)
+  obtain ⟨b, δ, hδ, hδW, hδE⟩ := exists_clipped_component_cycle γ hγ l r s t d
+  obtain ⟨b', ε, hε, hεW, hεE⟩ := exists_clipped_component_cycle γ hγ l r u v c
+  refine ⟨d, b, b', δ, ε, hδ, hε, hδW, hεW, ?_, hδE, hεE⟩
+  rw [hεW, hδW]
+  rintro z ⟨y, hy, rfl⟩
+  have hxy := (c.connected_toSimpleGraph.preconnected ⟨y, hy⟩ ⟨x, hx⟩).map
+    (⟨fun w => j w.1, fun h => j.map_rel' h⟩ : c.toSimpleGraph →g latticeGraph.induce T)
+  exact ⟨j y, ConnectedComponent.sound hxy, rfl⟩
 
 private theorem exists_row_interval_between_changes (L R : ℤ) (hLR : L ≤ R)
     (p q : ℤ → ZMod 2) (hpL : p L = 0) (hqL : q L = 0) (hpR : p R = 1) (hqR : q R = 1)
@@ -349,6 +460,28 @@ theorem stripBetweenCycle_walk_meets_row_cut {a b c d : Lattice} {l r y : ℤ}
   rw [hδu, hδv] at hs
   exact one_ne_zero hs
 
+private theorem not_incident_to_rectangle_boundary {x : Lattice} {l r s t : ℤ}
+    (hx : x ∈ Ioo l r ×ˢ Ioo s t) {e : Sym2 Lattice}
+    (he : e ∈ ambientGeneratedFaceBoundaryEdges (rectangularPrimalCells l r s t)) : x ∉ e := by
+  intro hxe
+  refine not_faceCorners_subset_of_ambient_boundary he hxe ?_
+  intro w hw
+  obtain ⟨⟨hl, hr⟩, hs, ht⟩ := hx
+  simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff, east, north, Prod.ext_iff] at hw
+  exact ⟨⟨by omega, by omega⟩, by omega, by omega⟩
+
+/-- Every vertex of a clipped boundary strictly inside the rectangle
+also lies on the original circuit. -/
+theorem clipped_boundary_support_mem_original {a b x : Lattice} {l r s t : ℤ}
+    (γ : latticeGraph.Walk a a) (δ : latticeGraph.Walk b b) (hδ : δ.IsCycle)
+    (hδedge : ∀ e ∈ δ.edges, e ∈ γ.edges ∨ e ∈ ambientGeneratedFaceBoundaryEdges (rectangularPrimalCells l r s t))
+    (hx : x ∈ Ioo l r ×ˢ Ioo s t) (hxδ : x ∈ δ.support) :
+    x ∈ γ.support := by
+  obtain ⟨e, he, hxe⟩ := (Walk.mem_support_iff_exists_mem_edges_of_not_nil hδ.not_nil).mp hxδ
+  rcases hδedge e he with h | h
+  · exact γ.mem_support_of_mem_edges h hxe
+  · exact (not_incident_to_rectangle_boundary hx h hxe).elim
+
 private theorem clipped_boundary_incident_edge {a b x y : Lattice} {l r s t : ℤ}
     (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle)
     (δ : latticeGraph.Walk b b) (hδ : δ.IsCycle)
@@ -363,12 +496,7 @@ private theorem clipped_boundary_incident_edge {a b x y : Lattice} {l r s t : �
     apply Walk.adj_toSubgraph_iff_mem_edges.mpr
     rcases hδedge _ he with h | h
     · exact h
-    · exfalso
-      refine not_faceCorners_subset_of_ambient_boundary h (Sym2.mem_iff.mpr (Or.inl rfl)) ?_
-      intro w hw
-      obtain ⟨⟨hl, hr⟩, hs, ht⟩ := hx
-      simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff, east, north, Prod.ext_iff] at hw
-      exact ⟨⟨by omega, by omega⟩, by omega, by omega⟩
+    · exact (not_incident_to_rectangle_boundary hx h (Sym2.mem_iff.mpr (Or.inl rfl))).elim
   have hγx := γ.fst_mem_support_of_mem_edges hxy
   have h0 : A.ncard = 2 := Walk.IsCycle.ncard_neighborSet_toSubgraph_eq_two hδ hxδ
   have h1 : B.ncard = 2 := Walk.IsCycle.ncard_neighborSet_toSubgraph_eq_two hγ hγx

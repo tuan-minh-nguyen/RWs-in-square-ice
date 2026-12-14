@@ -102,13 +102,6 @@ private theorem generatedFaceDomain_square_subset (l : ℤ) (n : ℕ) :
   simp only [faceCorners, Set.mem_insert_iff, Set.mem_singleton_iff] at hp
   rcases hp with rfl | rfl | rfl | rfl <;> (try dsimp only [east, north] at h) <;> omega
 
-private theorem ambientGeneratedFaceBoundaryEdges_congr {V W : Set Lattice}
-    [v : Fintype V] [w : Fintype W] (h : V = W) :
-    ambientGeneratedFaceBoundaryEdges V = ambientGeneratedFaceBoundaryEdges W := by
-  subst W
-  cases Subsingleton.elim v w
-  rfl
-
 private theorem square_horizontal_low_bound (l : ℤ) {n : ℕ} (hn : 1 < n)
     {W : Set Lattice} (hW : W = rectangularPrimalCells l (l + n) 0 n)
     [Fintype (generatedFaceDomain W)]

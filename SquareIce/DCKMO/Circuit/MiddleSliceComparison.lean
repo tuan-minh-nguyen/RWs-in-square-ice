@@ -268,6 +268,9 @@ theorem conditionedCylinderHeights_middle_count_upper_of_alternatingRevelation
     let Z := cylinderAlternatingZeroStarts (m := m) S
     let D := (cylinderClosedLowerCluster ξ 1 Z)ᶜ
     ∃ base : ((cylinderLowerCluster ξ 1 Z)ᶜ : Finset (Face N (m + 1))) ↪ Lattice,
+      (∀ c : (cylinderFaceGraph D).ConnectedComponent,
+        HasLiftedComponentBoundary (cylinderComponentExteriorLift base c)
+          (conditionedCylinderHeights N (m + 1) k 0 D ξ) 4) ∧
       ∀ (starts : Set D) (_ : ∀ x : D, 3 * R ∣ x.1.2.val → x ∈ starts)
         (M : CylinderMiddleDomains D R t) (left : M.good → ℤ) (_ : ∀ p, Even (left p))
         (_ : ∀ (p : M.good) (x : M.domain p)
@@ -280,9 +283,9 @@ theorem conditionedCylinderHeights_middle_count_upper_of_alternatingRevelation
           (2 * (ν : Measure (StripHeights (flatStripReference (3 * R)))).real
             (middleStripVerticalEvent I level)) ^ M.good.card * (C.filter fence).card := by
   intro Z D
-  obtain ⟨base, hbase⟩ :=
+  obtain ⟨base, hcircuit, hbase⟩ :=
     exists_planar_capped_components_of_alternatingRevelation hhalf hs hR hm hK hξ hA hcap₂
-  refine ⟨base, ?_⟩
+  refine ⟨base, hcircuit hN, ?_⟩
   intro starts hstarts M left hleft hbottom C fence ridge
   apply conditionedCylinderHeights_count_upper_of_stable_exterior 0 D ξ ridge fence
     (cylinderSuperlevelInterior D starts cap)
