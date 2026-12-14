@@ -36,6 +36,8 @@ and [height 100 with zero heights on the even boundary](Circuit/GeneratedDomainA
 
 We lift the [unexplored cylinder components to planar domains](Circuit/CylinderComponentLaw.lean#L518)
 and [count the triples of slices with small row intersections](../SixVertex/Cylinder/ClusterSeparation.lean#L715).
+For a contiguous entrance in one of these narrow rows, we
+[fit it and its two end faces inside a slit](Circuit/CylinderComponentLaw.lean#L661).
 We construct the [simple circuit bounding each component cut out by a rectangle](Circuit/SliceDomains.lean#L23)
 and prove that a [side arc crossing the slice follows its clipped boundary](Circuit/SliceDomains.lean#L382)
 if its first edge lies on that boundary. Between disjoint side paths, we
@@ -43,28 +45,36 @@ if its first edge lies on that boundary. Between disjoint side paths, we
 [every bottom-to-top walk meets such an interval](Circuit/SliceDomains.lean#L232).
 These are steps in [§4.2, pp. 4164–4168](https://ems.press/content/serial-article-files/48216?nt=1#page=34).
 
-- In a quadrilateral with short top and bottom arcs, we bound the probability of a low crossing
-  below by $1/7776$ under the stated boundary inequalities. Using positive association and
-  exact conditioning, we combine such bounds over the observations that determine the high crossings.
-  [Single quadrilateral](Bridge/StripComparison.lean#L210) · [Lower count](Circuit/SliceObservation.lean#L61) ·
+- We [determine the ridge event from the sublevel observations](Circuit/SliceObservation.lean#L384).
+  In a middle quadrilateral, [absence of a low crossing between its sides gives a high crossing](Circuit/OuterSliceFences.lean#L238)
+  from bottom to top at one unit below the threshold. For short outer-slice entrances,
+  the [slit estimate with the exact observed trace](Comparison/CappedTraceComparison.lean#L267)
+  bounds the probability of a high crossing by $1-1/7776$ under the stated boundary inequalities.
   [Lemma 4.4, pp. 4168–4170](https://ems.press/content/serial-article-files/48216?nt=1#page=38)
-- We record paths above a height cap from the outer rows and also record their neighbours.
-  Using the [exact conditional law](Circuit/SliceObservation.lean#L189), we lift the remaining
-  components to [planar domains with capped traces](Circuit/CappedComponentLaw.lean#L383),
-  each within one triple. We [bound the crossing probability of each component](Circuit/CappedComponentLaw.lean#L227)
-  by twice the probability in the infinite strip. Distinct pairs of original components and triples
-  give [distinct unobserved components](Circuit/SliceObservation.lean#L314) when they retain faces in
-  their respective triples. We [multiply the conditional bounds](Circuit/SliceComparison.lean#L25)
-  and [average over the exterior observations](Circuit/SliceComparison.lean#L157).
+- If high paths cannot cross either outer slice of a selected triple domain,
+  the [observation from the outer rows leaves its middle domain unobserved](Circuit/OuterSliceFences.lean#L148).
+  Using positive association after the middle observations, we combine the
+  [lower bounds for the two outer-slice events](Circuit/MiddleSliceComparison.lean#L418)
+  for each selected pair.
+- On the same cylinder revelation, each connected middle domain stays in
+  one unobserved component throughout the conditional ensemble. Different
+  [pairs of a triple and an original component](Circuit/SliceObservation.lean#L313)
+  give different components. Using the [capped planar laws](Circuit/CappedComponentLaw.lean#L383),
+  we [multiply the high-crossing bounds and average over the observations](Circuit/MiddleSliceComparison.lean#L256).
   [Lemma 4.5, pp. 4170–4171](https://ems.press/content/serial-article-files/48216?nt=1#page=40)
 
-Using [the two count inequalities](Strip/FromCylinder.lean#L54) and the free-energy bound,
-we prove the [calculation of (4.8)](Strip/FromCylinder.lean#L72) and the
-[reduction to the height-102 flat-square bound](Strip/FromCylinder.lean#L94).
-We then obtain the [full-plane circuit bound](../DKKLM/Annulus/CircuitBoundFromDCKMO.lean#L250).
-We still need to select the three quadrilaterals together in each cylinder component
-and prove that the low crossings in the outer slices isolate the required high crossings
-in the middle slices. This selection must verify both counts on the same cylinder revelation.
+Given a selection containing at least half of the pairs, we
+[convert these estimates to the powers in the two count inequalities](Strip/FromCylinder.lean#L25).
+Together with the free-energy bound, they give (4.8) and the
+[reduction to the height-102 flat-square bound](Strip/FromCylinder.lean).
+The flat-square bound supplies the [full-plane circuit bound](../DKKLM/Annulus/CircuitBoundFromDCKMO.lean#L250).
+
+We still need to select the three domains together in the actual cylinder.
+For at least half the component and triple pairs, we must verify that the
+entrances lie in the counted row intervals, that the alternating crossings
+force the middle ridge event, and that the two outer-slice estimates apply
+after the middle observations. The cited case of Theorem 1.4 remains an
+explicit hypothesis.
 
 ## Modules that directly import these results
 

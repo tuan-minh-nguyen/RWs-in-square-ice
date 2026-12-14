@@ -308,6 +308,44 @@ theorem cylinderSuperlevelInterior_component_in_triple {D : Finset (Face N m)} {
     rw [hwalk p]
     exact hband u.1
 
+/-- Faces assigned to different pairs of a triple and an original
+component belong to distinct components of the unobserved domain. -/
+theorem cylinderSuperlevelComponents_injective_of_slice_pairs {R t : ℕ}
+    (D : Finset (Face N m)) (starts : Set D) (cap : ℤ) (f : Fin (N + 1) → Fin (m + 1) → ℤ)
+    (hR : 0 < R) (hm : m = t * (3 * R)) (hstarts : ∀ x : D, 3 * R ∣ x.1.2.val → x ∈ starts)
+    (good : Finset (Fin t × (cylinderFaceGraph D).ConnectedComponent)) :
+    let E := cylinderSuperlevelInterior D starts cap f
+    let i : E → D := fun x => ⟨x.1, cylinderSuperlevelInterior_subset D starts cap f x.2⟩
+    ∀ (x : good → E),
+      (∀ p, p.1.1.val * (3 * R) < (x p).1.2.val ∧
+        (x p).1.2.val < (p.1.1.val + 1) * (3 * R) ∧
+        (cylinderFaceGraph D).connectedComponentMk (i (x p)) = p.1.2) →
+      Function.Injective (fun p => (cylinderFaceGraph E).connectedComponentMk (x p)) := by
+  intro E i x hx
+  let G := cylinderFaceGraph E
+  let H := cylinderFaceGraph D
+  let j : G →g H :=
+    ⟨i, fun {_ _} h => ⟨fun he => h.1 (Subtype.ext (congrArg (fun z : D => z.1) he)), h.2⟩⟩
+  have hR' : 0 < 3 * R := by omega
+  have hindex (y : E) (k : ℕ) (hlo : k * (3 * R) < y.1.2.val) (hhi : y.1.2.val < (k + 1) * (3 * R)) :
+      y.1.2.val / (3 * R) = k :=
+    le_antisymm (Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul hR').mpr hhi))
+      ((Nat.le_div_iff_mul_le hR').mpr hlo.le)
+  let e (p : good) := G.connectedComponentMk (x p)
+  change Function.Injective e
+  intro p q hpq
+  obtain ⟨b, _, hb⟩ := cylinderSuperlevelInterior_component_in_triple hR hm hstarts (e p)
+  obtain ⟨hp₀, hp₁, hpD⟩ := hx p
+  obtain ⟨hq₀, hq₁, hqD⟩ := hx q
+  obtain ⟨hbp₀, hbp₁⟩ := hb ⟨x p, rfl⟩
+  obtain ⟨hbq₀, hbq₁⟩ := hb ⟨x q, hpq.symm⟩
+  have hpband := (hindex (x p) _ hp₀ hp₁).symm.trans (hindex (x p) b hbp₀ hbp₁)
+  have hqband := (hindex (x q) _ hq₀ hq₁).symm.trans (hindex (x q) b hbq₀ hbq₁)
+  have hreach : G.Reachable (x p) (x q) := ConnectedComponent.exact hpq
+  have hD : H.connectedComponentMk (i (x p)) = H.connectedComponentMk (i (x q)) :=
+    ConnectedComponent.sound (hreach.map j)
+  exact Subtype.ext (Prod.ext (Fin.ext (hpband.trans hqband.symm)) (hpD.symm.trans (hD.trans hqD)))
+
 /-- If a selected pair of a triple and an original component retains
 an unobserved face in that triple, distinct pairs give distinct
 unobserved components. -/
@@ -326,32 +364,34 @@ theorem exists_distinct_superlevel_components {R t : ℕ}
       (cylinderFaceGraph D).connectedComponentMk (i x) = p.1.2 := by
   intro E i hfaces
   choose x hx using hfaces
-  let G := cylinderFaceGraph E
-  let H := cylinderFaceGraph D
-  let j : G →g H :=
-    ⟨i, fun {_ _} h => ⟨fun he => h.1 (Subtype.ext (congrArg (fun z : D => z.1) he)), h.2⟩⟩
-  have hR' : 0 < 3 * R := by omega
-  have hindex (y : E) (k : ℕ) (hlo : k * (3 * R) < y.1.2.val) (hhi : y.1.2.val < (k + 1) * (3 * R)) :
-      y.1.2.val / (3 * R) = k :=
-    le_antisymm (Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul hR').mpr hhi))
-      ((Nat.le_div_iff_mul_le hR').mpr hlo.le)
-  let e (p : good) := G.connectedComponentMk (x p)
-  have he : Function.Injective e := by
-    intro p q hpq
-    obtain ⟨b, _, hb⟩ := cylinderSuperlevelInterior_component_in_triple hR hm hstarts (e p)
-    obtain ⟨hp₀, hp₁, hpD⟩ := hx p
-    obtain ⟨hq₀, hq₁, hqD⟩ := hx q
-    obtain ⟨hbp₀, hbp₁⟩ := hb ⟨x p, rfl⟩
-    obtain ⟨hbq₀, hbq₁⟩ := hb ⟨x q, hpq.symm⟩
-    have hpband := (hindex (x p) _ hp₀ hp₁).symm.trans (hindex (x p) b hbp₀ hbp₁)
-    have hqband := (hindex (x q) _ hq₀ hq₁).symm.trans (hindex (x q) b hbq₀ hbq₁)
-    have hreach : G.Reachable (x p) (x q) := ConnectedComponent.exact hpq
-    have hD : H.connectedComponentMk (i (x p)) = H.connectedComponentMk (i (x q)) :=
-      ConnectedComponent.sound (hreach.map j)
-    exact Subtype.ext (Prod.ext (Fin.ext (hpband.trans hqband.symm)) (hpD.symm.trans (hD.trans hqD)))
-  exact ⟨⟨e, he⟩, fun p => ⟨x p, rfl, hx p⟩⟩
+  exact ⟨⟨fun p => (cylinderFaceGraph E).connectedComponentMk (x p),
+    cylinderSuperlevelComponents_injective_of_slice_pairs D starts cap f hR hm hstarts good x hx⟩,
+    fun p => ⟨x p, rfl, hx p⟩⟩
 
 
 end Superlevel
+
+/-- The ridge event specified by the sublevel exploration. No low path from
+a left side reaches the opposite side of its middle domain. -/
+def cylinderSublevelRidge {ι : Type*} {N m : ℕ}
+    (slices : ι → Finset (Fin (N + 1) × Fin (m + 1)))
+    (left right : ∀ j, Set (slices j)) (K : ℤ) (f : Fin (N + 1) → Fin (m + 1) → ℤ) : Prop :=
+  ∀ j x, x ∈ right j →
+    ¬ SublevelReach (cylinderFaceGraph (slices j)) (left j) (fun v => f v.1.1 v.1.2) (K - 1) x
+
+/-- Recording the left sublevel clusters and their neighbours determines
+whether the ridge event occurs. -/
+theorem cylinderSublevelRidge_of_observations_eq {ι : Type*} {N m : ℕ}
+    (slices : ι → Finset (Fin (N + 1) × Fin (m + 1))) (left right : ∀ j, Set (slices j))
+    (K : ℤ) {f g : Fin (N + 1) → Fin (m + 1) → ℤ}
+    (hEq : ∀ j, sublevelObservationValues (cylinderFaceGraph (slices j)) (left j)
+      (fun v => g v.1.1 v.1.2) (K - 1) =
+      sublevelObservationValues (cylinderFaceGraph (slices j)) (left j)
+        (fun v => f v.1.1 v.1.2) (K - 1))
+    (hf : cylinderSublevelRidge slices left right K f) :
+    cylinderSublevelRidge slices left right K g := by
+  intro j x hx hreach
+  exact hf j x hx ((sublevelReach_iff_of_agree_on_observation
+    (sublevelObservationValues_eq_iff.mp (hEq j)) x).mpr hreach)
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

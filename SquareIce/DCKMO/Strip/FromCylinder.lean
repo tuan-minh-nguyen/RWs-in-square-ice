@@ -19,6 +19,40 @@ open scoped Classical
 
 namespace SquareIce.RaySpinka.DCKMOBoundaryPushing
 
+/-- Two outer-slice bounds per selected pair suffice for the lower count
+in (4.8). For the upper count it suffices to select at least half of the
+pairs. A strip bound greater than one gives the upper count by inclusion. -/
+theorem ridge_fence_counts_of_selected_pairs
+    {α : Type*} [DecidableEq α] (C A : Finset α) (R F : α → Prop)
+    {s g : ℕ} (hhalf : s ≤ 2 * g) (hg : g ≤ s)
+    {q p : ℝ} (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (hp₀ : 0 ≤ p)
+    (hA : A ⊆ C.filter R)
+    (hlower : q ^ (2 * g) * ((C.filter R).card : ℝ) ≤
+      ((C.filter (fun f => R f ∧ F f)).card : ℝ))
+    (hupper : ((C.filter (fun f => R f ∧ F f)).card : ℝ) ≤
+      (2 * p) ^ g * ((C.filter F).card : ℝ)) :
+    ∃ ridge fence : Finset α, fence ⊆ C ∧ A ⊆ ridge ∧
+      q ^ (3 * s) * (ridge.card : ℝ) ≤ ((ridge ∩ fence).card : ℝ) ∧
+      ((ridge ∩ fence).card : ℝ) ≤ (2 * p) ^ ((s : ℝ) / 2) * (fence.card : ℝ) := by
+  have hinter : C.filter R ∩ C.filter F = C.filter (fun f => R f ∧ F f) := by
+    ext f
+    simp only [Finset.mem_inter, Finset.mem_filter]
+    tauto
+  refine ⟨C.filter R, C.filter F, Finset.filter_subset _ _, hA, ?_, ?_⟩
+  · rw [hinter]
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hq₀ hq₁ (by omega : 2 * g ≤ 3 * s))
+      (by positivity)).trans hlower
+  · by_cases hp₁ : 2 * p ≤ 1
+    · rw [hinter]
+      refine hupper.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
+      rw [← Real.rpow_natCast]
+      have hb : (s : ℝ) ≤ 2 * (g : ℝ) := by exact_mod_cast hhalf
+      exact Real.rpow_le_rpow_of_exponent_ge' (by positivity) hp₁ (by positivity) (by linarith)
+    · have hf : (((C.filter R ∩ C.filter F).card : ℕ) : ℝ) ≤ (C.filter F).card := by
+        exact_mod_cast Finset.card_le_card (Finset.inter_subset_right : C.filter R ∩ C.filter F ⊆ C.filter F)
+      exact hf.trans (le_mul_of_one_le_left (by positivity)
+        (Real.one_le_rpow (lt_of_not_ge hp₁).le (by positivity)))
+
 private theorem stripProbability_lower_of_counts {α : Type*} [DecidableEq α]
     {C A ridge fence : Finset α} (hC : C.Nonempty) (hFC : fence ⊆ C) (hAR : A ⊆ ridge)
     {s : ℕ} (hs : 0 < s) {c p lower : ℝ} (hc : 0 ≤ c) (hp : 0 ≤ p)

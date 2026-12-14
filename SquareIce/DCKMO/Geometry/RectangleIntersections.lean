@@ -15,8 +15,8 @@ open Set SimpleGraph SquareIce Environment InfiniteVolume SquareIce.RaySpinkaGen
 
 namespace SquareIce.DCKMOQuadParity
 
-private theorem exists_vertex_on_level {a b : Lattice} (p : latticeGraph.Walk a b)
-    (f : Lattice → ℤ) (hf : ∀ x y, latticeGraph.Adj x y → f y ≤ f x + 1)
+private theorem exists_vertex_on_level {V : Type*} {G : SimpleGraph V} {a b : V} (p : G.Walk a b)
+    (f : V → ℤ) (hf : ∀ x y, G.Adj x y → f y ≤ f x + 1)
     (k : ℤ) (ha : f a ≤ k) (hb : k ≤ f b) : ∃ x ∈ p.support, f x = k := by
   induction p with
   | nil => exact ⟨_, Walk.start_mem_support _, ha.antisymm hb⟩
@@ -27,13 +27,15 @@ private theorem exists_vertex_on_level {a b : Lattice} (p : latticeGraph.Walk a 
       obtain ⟨x, hx, heq⟩ := ih (by omega) hb
       exact ⟨x, List.mem_cons_of_mem _ hx, heq⟩
 
-private theorem exists_walk_between_levels {a b : Lattice} (p : latticeGraph.Walk a b)
-    (f : Lattice → ℤ) (hf : ∀ x y, latticeGraph.Adj x y → f y ≤ f x + 1)
+/-- A walk with unit-size upward steps contains a subwalk between two
+intermediate levels. All vertices of the subwalk lie between the levels. -/
+theorem exists_walk_between_levels {V : Type*} {G : SimpleGraph V} {a b : V} (p : G.Walk a b)
+    (f : V → ℤ) (hf : ∀ x y, G.Adj x y → f y ≤ f x + 1)
     {l r : ℤ} (hlr : l ≤ r) (ha : f a ≤ l) (hb : r ≤ f b) :
-    ∃ u v : Lattice, ∃ q : latticeGraph.Walk u v,
+    ∃ u v : V, ∃ q : G.Walk u v,
       f u = l ∧ f v = r ∧ ∀ x ∈ q.support, x ∈ p.support ∧ f x ∈ Set.Icc l r := by
   classical
-  let P (k : ℕ) := ∃ u v : Lattice, ∃ q : latticeGraph.Walk u v,
+  let P (k : ℕ) := ∃ u v : V, ∃ q : G.Walk u v,
     f u = l ∧ f v = r ∧ q.length = k ∧ q.support ⊆ p.support
   have hex : ∃ k, P k := by
     obtain ⟨v, hv, hvr⟩ := exists_vertex_on_level p f hf r (ha.trans hlr) hb

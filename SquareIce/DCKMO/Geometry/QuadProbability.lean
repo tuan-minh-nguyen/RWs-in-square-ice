@@ -35,7 +35,9 @@ abbrev ExactBoundaryHeight {X : Type*} (G : SimpleGraph X) (parity : X → ℤ)
     (B : Set X) (ξ : X → ℤ) :=
   Subtype (ExactHeightCondition G parity B ξ)
 
-private theorem unitSteps_min_max {a b c d : ℤ}
+/-- The minimum and maximum of two unit-step pairs with matching
+parities are again unit-step pairs. -/
+theorem unitSteps_min_max {a b c d : ℤ}
     (hab : |a - b| = 1) (hcd : |c - d| = 1) (hac : a % 2 = c % 2) (hbd : b % 2 = d % 2) :
     |min a c - min b d| = 1 ∧ |max a c - max b d| = 1 := by
   simp only [abs_eq (show (0 : ℤ) ≤ 1 by norm_num), min_def, max_def] at *

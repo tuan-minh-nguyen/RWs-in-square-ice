@@ -1,4 +1,5 @@
 import SquareIce.DCKMO.Bridge.StripLimit
+import SquareIce.DCKMO.Bridge.StripComparison
 
 /-!
 # Comparison of a capped strip trace with the flat boundary
@@ -258,5 +259,112 @@ theorem cappedInducedBoundary_crossing_le_two_mul_outer {D E : Set Lattice}
     (fun x hx => (sub_nonpos.mpr (hcap x hx)).trans (Y.nonneg x hx)) P hP).trans ?_
   rw [hmass, ← raisedBoundaryCrossingProbability_eq_restricted X hDE B hsep hB S A T k]
   exact raisedBoundaryAdjacentCrossingProbability_le_two_mul_pos X hE _ hB _ _ _ k hk
+
+/-- The slit estimate for the exact observed trace of an outer slice.
+Subtracting two makes its side values at most zero. Using boundary
+comparison with the maximum of that shifted trace and the flat height,
+we allow the original trace to have negative values. -/
+theorem inducedExactBoundary_high_probability_le_slits {V : Set Lattice}
+    [Fintype (generatedFaceDomain V)] {n : ℕ} (hn : 0 < n)
+    {u v w i K t : ℤ} (huv : u ≤ v) (hD : generatedFaceDomain V ⊆ stripRectangle u v n)
+    (hw : 0 ≤ w) (hwidth : 68 * w ≤ (n : ℤ)) (hK : 7776 ≤ K) (ht : (7775 * K + 7775) / 7776 ≤ t)
+    (ξ : generatedFaceDomain V → ℤ)
+    [Finite (ExactBoundaryHeight (planarGraph (generatedFaceDomain V)) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    [Nonempty (ExactBoundaryHeight (planarGraph (generatedFaceDomain V)) (fun x => x.1.1 + x.1.2)
+      (generatedFaceBoundary V) ξ)]
+    (hside : ∀ x ∈ generatedFaceBoundary V, x.1 ∉ stripBoundary n → ξ x ≤ 2)
+    (hcap : ∀ x ∈ generatedFaceBoundary V, ξ x ≤ K + 2)
+    (hcones : ∀ x ∈ generatedFaceBoundary V, x.1 ∈ stripBoundary n → ∀ y ∈ flatOffSlits n w i,
+      ξ x ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|) + 2)
+    (A T : Set (generatedFaceDomain V))
+    (hA : ∀ x ∈ A, x.1.2 = 0 ∧ x.1.1 ∈ Set.Icc 0 w)
+    (hT : ∀ x ∈ T, x.1.2 = (n : ℤ) ∧ x.1.1 ∈ Set.Icc i (i + w)) :
+    let G := planarGraph (generatedFaceDomain V)
+    let H := ExactBoundaryHeight G (fun x => x.1.1 + x.1.2) (generatedFaceBoundary V) ξ
+    finiteUniformMass (fun g : H => Crossing Set.univ A T G.Adj (fun x => t + 4 ≤ g.1 x)) ≤
+      1 - 1 / 7776 := by
+  intro G H
+  let D := generatedFaceDomain V
+  let B := generatedFaceBoundary V
+  let parity (x : D) := x.1.1 + x.1.2
+  let C := ExactBoundaryHeight G parity B (fun x => ξ x - 2)
+  let e : H ≃ C := exactBoundaryHeight_sub_even G parity B ξ (by decide : Even (2 : ℤ))
+  let _ : Finite C := Finite.of_equiv H e
+  let _ : Nonempty C := Nonempty.map e inferInstance
+  let f : C := Classical.choice inferInstance
+  let z (x : D) := max (f.1 x) (flatFaceHeight x.1)
+  have hz₀ (x : D) : 0 ≤ z x := (flatFaceHeight_bounds x.1).1.trans (le_max_right _ _)
+  have hzpar (x : D) : z x % 2 = parity x % 2 := by
+    simp only [z, max_def]
+    split
+    · exact (flatFaceHeight_modEq x.1).eq
+    · exact f.2.2.1 x
+  let h : PlanarHeight D :=
+    ⟨z, fun {x y} hxy => (unitSteps_min_max (f.2.1 x y hxy)
+      ((isHeight_iff_adjacent _).mp flatFaceHeight_isHeight _ _ hxy)
+      ((f.2.2.1 x).trans (flatFaceHeight_modEq x.1).eq.symm)
+      ((f.2.2.1 y).trans (flatFaceHeight_modEq y.1).eq.symm)).2,
+      fun x hx => Int.even_iff.mpr ((hzpar x).trans (Int.even_iff.mp hx))⟩
+  let X : NonnegativeExactBoundary D := ⟨B, z, fun x _ => hz₀ x⟩
+  let _ : Admissible X.data := generatedFace_exactBoundary_admissible h (fun x _ => hz₀ x)
+  let Y := ExactBoundaryHeight G parity B X.ξ
+  let F : Y ≃ SignedHom X.data :=
+    inducedExactBoundaryEquivSigned X (oddParityPropagating_generatedFaceDomain V)
+  let _ : Finite Y := Finite.of_equiv (SignedHom X.data) F.symm
+  let _ : Nonempty Y := Nonempty.map F.symm (Admissible.nonempty (C := X.data))
+  let P (g : D → ℤ) := Crossing univ A T G.Adj (fun x => t + 2 ≤ g x)
+  have hP (a b : D → ℤ) (hab : a ≤ b) : P a → P b := by
+    rintro ⟨p, hne, ha, hb, hp, hchain⟩
+    exact ⟨p, hne, ha, hb, fun x hx => ⟨(hp x hx).1, (hp x hx).2.trans (hab x)⟩, hchain⟩
+  have hTrace (x : D) (hx : x ∈ B) : f.1 x = ξ x - 2 := f.2.2.2 x hx
+  have hcompare := exactBoundaryHeight_cbc G parity B (fun x => ξ x - 2) X.ξ
+    (fun x hx => by
+      change ξ x - 2 ≤ max (f.1 x) (flatFaceHeight x.1)
+      rw [← hTrace x hx]
+      exact le_max_left _ _) P hP
+  have hshift : finiteUniformMass (fun g : H => Crossing univ A T G.Adj (fun x => t + 4 ≤ g.1 x)) =
+      finiteUniformMass (fun g : C => P g.1) := by
+    have hp (g : H) : (fun x => t + 4 ≤ g.1 x) = (fun x => t + 2 ≤ (e g).1 x) := by
+      funext x
+      change (t + 4 ≤ g.1 x) = (t + 2 ≤ g.1 x - 2)
+      exact propext (by omega)
+    let eP : {g : H // Crossing univ A T G.Adj (fun x => t + 4 ≤ g.1 x)} ≃
+        {g : C // P g.1} := e.subtypeEquiv (fun g => by
+      change Crossing univ A T G.Adj (fun x => t + 4 ≤ g.1 x) ↔
+        Crossing univ A T G.Adj (fun x => t + 2 ≤ (e g).1 x)
+      rw [hp g])
+    unfold finiteUniformMass
+    rw [Nat.card_congr e, Nat.card_congr eP]
+  have hmeasure : finiteUniformMass (fun g : Y => P g.1) =
+      (planarSignedUniformMeasure X.data).real {g | P g.1.1} := by
+    rw [planarSignedUniformMeasure_real_eq_natCard_div]
+    let eP : {g : Y // P g.1} ≃ {g : SignedHom X.data // P g.1.1} :=
+      F.subtypeEquiv (fun g => Iff.rfl)
+    unfold finiteUniformMass
+    rw [Nat.card_congr eP, Nat.card_congr F]
+    rfl
+  have hs₁ (x : D) (hx : x ∈ X.B) (hxrow : x.1 ∉ stripBoundary n) : X.ξ x ≤ 1 := by
+    change max (f.1 x) (flatFaceHeight x.1) ≤ 1
+    rw [hTrace x hx]
+    exact max_le (by have := hside x hx hxrow; omega) (flatFaceHeight_bounds x.1).2
+  have hs₂ (x : D) (hx : x ∈ X.B) : X.ξ x ≤ K := by
+    change max (f.1 x) (flatFaceHeight x.1) ≤ K
+    rw [hTrace x hx]
+    exact max_le (by have := hcap x hx; omega) ((flatFaceHeight_bounds x.1).2.trans (by omega))
+  have hs₃ (x : D) (hx : x ∈ X.B) (hxrow : x.1 ∈ stripBoundary n)
+      (y : Lattice) (hy : y ∈ flatOffSlits n w i) :
+      X.ξ x ≤ flatFaceHeight y + (|x.1.1 - y.1| + |x.1.2 - y.2|) := by
+    change max (f.1 x) (flatFaceHeight x.1) ≤ _
+    rw [hTrace x hx]
+    refine max_le (by have := hcones x hx hxrow y hy; omega) ?_
+    have hd := (le_abs_self (flatFaceHeight x.1 - flatFaceHeight y)).trans
+      (flatFaceHeight_abs_sub_le x.1 y)
+    omega
+  rw [hshift]
+  refine hcompare.trans ?_
+  rw [hmeasure]
+  exact generatedDomain_high_probability_le_slits hn huv hD hw hwidth hK ht X rfl
+    hs₁ hs₂ hs₃ A T hA hT
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

@@ -625,6 +625,64 @@ theorem exists_planar_component_laws (hhalf : 2 * k = N + 1)
     simp only [signedMeasure_real_equiv_count X φ A, Nat.card_eq_fintype_card, Fintype.card_coe]
     rfl
 
+
+/-- A row interval in the planar lift has at most as many faces as that
+row of the cylinder component. Projection is injective on the interval
+because the lift assigns a unique face to each cylinder face. -/
+theorem lifted_row_interval_card_le {N m : ℕ}
+    {D : Finset (Fin (N + 1) × Fin (m + 2))} (c : (cylinderFaceGraph D).ConnectedComponent)
+    (j : Fin (m + 2)) (e : c.supp → Lattice)
+    (he : ∀ u, (e u).2 = (u.1.1.2.val : ℤ))
+    {a b : ℤ} (hI : ∀ x ∈ Finset.Icc a b, ∃ u : c.supp, e u = (x, (j.val : ℤ))) :
+    (b + 1 - a).toNat ≤ (cylinderComponentRow c j).card := by
+  let I := Finset.Icc a b
+  have h (x : I) := hI x.1 x.2
+  choose u hu using h
+  have hr (x : I) : (u x).1.1.2 = j := by
+    have hh := he (u x)
+    rw [hu x] at hh
+    dsimp only at hh
+    apply Fin.ext
+    exact_mod_cast hh.symm
+  let f (x : I) : cylinderComponentRow c j := ⟨(u x).1.1.1, by
+    simp only [cylinderComponentRow, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨u x, Prod.ext rfl (hr x)⟩⟩
+  have hinj : Function.Injective f := by
+    intro x y heq
+    have hc : (u x).1.1.1 = (u y).1.1.1 := congrArg (fun z : cylinderComponentRow c j => z.1) heq
+    have huv : u x = u y := Subtype.ext (Subtype.ext (Prod.ext hc ((hr x).trans (hr y).symm)))
+    apply Subtype.ext
+    exact congrArg Prod.fst ((hu x).symm.trans ((congrArg e huv).trans (hu y)))
+  simpa only [I, Nat.card_eq_fintype_card, Fintype.card_coe, Int.card_Icc] using
+    Nat.card_le_card_of_injective f hinj
+
+/-- The narrow-row count puts any contiguous lifted entrance into the
+slit width used in (4.8), with allowance for two incident end faces. -/
+theorem exists_even_shift_of_narrow_row {N m R s : ℕ} (hR : 39168 ≤ R) (hs : 0 < s)
+    (hN : N + 1 = s * (4 * (R / 39168)))
+    {D : Finset (Fin (N + 1) × Fin (m + 2))} (c : (cylinderFaceGraph D).ConnectedComponent)
+    (j : Fin (m + 2)) (e : c.supp → Lattice)
+    (he : ∀ u, (e u).2 = (u.1.1.2.val : ℤ))
+    (hnarrow : s * (cylinderComponentRow c j).card ≤ 12 * (N + 1))
+    {a b : ℤ} (hab : a ≤ b) (hI : ∀ x ∈ Finset.Icc a b, ∃ u : c.supp, e u = (x, (j.val : ℤ))) :
+    ∃ left : ℤ, Even left ∧ ∀ x ∈ Set.Icc (a - 1) (b + 1),
+      x - left ∈ Set.Icc 0 (2 * ((R : ℤ) / 408)) := by
+  have hsN : s * (cylinderComponentRow c j).card ≤ s * (48 * (R / 39168)) := by
+    refine hnarrow.trans_eq ?_
+    rw [hN]
+    ring
+  have hcard := (lifted_row_interval_card_le c j e he hI).trans (Nat.le_of_mul_le_mul_left hsN hs)
+  have hlen : b + 1 - a ≤ 48 * ((R : ℤ) / 39168) := by
+    have hlen' : ((b + 1 - a).toNat : ℤ) ≤ 48 * ((R : ℤ) / 39168) := by exact_mod_cast hcard
+    rwa [Int.toNat_of_nonneg (by omega)] at hlen'
+  have hdiv : 1 ≤ (R : ℤ) / 39168 := by omega
+  have hwidth : 96 * ((R : ℤ) / 39168) ≤ (R : ℤ) / 408 := by omega
+  let left := 2 * ((a - 1) / 2)
+  refine ⟨left, ⟨(a - 1) / 2, by dsimp [left]; omega⟩, ?_⟩
+  intro x hx
+  obtain ⟨hxl, hxr⟩ := hx
+  exact ⟨by dsimp [left]; omega, by dsimp [left]; omega⟩
+
 end
 
 end SquareIce.RaySpinka.DCKMOCylinderComponentLaw
