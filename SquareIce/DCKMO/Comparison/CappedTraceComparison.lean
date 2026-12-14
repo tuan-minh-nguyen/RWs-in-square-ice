@@ -181,4 +181,82 @@ theorem cappedExactBoundary_crossing_le_two_mul_outer {V W : Set Lattice} {u v :
   exact raisedBoundaryAdjacentCrossingProbability_le_two_mul_pos X
     (oddParityPropagating_generatedFaceDomain W) _ hB _ _ _ k hk
 
+private def inducedExactBoundaryEquivSigned {D : Set Lattice} (Y : NonnegativeExactBoundary D)
+    (hD : OddParityPropagating D) :
+    ExactBoundaryHeight (planarGraph D) (fun x => x.1.1 + x.1.2) Y.B Y.ξ ≃ SignedHom Y.data where
+  toFun f := by
+    let g : PlanarHeight D := ⟨f.1, fun {_ _} h => f.2.1 _ _ h, fun x hx =>
+      Int.even_iff.mpr ((f.2.2.1 x).trans (Int.even_iff.mp hx))⟩
+    exact ⟨g, (Y.signedCondition_data_iff g).mpr f.2.2.2⟩
+  invFun g := by
+    refine ⟨g.1.1, fun _ _ h => g.1.2.1 h, ?_, (Y.signedCondition_data_iff g.1).mp g.2⟩
+    intro x
+    by_cases hx : EvenVertex x.1
+    · exact (Int.even_iff.mp (g.1.2.2 x hx)).trans (Int.even_iff.mp hx).symm
+    · have h := odd_height_value_of_oddParityPropagating hD g.1 x hx
+      have hs : Odd (x.1.1 + x.1.2) := Int.not_even_iff_odd.mp hx
+      exact (Int.odd_iff.mp h).trans (Int.odd_iff.mp hs).symm
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- The capped comparison also holds on an induced domain whose observed
+boundary separates it from the exterior of the enclosing domain. This
+allows the boundary to be obtained by exploring high paths. -/
+theorem cappedInducedBoundary_crossing_le_two_mul_outer {D E : Set Lattice}
+    [Fintype D] [Fintype E] (hD : OddParityPropagating D) (hE : OddParityPropagating E)
+    (X : NonnegativeExactBoundary E) [Admissible X.data] (hDE : D ⊆ E)
+    (B : Set D) (ξ : D → ℤ)
+    [Finite (ExactBoundaryHeight (planarGraph D) (fun x => x.1.1 + x.1.2) B ξ)]
+    [Nonempty (ExactBoundaryHeight (planarGraph D) (fun x => x.1.1 + x.1.2) B ξ)]
+    (hsep : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ B)
+    (hshared : ∀ u : D, Set.inclusion hDE u ∈ X.B → u ∈ B)
+    {c k : ℤ} (hc : Even c) (hk : 0 < k) (hcap : ∀ x ∈ B, ξ x ≤ c)
+    (S A T : Set D) :
+    let C := ExactBoundaryHeight (planarGraph D) (fun x => x.1.1 + x.1.2) B ξ
+    let i := Set.inclusion hDE
+    finiteUniformMass (fun g : C => Crossing S A T (planarGraph D).Adj (fun x => k + 2 + c ≤ g.1 x)) ≤
+      2 * (planarSignedUniformMeasure X.data).real
+        (posCrossingEvent (i '' S) (i '' A) (i '' T) (planarGraph E).Adj (fun g x => g.1.1 x) k) := by
+  intro C i
+  let G := planarGraph D
+  let p : D → ℤ := fun x => x.1.1 + x.1.2
+  let C' := ExactBoundaryHeight G p B (fun x => ξ x - c)
+  let e : C ≃ C' := exactBoundaryHeight_sub_even G p B ξ hc
+  let _ : Finite C' := Finite.of_equiv C e
+  let _ : Nonempty C' := Nonempty.map e inferInstance
+  let hB := subset_fixedExteriorFaces X hDE B hshared
+  let Y := shiftedRaisedRestrictedBoundary X hDE B
+  let _ : Admissible Y.data := shiftedRaisedRestrictedBoundary_admissible X hDE B hsep hB
+  let A' := ExactBoundaryHeight G p B Y.ξ
+  let eY : A' ≃ SignedHom Y.data := inducedExactBoundaryEquivSigned Y hD
+  let _ : Finite A' := Finite.of_equiv (SignedHom Y.data) eY.symm
+  let _ : Nonempty A' := Nonempty.map eY.symm inferInstance
+  let P (f : D → ℤ) := Crossing S A T G.Adj (fun x => k + 2 ≤ f x)
+  have hP (f g : D → ℤ) (h : f ≤ g) : P f → P g := by
+    rintro ⟨γ, hne, ha, ht, hmem, hstep⟩
+    exact ⟨γ, hne, ha, ht, fun x hx => ⟨(hmem x hx).1, (hmem x hx).2.trans (h x)⟩, hstep⟩
+  have hshift : finiteUniformMass (fun g : C =>
+      Crossing S A T G.Adj (fun x => k + 2 + c ≤ g.1 x)) = finiteUniformMass (fun g : C' => P g.1) := by
+    let s := e.subtypeEquiv (p := fun g : C => Crossing S A T G.Adj (fun x => k + 2 + c ≤ g.1 x))
+      (q := fun g : C' => P g.1) (fun g => by
+        change Crossing S A T G.Adj (fun x => k + 2 + c ≤ g.1 x) ↔
+          Crossing S A T G.Adj (fun x => k + 2 ≤ g.1 x - c)
+        simp only [le_sub_iff_add_le])
+    unfold finiteUniformMass
+    rw [Nat.card_congr e, Nat.card_congr s]
+  have hmass : finiteUniformMass (fun g : A' => P g.1) =
+      (planarSignedUniformMeasure Y.data).real
+        (posCrossingEvent S A T G.Adj (fun g x => g.1.1 x) (k + 2)) := by
+    rw [planarSignedUniformMeasure_real_eq_natCard_div]
+    unfold finiteUniformMass
+    let s := eY.subtypeEquiv (p := fun g : A' => P g.1)
+      (q := fun g : SignedHom Y.data => P g.1.1) (fun _ => Iff.rfl)
+    rw [Nat.card_congr eY, Nat.card_congr s]
+    rfl
+  rw [hshift]
+  refine (exactBoundaryHeight_cbc G p B (fun x => ξ x - c) Y.ξ
+    (fun x hx => (sub_nonpos.mpr (hcap x hx)).trans (Y.nonneg x hx)) P hP).trans ?_
+  rw [hmass, ← raisedBoundaryCrossingProbability_eq_restricted X hDE B hsep hB S A T k]
+  exact raisedBoundaryAdjacentCrossingProbability_le_two_mul_pos X hE _ hB _ _ _ k hk
+
 end SquareIce.RaySpinka.DCKMOBoundaryPushing

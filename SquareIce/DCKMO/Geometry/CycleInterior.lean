@@ -258,6 +258,36 @@ theorem latticeCycleInteriorParity_north {a : Lattice} (γ : latticeGraph.Walk a
   rw [add_self_eq_zero] at h
   exact (eq_neg_of_add_eq_zero_left h).trans (ZMod.neg_eq_self_mod_two _)
 
+/-- Ray parity is constant across a vertical side avoided by a walk,
+even when the walk repeats other sides. -/
+theorem latticeWalkRayParity_east_eq_of_notMem {a b : Lattice} (γ : latticeGraph.Walk a b)
+    (p : Lattice) (h : rightDualSide p ∉ γ.edges) :
+    latticeWalkRayParity γ p = latticeWalkRayParity γ (east p) := by
+  classical
+  have hz : latticeWalkRayParity γ p + latticeWalkRayParity γ (east p) = 0 := by
+    rw [latticeWalkRayParity, latticeWalkRayParity, ← List.sum_map_add,
+      sum_map_edges_congr γ (g := fun _ => 0)]
+    · simp
+    · intro e he
+      have he' : e ≠ rightDualSide p := fun he' => h (he' ▸ he)
+      simpa only [he', if_false] using rayWeight_east p e (γ.edges_subset_edgeSet he)
+  exact (eq_neg_of_add_eq_zero_left hz).trans (ZMod.neg_eq_self_mod_two _)
+
+/-- Ray parity is constant across a horizontal side avoided by a
+closed walk, even when the walk repeats other sides. -/
+theorem latticeCycleInteriorParity_north_eq_of_notMem {a : Lattice} (γ : latticeGraph.Walk a a)
+    (p : Lattice) (h : upperDualSide p ∉ γ.edges) :
+    latticeCycleInteriorParity γ p = latticeCycleInteriorParity γ (north p) := by
+  classical
+  have hz : latticeCycleInteriorParity γ p + latticeCycleInteriorParity γ (north p) = 0 := by
+    change latticeWalkRayParity γ p + latticeWalkRayParity γ (north p) = 0
+    rw [latticeWalkRayParity, latticeWalkRayParity, ← List.sum_map_add,
+      sum_map_edges_congr γ (g := endpointSum (rayRowIndicator p)), sum_endpointSum_walk, add_self_eq_zero]
+    intro e he
+    have he' : e ≠ upperDualSide p := fun he' => h (he' ▸ he)
+    simpa only [he', if_false, add_zero] using rayWeight_north p e (γ.edges_subset_edgeSet he)
+  exact (eq_neg_of_add_eq_zero_left hz).trans (ZMod.neg_eq_self_mod_two _)
+
 /-- If the entire edge lies left of the ray's origin, its contribution
 is the sum modulo two of its endpoint indicators below the ray. -/
 theorem verticalRayWeight_right_of_edge (p : Lattice) (e : Sym2 Lattice)

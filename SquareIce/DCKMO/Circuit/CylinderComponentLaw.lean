@@ -38,7 +38,8 @@ variable {N m k : ℕ}
 
 private abbrev Face (N m : ℕ) := Fin (N + 1) × Fin (m + 2)
 
-private theorem coloringAdjacent_iff (u v : Lattice) :
+/-- The horizontal and vertical cases of nearest-neighbour adjacency. -/
+theorem coloringAdjacent_iff (u v : Lattice) :
     ColoringAdjacent u v ↔
       (u.2 = v.2 ∧ (u.1 = v.1 + 1 ∨ v.1 = u.1 + 1)) ∨
       (u.1 = v.1 ∧ (u.2 + 1 = v.2 ∨ v.2 + 1 = u.2)) := by
@@ -113,7 +114,8 @@ theorem exists_planar_revealedWalks_bracketing (hhalf : 2 * k = N + 1)
   obtain ⟨hw, hval⟩ := Finset.mem_filter.mp w.2
   exact ⟨w.1, hw, hwcol, hwrow, hval⟩
 
-private theorem cylinderColumn_modEq (hhalf : 2 * k = N + 1)
+/-- On an even cylinder, taking the column of a lift preserves parity. -/
+theorem cylinderColumn_modEq (hhalf : 2 * k = N + 1)
     (i : ℤ) (c : Fin (N + 1)) (h : cylinderColumn (N + 1) i = c) :
     i ≡ (c.val : ℤ) [ZMOD 2] := by
   have he : cylinderColumn (N + 1) i = cylinderColumn (N + 1) c.val :=

@@ -155,6 +155,19 @@ theorem ambientGeneratedFaceBoundaryEdges_union_subset {A B : Set Lattice}
   · simp only [ambient_boundary_upperSide_iff, Set.mem_union, Finset.mem_union] at he ⊢
     tauto
 
+/-- Clipping a primal domain introduces exposed sides only along the
+boundary of the clipping region. -/
+theorem ambientGeneratedFaceBoundaryEdges_inter_subset {A B : Set Lattice}
+    [Fintype A] [Fintype B] [Fintype (A ∩ B : Set Lattice)] :
+    ambientGeneratedFaceBoundaryEdges (A ∩ B) ⊆
+      ambientGeneratedFaceBoundaryEdges A ∪ ambientGeneratedFaceBoundaryEdges B := by
+  intro e he
+  rcases latticeEdge_eq_right_or_upper (ambient_boundary_subset_edgeSet he) with ⟨p, rfl⟩ | ⟨p, rfl⟩
+  · simp only [ambient_boundary_rightSide_iff, Set.mem_inter_iff, Finset.mem_union] at he ⊢
+    tauto
+  · simp only [ambient_boundary_upperSide_iff, Set.mem_inter_iff, Finset.mem_union] at he ⊢
+    tauto
+
 /-- A side exposed by a domain at the boundary of a larger set remains
 exposed under any enlargement contained in the larger set. -/
 theorem mem_ambientGeneratedFaceBoundaryEdges_of_outer {A B T : Set Lattice}
@@ -343,6 +356,59 @@ theorem eq_of_ambientGeneratedFaceBoundaryEdges_eq {A V : Set Lattice} [Fintype 
   apply eq_of_finite_rightDualSides (Set.toFinite A) (Set.toFinite V)
   intro p
   rw [← ambient_boundary_rightSide_iff, ← ambient_boundary_rightSide_iff, h]
+
+/-- A cycle of exposed sides of a subset of a simple cycle interior
+encloses only cells of the original interior. -/
+theorem latticeCycleInterior_subset_of_edges_subset_boundary {a b : Lattice}
+    (γ : latticeGraph.Walk a a) (hγ : γ.IsCycle)
+    (δ : latticeGraph.Walk b b) (hδ : δ.IsCycle)
+    {W : Set Lattice} [Fintype W] (hW : W ⊆ latticeCycleInterior γ)
+    (hsub : δ.edges.toFinset ⊆ ambientGeneratedFaceBoundaryEdges W) :
+    latticeCycleInterior δ ⊆ latticeCycleInterior γ := by
+  classical
+  let V := latticeCycleInterior γ
+  let B := latticeCycleInterior δ
+  let A := B \ V
+  let _ : Fintype V := (latticeCycleInterior_finite γ).fintype
+  let _ : Fintype B := (latticeCycleInterior_finite δ).fintype
+  let _ : Fintype A := ((latticeCycleInterior_finite δ).subset (Set.sdiff_subset : A ⊆ B)).fintype
+  have hBW : ambientGeneratedFaceBoundaryEdges B ⊆ ambientGeneratedFaceBoundaryEdges W :=
+    (ambientGeneratedFaceBoundaryEdges_latticeCycleInterior δ hδ.isTrail).trans_le hsub
+  have hside (x y : Lattice)
+      (h : ((x ∈ A ∧ y ∉ A) ∨ (x ∉ A ∧ y ∈ A)))
+      (hboundary : (x ∈ B ∧ y ∉ B) ∨ (x ∉ B ∧ y ∈ B) →
+        (x ∈ W ∧ y ∉ W) ∨ (x ∉ W ∧ y ∈ W)) :
+      (x ∈ V ∧ y ∉ V) ∨ (x ∉ V ∧ y ∈ V) := by
+    simp only [A, Set.mem_sdiff] at h
+    have hx : x ∈ W → x ∈ V := fun hx => hW hx
+    have hy : y ∈ W → y ∈ V := fun hy => hW hy
+    tauto
+  have hAV : ambientGeneratedFaceBoundaryEdges A ⊆ ambientGeneratedFaceBoundaryEdges V := by
+    intro e he
+    rcases latticeEdge_eq_right_or_upper (ambient_boundary_subset_edgeSet he) with ⟨p, rfl⟩ | ⟨p, rfl⟩
+    · rw [ambient_boundary_rightSide_iff] at he ⊢
+      apply hside p (east p) he
+      simpa only [ambient_boundary_rightSide_iff] using fun h => hBW (x := rightDualSide p) h
+    · rw [ambient_boundary_upperSide_iff] at he ⊢
+      apply hside p (north p) he
+      simpa only [ambient_boundary_upperSide_iff] using fun h => hBW (x := upperDualSide p) h
+  have hγE : ambientGeneratedFaceBoundaryEdges V = γ.edges.toFinset :=
+    ambientGeneratedFaceBoundaryEdges_latticeCycleInterior γ hγ.isTrail
+  rcases eq_empty_or_eq_cycle_edges_of_even γ hγ _ (hγE ▸ hAV)
+      (sum_endpointSum_ambientGeneratedFaceBoundaryEdges A) with h | h
+  · have hz : A = ∅ := by
+      apply eq_of_finite_rightDualSides (Set.toFinite A) Set.finite_empty
+      intro p
+      rw [← ambient_boundary_rightSide_iff, h]
+      simp
+    intro p hp
+    by_contra hpV
+    exact (Set.notMem_empty p) (hz ▸ (show p ∈ A from ⟨hp, hpV⟩))
+  · have he : A = V := eq_of_ambientGeneratedFaceBoundaryEdges_eq (h.trans hγE.symm)
+    intro p hp
+    by_contra hpV
+    have hm : p ∈ V := he ▸ (show p ∈ A from ⟨hp, hpV⟩)
+    exact hpV hm
 
 /-- The primal domain bounded by a simple lattice cycle is connected
 through sides of its cells. -/

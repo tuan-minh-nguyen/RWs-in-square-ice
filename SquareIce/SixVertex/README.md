@@ -61,7 +61,7 @@ for crossings at alternating heights zero and $K$.
 We [reveal the components of heights at most one](Cylinder/ClusterRevelation.lean#L36)
 meeting the zero starts. We [factor the conditional probability](Cylinder/ClusterSeparation.lean#L556)
 over distinct unexplored components and [bound the product from below](Cylinder/AlternatingBethe.lean#L94)
-for a suitable realisation. In [CylinderComponentLaw.lean](../DCKMO/Circuit/CylinderComponentLaw.lean#L516)
+for a suitable realisation. In [CylinderComponentLaw.lean](../DCKMO/Circuit/CylinderComponentLaw.lean#L518)
 we identify each component law with a uniform planar height law.
 
 ## Lean sources

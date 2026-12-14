@@ -1,4 +1,5 @@
 import SquareIce.DCKMO.Strip.CappedCrossing
+import SquareIce.DCKMO.Circuit.SliceObservation
 import SquareIce.SixVertex.Cylinder.DomainProduct
 
 /-!
@@ -149,5 +150,30 @@ theorem conditionedCylinderHeights_count_upper_of_stable_exterior {N m k : ℕ}
   change (G.card : ℝ) ≤ p * (F.card : ℝ)
   rw [hFc, hGc, Nat.cast_sum, Nat.cast_sum, Finset.mul_sum]
   exact Finset.sum_le_sum hbound
+
+/-- We average the high-crossing bound over the exact observation of
+paths above the cap. All heights with the same exterior keep the same
+observation and the same event specified by that observation. -/
+theorem conditionedCylinderHeights_count_upper_of_superlevelObservation {N m k : ℕ}
+    (a : ℤ) (D : Finset (Fin (N + 1) × Fin (m + 1))) (ξ : Fin (N + 1) → Fin (m + 1) → ℤ)
+    (starts : Set D) (cap : ℤ) (safe : (D → Option ℤ) → Prop)
+    (ridge : (Fin (N + 1) → Fin (m + 1) → ℤ) → Prop) {p : ℝ} :
+    let C := conditionedCylinderHeights N m k a D ξ
+    let F f := safe (cylinderSuperlevelObservation D starts cap f)
+    (∀ η ∈ C.filter F, let E := conditionedCylinderHeights N m k a (cylinderSuperlevelInterior D starts cap η) η
+      ((E.filter ridge).card : ℝ) / E.card ≤ p) →
+    ((C.filter (fun f => ridge f ∧ F f)).card : ℝ) ≤ p * ((C.filter F).card : ℝ) := by
+  intro C F hlocal
+  apply conditionedCylinderHeights_count_upper_of_stable_exterior a D ξ ridge F
+    (cylinderSuperlevelInterior D starts cap) (fun η _ => cylinderSuperlevelInterior_subset D starts cap η)
+    _ hlocal
+  intro η hη f hf
+  have hηC := (Finset.mem_filter.mp hη).1
+  have hf' := (conditionedCylinderHeights_filter_superlevelObservation a D starts cap hηC).symm ▸ hf
+  have h := (Finset.mem_filter.mp hf').2
+  refine ⟨?_, cylinderSuperlevelInterior_eq_of_observation_eq h⟩
+  change safe (cylinderSuperlevelObservation D starts cap f)
+  rw [h]
+  exact (Finset.mem_filter.mp hη).2
 
 end SquareIce.RaySpinka.DCKMOBoundaryPushing
